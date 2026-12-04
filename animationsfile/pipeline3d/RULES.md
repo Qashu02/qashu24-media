@@ -4,8 +4,10 @@ Every daily run reads this file first and follows every rule. When the user answ
 feedback questionnaire, add the new rules here (newest at the bottom of the log) and push.
 
 ## Format
-- ONE video per day. It goes public 24 hours after the previous video, at the same
-  New York time (base slot 7:47 PM America/New_York), on YouTube, TikTok and Instagram.
+- ONE video per day, every 24 hours, at 7:11 PM Pakistan time (Asia/Karachi) = 9:11 AM
+  New York, on YouTube, TikTok and Instagram (set 2026-12-04; the first was made public at
+  7:11 PM PKT that day). Start making the video 4 hours before the slot so it is finished,
+  checked and scheduled before the slot.
 - 40-60 s, vertical 1440x2560 render, 30 fps. Upload private + publish_at, never public.
 - Vertical 1080x1920 thumbnail on every YouTube upload (run "Update Video Thumbnail"
   after the upload until the result shows shortsAspectRatio).
@@ -20,6 +22,12 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 ## Picture
 - The channel's own ANIMATIONSFILE kit characters (cel_kit: gen.make / char_layers sprites),
   FULL BODY in frame, inside a 3D cel-shaded Remotion world (pipeline3d/).
+- SIGNATURE TRANSITION (user's example, 2026-12-04): the camera pushes into a character's
+  face and right into his EYE (fast accelerating push, eye fills the frame, a dark pupil
+  wipe), and the next scene opens out of that eye/pupil (reverse pull-out). Use eye-dives
+  (or other motivated match transitions: through a keyhole, a coin, a hat, a window) for the
+  main scene changes, at least 2-3 per video; keep plain hard cuts for the minority.
+  Every shift must feel motivated and connected, like the reference shorts, not random angles.
 - Camera angle changes about every 2 seconds (cut, whip, orbit, crane, dive, push-in, dutch,
   POV, aerial). Camera never inside geometry.
 - NO old-TV / black-screen finish: no grain, vignette, sepia tint, film weave, dust or
@@ -31,7 +39,17 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 ## Sound
 - NO background music. Real-world sound effects only (footsteps, doors, crowd, wind,
   engines, gunshot, coins...), as a bed ducked under the voice. Final about -14 LUFS.
-- Voice = the user's narrator clone (ZipVoice + pipeline3d/voice/prompt5.wav).
+- Voice = the user's narrator clone (ZipVoice + pipeline3d/voice/prompt5.wav), ALWAYS with
+  the fp32 ZipVoice models (text_encoder.onnx/fm_decoder.onnx, the less robotic ones), never
+  int8 alone. The user said twice it sounds robotic/like reading (2026-12-04), so:
+  - NATURAL SCRIPT: write it the way a friend tells a story out loud, not like an article.
+    Contractions (he's, didn't, you'd), casual openers ("Okay, so...", "Here's the thing.",
+    "Picture this."), talk to the viewer ("you"), reactions ("Yeah. Really."), no long
+    sentences, no written-style clauses, no lists of facts.
+  - Before rendering, generate the voice two ways: the clone, and Kokoro am_michael
+    (speaker 16, kit voice.py) with the same directed lines; keep whichever sounds more like
+    a real person telling a story (rhythm and pitch movement, not monotone); the clone wins
+    a tie. Check pitch movement: if a line's pitch range is flat, regenerate it.
 - The narration must sound like STORYTELLING, not like reading a paragraph (2026-12-04):
   - write for the ear: very short lines, questions, exclamations, asides ("...and then?"),
     a pause before every reveal;
@@ -53,5 +71,8 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - 2026-12-03: characters must be the kit's ANIMATIONSFILE characters, full body; no music,
   real SFX; hook first; camera change every ~2 s; no always-open mouths (thumbnail too);
   unique ideas, not copies.
+- 2026-12-04 (2): publish slot moved to 7:11 PM Pakistan time daily, make the video 4 h
+  before; camera transitions must be motivated, e.g. the push into a person's eye that opens
+  the next scene; voice still robotic -> natural spoken script + fp32 / best-sounding voice.
 - 2026-12-04: voice sounded like reading a paragraph -> expressive storytelling; remove the
   old-TV/black-screen effect; schedule one video every 24 h on YouTube, TikTok, Instagram.

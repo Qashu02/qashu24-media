@@ -18,6 +18,10 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - Fits the niche: lords, rulers, judges, officials, odd laws/lawsuits/blunders, funny history
   experiments; US and UK stories do best. Verify every fact.
 - Hook in the first 2 seconds: open on the funniest/most shocking moment, then rewind.
+- (2026-12-05) Pick stories with real stakes: war, power, rulers outsmarting or fooling people.
+  Roman emperors at war are a preferred theme. The story must be little-known and hard to find
+  on competitor channels (search YouTube Shorts titles for it first). No fluffy food/party trivia:
+  the user called the Andrew Jackson cheese-party topic a bad idea.
 
 ## Picture
 - The channel's own ANIMATIONSFILE kit characters (cel_kit: gen.make / char_layers sprites),
@@ -76,3 +80,6 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   the next scene; voice still robotic -> natural spoken script + fp32 / best-sounding voice.
 - 2026-12-04: voice sounded like reading a paragraph -> expressive storytelling; remove the
   old-TV/black-screen effect; schedule one video every 24 h on YouTube, TikTok, Instagram.
+- 2026-12-05: Jackson cheese-party topic = "bad idea" -> no fluffy food/party trivia; pick hidden,
+  low-competition stories with stakes; user asked for a funny Roman-emperor WAR story (made the same
+  day: Domitian's fake triumph over the Chatti with bought "prisoners", Tacitus, Agricola 39).

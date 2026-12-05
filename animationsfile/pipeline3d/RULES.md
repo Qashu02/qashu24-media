@@ -22,6 +22,8 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   Roman emperors at war are a preferred theme. The story must be little-known and hard to find
   on competitor channels (search YouTube Shorts titles for it first). No fluffy food/party trivia:
   the user called the Andrew Jackson cheese-party topic a bad idea.
+- (2026-12-05, 2) The story must be a REAL WAR: actual battles, invasions, sieges, with a funny true
+  twist inside the war. Not a non-war (the Domitian "fake prisoners" story was rejected as "so bad").
 
 ## Picture
 - The channel's own ANIMATIONSFILE kit characters (cel_kit: gen.make / char_layers sprites),
@@ -32,6 +34,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   (or other motivated match transitions: through a keyhole, a coin, a hat, a window) for the
   main scene changes, at least 2-3 per video; keep plain hard cuts for the minority.
   Every shift must feel motivated and connected, like the reference shorts, not random angles.
+- EYE-DIVE = MEMORY ONLY (2026-12-05, 2): use it once per video, when the main character is
+  thinking back: hold on his face as he remembers, push into his eye, and the past opens out of the
+  pupil; at the end of the memory pull back out of his eye to the present. Never use it as a
+  generic scene change. All other scene changes: match cuts, whips, objects (a coin, a door, a
+  map), smoke, cranes.
 - Camera angle changes about every 2 seconds (cut, whip, orbit, crane, dive, push-in, dutch,
   POV, aerial). Camera never inside geometry.
 - NO old-TV / black-screen finish: no grain, vignette, sepia tint, film weave, dust or
@@ -83,3 +90,6 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - 2026-12-05: Jackson cheese-party topic = "bad idea" -> no fluffy food/party trivia; pick hidden,
   low-competition stories with stakes; user asked for a funny Roman-emperor WAR story (made the same
   day: Domitian's fake triumph over the Chatti with bought "prisoners", Tacitus, Agricola 39).
+- 2026-12-05 (2): Domitian video "so bad" -> real wars only (battles/invasions/sieges) with a funny
+  true twist; eye-dive only as the main character's memory flashback (once, in and back out), not
+  for every scene change. Domitian video replaced by a real-war video in the Dec 6 slot.

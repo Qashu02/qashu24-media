@@ -22,6 +22,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   Roman emperors at war are a preferred theme. The story must be little-known and hard to find
   on competitor channels (search YouTube Shorts titles for it first). No fluffy food/party trivia:
   the user called the Andrew Jackson cheese-party topic a bad idea.
+- (2026-12-05, 3) Prefer the DEADLIEST wars (huge real wars) with an absurd true cause or twist.
 - (2026-12-05, 2) The story must be a REAL WAR: actual battles, invasions, sieges, with a funny true
   twist inside the war. Not a non-war (the Domitian "fake prisoners" story was rejected as "so bad").
 
@@ -46,6 +47,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - Characters do not always have open mouths; thumbnail faces use closed-mouth expressions
   (smirk, shock with closed lips, side-eye).
 - Captions on (Luckiest, cream with yellow active word), above the bottom 25%.
+- BACKGROUNDS (2026-12-05, 3): rich, colourful, MEANINGFUL sets, never dry/empty: every set must
+  say where we are (landmark buildings, flags/banners, lanterns, crowds of extras, props of the
+  story, distant mountains/city skyline), saturated colour palette per place, a dramatic sky
+  (sunset, storm, golden hour), ground detail (tiles, paths, grass tufts, puddles), depth layers
+  (foreground prop, midground action, background landmark). No big blank walls or bare floors.
 
 ## Sound
 - NO background music. Real-world sound effects only (footsteps, doors, crowd, wind,
@@ -93,3 +99,5 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - 2026-12-05 (2): Domitian video "so bad" -> real wars only (battles/invasions/sieges) with a funny
   true twist; eye-dive only as the main character's memory flashback (once, in and back out), not
   for every scene change. Domitian video replaced by a real-war video in the Dec 6 slot.
+- 2026-12-05 (3): backgrounds "dry" -> colourful, detailed, meaningful sets (see BACKGROUNDS);
+  story -> the deadliest wars (chose: Taiping Rebellion, started by a man who failed an exam 4 times).

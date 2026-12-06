@@ -48,6 +48,8 @@ workspace, so change them to your work dir.
    - Change the shot about every 2 s. Mix angles: low tracking, push-in, aerial, orbit, whip, dutch, POV.
    - Camera = pos/yaw/pitch/roll/fov per frame. Apply as rotation order YXZ, `(pitch, yaw+π, roll)`.
 5. Contact sheet first.
+   - Bundle once (`npx remotion bundle src/Root.tsx --out-dir build`) and render stills from `build`: about 5 s each.
+   - Sprites need the redraw fix in Sprite.tsx/Scene.tsx (window.__adv), or stills have no characters.
    - `stills.sh 0.4 <frames>`, then `sheet.py`.
    - Look at every shot with Read: no camera inside geometry, full bodies, nothing blocking the subject.
 6. Render: `WORK=<dir> N=<frames> COMP=<id> proj/render_all.sh`.

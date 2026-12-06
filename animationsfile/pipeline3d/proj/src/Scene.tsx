@@ -10,7 +10,8 @@ import * as S from './story';
 import {Sprite, Picture, gcSprites} from './Sprite';
 
 const CamRig: React.FC<{c: S.Cam}> = ({c}) => {
-  const {camera, scene} = useThree();
+  const {camera, scene, advance} = useThree();
+  (window as any).__adv = () => advance(performance.now());
   const cam = camera as THREE.PerspectiveCamera;
   cam.position.set(...c.pos);
   cam.rotation.order = 'YXZ';

@@ -30,7 +30,14 @@ export function tex(url: string, f: number, bump: () => void): THREE.Texture | n
         const hh = pending.get(url)!;
         pending.delete(url);
         bump();
-        continueRender(hh);
+        // force the r3f canvas to redraw with the new texture before the frame is captured
+        setTimeout(() => {
+          (window as any).__adv?.();
+          requestAnimationFrame(() => {
+            (window as any).__adv?.();
+            requestAnimationFrame(() => continueRender(hh));
+          });
+        }, 40);
       },
       undefined,
       (e) => cancelRender(e),

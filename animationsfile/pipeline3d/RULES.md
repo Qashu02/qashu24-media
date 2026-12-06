@@ -29,6 +29,9 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - (2026-12-05, 3) Prefer the DEADLIEST wars (huge real wars) with an absurd true cause or twist.
 - (2026-12-05, 2) The story must be a REAL WAR: actual battles, invasions, sieges, with a funny true
   twist inside the war. Not a non-war (the Domitian "fake prisoners" story was rejected as "so bad").
+- (2026-12-06) EVERY story needs a real TWIST: a surprising true reveal near the end that flips what the
+  viewer expected (not just "and then he did something else"). Write the twist in one line before scripting;
+  if the story has none, pick another story. Set it up early, hold it back, land it in the last 5-8 s.
 
 ## Picture
 - The channel's own ANIMATIONSFILE kit characters (cel_kit: gen.make / char_layers sprites),
@@ -46,6 +49,21 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   map), smoke, cranes.
 - Camera angle changes about every 2 seconds (cut, whip, orbit, crane, dive, push-in, dutch,
   POV, aerial). Camera never inside geometry.
+- (2026-12-06) PERSON-TO-PERSON camera: most shot changes must travel from one character to the other
+  (follow a look, a pointing hand, a handed/thrown object or a line of dialogue from speaker to listener:
+  a continuous pan/dolly/whip that starts on person A and lands on person B, an over-the-shoulder hand-off,
+  a rack from A in the foreground to B behind). Avoid shots that just jump to a new angle on the same person.
+- (2026-12-06) VARY THE CAMERA STYLE per video: the user noticed the same effects every time (push-in,
+  orbit, dutch, aerial crane, eye-dive). Before planning shots, read the camera log at the bottom of this file
+  for the last 3 videos and choose a different main set (e.g. long one-take follow, split-diopter two-shot,
+  top-down chessboard, mirror/reflection reveal, shadow reveal, foreground-object wipes, speed ramp, handheld
+  chase, slow zoom-out reveal, silhouette). Reuse at most 2 moves from the previous video. After publishing,
+  append "<date> <slug>: <moves used>" to the camera log.
+- (2026-12-06) NO FLICKER: the user saw the screen/background flickering. Never put two surfaces in the same
+  plane (floor tiles, wainscots, signs, decals, roads on ground: offset at least 2 cm, polygonOffset on decals);
+  keep the sun's shadow camera FIXED per scene (do not move it with the camera every frame; snap it to
+  shadow-map texels); camera.near >= 0.05 except in the eye-dive. QA: render 4 consecutive frames at 3
+  static-camera moments and diff them; the background must not change.
 - NO old-TV / black-screen finish: no grain, vignette, sepia tint, film weave, dust or
   hairlines. Clean, bright picture. (2026-12-04)
 - Characters do not always have open mouths; thumbnail faces use closed-mouth expressions
@@ -105,3 +123,10 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   for every scene change. Domitian video replaced by a real-war video in the Dec 6 slot.
 - 2026-12-05 (3): backgrounds "dry" -> colourful, detailed, meaningful sets (see BACKGROUNDS);
   story -> the deadliest wars (chose: Taiping Rebellion, started by a man who failed an exam 4 times).
+- 2026-12-06 (Lazarus dogs video): background/screen flickering (see NO FLICKER); story had no twist (see TWIST);
+  camera moves must go from one person to the other (see PERSON-TO-PERSON); camera effects are always the same
+  across videos (see VARY THE CAMERA STYLE).
+
+## Camera log (moves used per video; vary from the last 3)
+- 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
+  ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

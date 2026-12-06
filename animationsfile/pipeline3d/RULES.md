@@ -76,7 +76,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   (foreground prop, midground action, background landmark). No big blank walls or bare floors.
 
 ## Sound
-- NO background music. Real-world sound effects only (footsteps, doors, crowd, wind,
+- (2026-12-07, OVERRIDES the old no-music rule) The user asked for CURIOSITY BACKGROUND MUSIC that hooks the viewer:
+  a mysterious ticking/pizzicato bed in the hook, a heartbeat/tick build in the middle, a drop to silence before the
+  big reveal, a sting/twinkle on the twist, a playful resolve at the end (synth it with kit/sound.py, see
+  audio/music_k.py of the Dec 7 video), sidechain-ducked under the voice (about -25 LUFS before ducking), PLUS real SFX.
+- (old, replaced for music) NO background music. Real-world sound effects only (footsteps, doors, crowd, wind,
   engines, gunshot, coins...), as a bed ducked under the voice. Final about -14 LUFS.
 - Voice = the user's narrator clone (ZipVoice + pipeline3d/voice/prompt5.wav), ALWAYS with
   the fp32 ZipVoice models (text_encoder.onnx/fm_decoder.onnx, the less robotic ones), never
@@ -106,6 +110,18 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   voice/storytelling, characters, camera angles, sets/graphics, captions, sound effects,
   length/pacing, ending. Record answers below and apply them from the next video on.
 
+## Narrator + lip-sync + shot list (2026-12-07)
+- The narrator (voice clone) tells the story; whenever a character speaks, that character's face is ON SCREEN and the
+  mouth is lip-synced to the line (mouth shape from the line's loudness per frame: closed/open/wide/o), with a separate
+  character voice (Kokoro: sheriff am_onyx, wife af_bella, etc.). Keep the kit's hand-inked 3D-cel look the user liked.
+- Camera: plan the video as a timestamped SHOT LIST like the user's pasted example (one line per ~2 s beat: shot type +
+  move + subject + who speaks), e.g. low-angle frontal push-in hook, rotating top-down, whip-pan up to the next person,
+  crane-down establishing, boot-level tracking, OTS fly-through a door crack, pan from listener up to the speaker,
+  OTS push-in on the reply, macro insert, Dutch snap push-in, 90-degree profile two-shot with shake, floor-level tracking
+  of a sliding object, alternating counted cuts. The Dec 7 story.ts is the worked example.
+- Hook AND middle must create curiosity: a flash-forward hook + a question ("So how does that even happen?"), and a
+  mid-video tease ("Now watch the thief's eyes... Big mistake.") before the turn.
+
 ## Feedback log
 - 2026-12-03: characters must be the kit's ANIMATIONSFILE characters, full body; no music,
   real SFX; hook first; camera change every ~2 s; no always-open mouths (thumbnail too);
@@ -127,6 +143,14 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   camera moves must go from one person to the other (see PERSON-TO-PERSON); camera effects are always the same
   across videos (see VARY THE CAMERA STYLE).
 
+- 2026-12-07 (live request): copy the user's pasted shot-list camera style; 3D like the previous characters; narrator +
+  lip-sync when characters speak; curiosity hook + curious middle; curiosity BACKGROUND MUSIC (see Sound).
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
+- 2026-12-07 sheriff_hogtied_horse_thief_wife: low-angle frontal push-in, rotating top-down, whip-pan floor->doorway,
+  eye-dive flashback in/out of the tied sheriff's eye, crane-down over spruces, boot-level side tracking, OTS fly-through
+  door crack, high 3/4 ease-out, low pan thief->sheriff, OTS push-in on the wife, macro insert, Dutch snap push-in,
+  profile two-shot crash with shake, floor-level tracking of the sliding gun, alternating count cuts, floor POV through
+  the open door (gallop away), crane-up ending.

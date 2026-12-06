@@ -145,6 +145,8 @@ def head_fn(name, sp):
                 ch = [(sx*w*1.02, -20), (sx*w*1.0, 60), (sx*j*0.8, 118), (sx*j*0.55, 110), (sx*w*0.75, 40), (sx*w*0.88, -20)]
                 o += shape(ch, hc, 2.6, INK, 0.5, 1)
         o += ticks(-w*0.85, 20, -w*0.45, 60, 6, 4, 1.1, FINE, opacity=0.5)
+        if sp.get("bun"):
+            o += circle(0, -200, 58, hc, 3.2); o += stroke([(-30, -205), (25, -190)], 2, INK, opacity=0.5)
         # hats
         ht = sp["hat"]; h1, h2 = sp["hat_col"]
         if ht == "tricorn":
@@ -239,6 +241,16 @@ def body_fn(name, sp):
                     o += stroke([(sx*30, -400), (sx*52, -400)], 2.4, GOLD); o += stroke([(sx*30, -380), (sx*52, -380)], 2.4, GOLD)
         else:
             o += stroke([(0, -500), (0, -440)], 2.6, INK)
+        if sp.get("apron"):
+            ap = [(-sw*0.62, -560), (sw*0.62, -560), (sw*0.6, hem-20), (-sw*0.6, hem-20)]
+            o += shape(ap, sp["apron"], 3, INK, 0.4, 1)
+            o += shape([(-sw*0.42, -690), (sw*0.42, -690), (sw*0.5, -560), (-sw*0.5, -560)], sp["apron"], 2.6, INK, 0.3, 1)
+            o += stroke([(-sw*0.95, -560), (sw*0.95, -560)], 4, sp["apron"])
+        if sp.get("badge"):
+            import math as _m
+            cx, cy = -sw*0.5, -600
+            pts = [(cx + (34 if k % 2 == 0 else 15)*_m.sin(k*_m.pi/5), cy - (34 if k % 2 == 0 else 15)*_m.cos(k*_m.pi/5)) for k in range(10)]
+            o += shape(pts, GOLD, 2.4, INK, 0.2, 1); o += glint(cx-6, cy-8, 5)
         return o
     return body
 

@@ -9,6 +9,10 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   7:11 PM PKT that day). Start making the video 4 hours before the slot so it is finished,
   checked and scheduled before the slot.
 - 40-60 s, vertical 1440x2560 render, 30 fps. Upload private + publish_at, never public.
+- YOUTUBE CONNECTION (2026-12-06): Zapier's DEFAULT YouTube connection ("YouTube #3") is a different
+  channel (Little Helpers Club). Always pass connection_id 02dc40c3-46ba-896e-8643-3a7d9a66ddfb (titled
+  "YouTube" = ANIMATIONSFILE, UCGWTvFVyi17U-p5tmeNE2Jw) to every YouTube action, and check the upload
+  result says channelTitle ANIMATIONSFILE. Playlist "Crazy True History, Animated 📜" = PLdIsdqtJ2pJk.
 - Vertical 1080x1920 thumbnail on every YouTube upload (run "Update Video Thumbnail"
   after the upload until the result shows shortsAspectRatio).
 

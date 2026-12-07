@@ -8,7 +8,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   New York, on YouTube, TikTok and Instagram (set 2026-12-04; the first was made public at
   7:11 PM PKT that day). Start making the video 4 hours before the slot so it is finished,
   checked and scheduled before the slot.
-- 40-60 s, vertical 1440x2560 render, 30 fps. Upload private + publish_at, never public.
+- (2026-12-07, overrides 40-60 s) About 40 s (38-43 s), vertical 1440x2560 render, 30 fps. Upload private + publish_at, never public.
 - YOUTUBE CONNECTION (2026-12-06): Zapier's DEFAULT YouTube connection ("YouTube #3") is a different
   channel (Little Helpers Club). Always pass connection_id 02dc40c3-46ba-896e-8643-3a7d9a66ddfb (titled
   "YouTube" = ANIMATIONSFILE, UCGWTvFVyi17U-p5tmeNE2Jw) to every YouTube action, and check the upload
@@ -75,6 +75,12 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   (sunset, storm, golden hour), ground detail (tiles, paths, grass tufts, puddles), depth layers
   (foreground prop, midground action, background landmark). No big blank walls or bare floors.
 
+- (2026-12-07, 3) CAMERA RHYTHM: the user said the angles were "satisfied but not best". Every shot change travels
+  PERSON TO PERSON (from the speaker to the listener, from the shooter to the target, from a face to the thing it
+  reacts to). ALTERNATE the speed of transitions: a FAST move (whip, snap push-in, speed-ramp track) followed by a
+  SLOW move (slow lateral dolly, slow creeping push, slow pan, slow crane), never several of the same speed in a row.
+  NO circling/orbiting camera at all (no orbit moves, no rotating top-down).
+
 ## Sound
 - (2026-12-07, OVERRIDES the old no-music rule) The user asked for CURIOSITY BACKGROUND MUSIC that hooks the viewer:
   a mysterious ticking/pizzicato bed in the hook, a heartbeat/tick build in the middle, a drop to silence before the
@@ -119,6 +125,10 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   crane-down establishing, boot-level tracking, OTS fly-through a door crack, pan from listener up to the speaker,
   OTS push-in on the reply, macro insert, Dutch snap push-in, 90-degree profile two-shot with shake, floor-level tracking
   of a sliding object, alternating counted cuts. The Dec 7 story.ts is the worked example.
+- (2026-12-07, 3) HOOK + MIDDLE HOOKS that force viewers to keep watching: the first line shows the shocking moment AND
+  the first 3 s open a loop that only the ending closes ("But wait till you hear how he says sorry."). Put at least two
+  more open loops in the middle ("And what he says next? Saves his life.", "But here's the crazy part...") right before
+  the turn and before the twist.
 - Hook AND middle must create curiosity: a flash-forward hook + a question ("So how does that even happen?"), and a
   mid-video tease ("Now watch the thief's eyes... Big mistake.") before the turn.
 
@@ -145,6 +155,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 
 - 2026-12-07 (live request): copy the user's pasted shot-list camera style; 3D like the previous characters; narrator +
   lip-sync when characters speak; curiosity hook + curious middle; curiosity BACKGROUND MUSIC (see Sound).
+
+- 2026-12-07 (3, after the sheriff video): camera angles "satisfied but not best": person-to-person moves, mix fast and
+  slow transitions, no circling camera (see CAMERA RHYTHM); videos about 40 s; the middle of the story must also hook and
+  the hook must force viewers to keep watching (see HOOK + MIDDLE HOOKS). Asked for a Genghis Khan hidden/untold story
+  (made: Jebe shoots Genghis' horse in 1201, confesses, is spared and named "Arrow", later sends white-muzzled horses).
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

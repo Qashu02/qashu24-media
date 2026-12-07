@@ -169,3 +169,12 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   door crack, high 3/4 ease-out, low pan thief->sheriff, OTS push-in on the wife, macro insert, Dutch snap push-in,
   profile two-shot crash with shake, floor-level tracking of the sliding gun, alternating count cuts, floor POV through
   the open door (gallop away), crane-up ending.
+- 2026-12-08 genghis_jebe_horse_apology: hilltop low-angle push-up on the archer + fast whip down, slow lateral dolly person-to-person,
+  snap push-in, slow high crane over the armies, fast 3/4-front low tracking of the charge, OTS from the shooter -> follow-the-arrow
+  -> ground-level fall with shake, slow dolly along the prisoner line, hero low angle, whip to the line + slow drift, OTS behind the
+  listener, creeping suspense push, slow pan listener->speaker, 90-degree profile two-shot, low insert + fast tilt, speed-ramp
+  front tracking, slow crane reveal, macro tracking on a muzzle, pan horse->face, crane-up aerial ending. No orbits, no eye-dive.
+- VOICE NOTE (2026-12-08): the ZipVoice clone inserted junk words ("win wire", "had") in most lines this time; Kokoro am_michael
+  won. Kokoro needs lexicon entries for OOV words (lexicon-us-en.txt, e.g. genghis, makes, khan's, here's): check the OOV log.
+- SPRITE NOTE (2026-12-08): pipeline3d Sprite.tsx must notify EVERY instance when a texture loads (the example
+  genghis_2026-12-08/Sprite.tsx), or extra copies of the same sprite (crowds) vanish in stills/renders.

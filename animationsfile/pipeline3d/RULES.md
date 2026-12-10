@@ -3,14 +3,6 @@
 Every daily run reads this file first and follows every rule. When the user answers a
 feedback questionnaire, add the new rules here (newest at the bottom of the log) and push.
 
-## NEXT VIDEO (set 2026-12-10, remove this block once it is published)
-- Dec 11 slot: "Angels of Mons" (WW1 miracle), story B APPROVED by the user. Script (keep it): In 1914, British soldiers swore angels
-  saved them... and the angels came from a newspaper. / Mons, Belgium. The British are outnumbered, and running. / A month later, a writer
-  named Arthur Machen prints a little story: ghost archers from Agincourt shoot down the Germans. / It's fiction. Totally made up. / But
-  here's the crazy part. Churches reprint it. People swear it happened. Glowing angels! German bodies with arrow wounds! / Machen says,
-  "Guys... I made it up." / And people get angry... at him. / The man who invented the miracle... was the one nobody believed.
-  Use the painted parallax pipeline, no whooshes. If _published.md already has a Dec 11 line, it is done.
-
 ## Format
 - ONE video per day, every 24 hours, at 7:11 PM Pakistan time (Asia/Karachi) = 9:11 AM
   New York, on YouTube, TikTok and Instagram (set 2026-12-04; the first was made public at
@@ -228,3 +220,8 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   (toon.py caricature cast in the reference style + sets/scenes.py flat painted layers + engine.py camera) from now on. Rasterize atomically
   (two workers), keep architecture as sharp polygons (sshape), give each cached layer a depth-specific key, and keep image caches small
   (a worker was OOM-killed at 3.3 GB).
+- 2026-12-11 angels_of_mons_fake_miracle (parallax pipeline): low-angle push-up on a glowing angel, CU awe push, pull-back reveal of a
+  newspaper page, crane-down battlefield at dusk, low dolly along the German line, fast tracking retreat, office push, page slides into the
+  lens, ghost-archer low push, pan archers->Germans with arrows, sunburst speed ramp, church crane-down, pan lady->gent, preacher snap push,
+  street pan, poster insert, walk-in tracking, snap push on the confession, low angle on the angry crowd, dutch two-shot, pull-out with a
+  faint angel, end push. No whooshes.

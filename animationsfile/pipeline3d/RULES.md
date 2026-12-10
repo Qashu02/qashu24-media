@@ -33,6 +33,10 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   viewer expected (not just "and then he did something else"). Write the twist in one line before scripting;
   if the story has none, pick another story. Set it up early, hold it back, land it in the last 5-8 s.
 
+- (2026-12-10) STORY THEME (user): WW1 stories where the hidden, UNEXPECTED ENEMY is an ANIMAL or nature that attacks or kills
+  soldiers (bees, hippos, lions, rats, snakes...), or a so-called MIRACLE of the war (Angels of Mons, the Miracle of the Marne...).
+  Still true, little-known, with a twist; propose the story and script for approval first when the user is present.
+
 ## Picture
 - The channel's own ANIMATIONSFILE kit characters (cel_kit: gen.make / char_layers sprites),
   FULL BODY in frame, inside a 3D cel-shaded Remotion world (pipeline3d/).
@@ -100,6 +104,9 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   day. Mix these; no orbiting.
 
 ## Sound
+- (2026-12-10) TRANSITION SOUNDS: the user disliked the whoosh/swish noise on transitions. NO synthetic whoosh on cuts. Leave
+  plain cuts silent (the music and room tone carry them); for a whip or big move use a soft real-world sound that belongs to the
+  scene (a wave splash, a sail flap, a door, footsteps, a gust of wind) at a low level, never a generic white-noise swoosh.
 - (2026-12-07, OVERRIDES the old no-music rule) The user asked for CURIOSITY BACKGROUND MUSIC that hooks the viewer:
   a mysterious ticking/pizzicato bed in the hook, a heartbeat/tick build in the middle, a drop to silence before the
   big reveal, a sting/twinkle on the twist, a playful resolve at the end (synth it with kit/sound.py, see
@@ -183,6 +190,9 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   (see BACKGROUNDS NOT "AI SLOP"); the horse shape was weird (see HORSES/ANIMALS); the rider had no legs; use the
   characters in the user's attached pictures (see CHARACTER STYLE) and the camera style of the user's reference video
   (see CAMERA, 2026-12-10). Next topic: an unknown World War 1 story; the user approves the story and script first.
+
+- 2026-12-10 (2, after the Sea Devil video): transition noise "not good" (see TRANSITION SOUNDS); story wish: the unknown enemy
+  as an animal killing soldiers, or a miracle (see STORY THEME).
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

@@ -201,3 +201,12 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   won. Kokoro needs lexicon entries for OOV words (lexicon-us-en.txt, e.g. genghis, makes, khan's, here's): check the OOV log.
 - SPRITE NOTE (2026-12-08): pipeline3d Sprite.tsx must notify EVERY instance when a texture loads (the example
   genghis_2026-12-08/Sprite.tsx), or extra copies of the same sprite (crowds) vanish in stills/renders.
+- 2026-12-10 sea_devil_fake_wife (NEW 2.5D painted parallax pipeline, examples/luckner_2026-12-10_parallax, ~0.7 s/frame): low-angle hero push,
+  slow lateral dolly wide, CU side-eye + whip, whip landing on a coy wave, flash-forward OTS-style megaphone foreground, crane-down harbour,
+  macro prop-into-lens (cannon muzzle under sliding lumber), snap push on a speaking face, water-level push on a warship, pan person->person
+  in a cabin, slow dolly on a lying figure, snap push reveal, sunburst CU speed ramp, pan host->guest, sombre slow push, pull-out + whip,
+  crane-down atoll, zoom-out tiny boat on ocean, dutch-to-level push on the shouter, empty-deck pan reveal, two-shot end push. No orbit, no eye-dive.
+- PIPELINE NOTE (2026-12-10): the user disliked the low-poly 3D world (blocky horses, cone mountains). Use the painted parallax pipeline
+  (toon.py caricature cast in the reference style + sets/scenes.py flat painted layers + engine.py camera) from now on. Rasterize atomically
+  (two workers), keep architecture as sharp polygons (sshape), give each cached layer a depth-specific key, and keep image caches small
+  (a worker was OOM-killed at 3.3 GB).

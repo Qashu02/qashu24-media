@@ -59,8 +59,7 @@ put(S.lp(noise(fs(764)-fs(718)),300)*0.05,fs(718),1.0)  # hold rumble
 for t in (0.6,fs(140),fs(920),fs(1000),fs(1080),fs(1130)): put(gull(),t,0.8,rng.uniform(-0.5,0.5))
 put(creak(1.2),0.05,0.7,0.2); put(flag(fs(62)),0,0.5,-0.3)
 SH=[0,32,62,94,128,200,262,316,366,406,456,494,537,595,634,676,718,764,796,825,877,912,948,1020,1064,1114]
-for f in SH[1:]: put(S.whoosh(0.28),fs(f)-0.12,0.45)
-put(S.whoosh(0.45),fs(88),0.9); put(S.whoosh(0.45),fs(868),0.9)   # whips
+put(flag(0.6),fs(88),0.5); put(flag(0.6),fs(868),0.5)   # whips: soft sail flap, no whoosh
 put(S.pop(),fs(100),0.35)                                         # coy wave
 # harbor
 for k in range(9): put(step(),fs(205)+k*0.34,0.6,-0.2)

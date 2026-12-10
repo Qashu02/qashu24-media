@@ -53,6 +53,25 @@ def char_layer(c, st, x, y, z, s=1.0):
     """character standing with feet at world (x,y) at depth z; s = size factor (1.0 = ~1080 units tall)"""
     return dict(char=c, st=st, x=x, y=y, z=z, s=s)
 
+_gh = {}
+def ghostify(im, col=(200, 235, 255)):
+    k = id(im)
+    if k in _gh: return _gh[k]
+    a = im.getchannel("A")
+    g = Image.new("RGBA", im.size, col + (0,))
+    lum = im.convert("L").point(lambda v: 150 + v*0.42)
+    tint = Image.merge("RGBA", (lum.point(lambda v: min(255, v*col[0]/235)), lum.point(lambda v: min(255, v*col[1]/235)), lum.point(lambda v: min(255, v*col[2]/235)), a.point(lambda v: int(v*0.82))))
+    pad = 60
+    big = Image.new("RGBA", (im.width + 2*pad, im.height + 2*pad), (0, 0, 0, 0))
+    glow = Image.new("RGBA", big.size, col + (0,))
+    ga = Image.new("L", big.size, 0); ga.paste(a, (pad, pad)); ga = ga.filter(ImageFilter.GaussianBlur(28)).point(lambda v: int(min(255, v*1.4)))
+    glow.putalpha(ga)
+    big.alpha_composite(glow); big.alpha_composite(tint, (pad, pad))
+    big.info["mg"] = im.info.get("mg", 0) + pad; big.info["padx"] = pad
+    if len(_gh) > 40: _gh.clear()
+    _gh[k] = big
+    return big
+
 # ---- camera / render
 def put(canvas, im, cx, cy, sc, rot=0.0, flip=False, alpha=1.0):
     """paste im scaled by sc with its top-left at (cx,cy) screen"""
@@ -88,12 +107,13 @@ def render(layers, cam, bg="#000000"):
         k = F / d * zm
         if "char" in L:
             im = char_img(L["char"], L["st"])
+            if L.get("ghost"): im = ghostify(im)
             s = L.get("s", 1.0)
             sc = k * s / CS
             fx = (L["x"] - cx) * k + W/2; fy = (L["y"] - cy) * k + H/2
             flip = L["st"].get("flip", False)
             bob = L["st"].get("bob", 0) * k * s
-            ax = (-BODY_BOX[0]) * CS
+            ax = (-BODY_BOX[0]) * CS + im.info.get('padx', 0)
             ox = fx - (im.width - ax if flip else ax) * sc
             oy = fy - ((-BODY_BOX[1]) * CS + im.info.get('mg', 0)) * sc + bob
             if L.get("rot"):

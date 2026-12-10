@@ -193,6 +193,7 @@ def body_svg(c, armF="down", armB="down", walk=0.0, sit=False):
         s += hand(wr[0], wr[1], ang, SK, c.get("glove"), 2.5)
         if c.get("props", {}).get(pose): s += c["props"][pose](wr[0], wr[1], ang)
         return s
+    if c.get("back_fn"): o += c["back_fn"]()
     o += arm(shB, armB, coat, True)
     # legs
     if c.get("dress"):

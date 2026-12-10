@@ -81,6 +81,24 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   SLOW move (slow lateral dolly, slow creeping push, slow pan, slow crane), never several of the same speed in a row.
   NO circling/orbiting camera at all (no orbit moves, no rotating top-down).
 
+- (2026-12-10) CHARACTER STYLE (user's reference stills): bold caricature historical figures in the style of the user's
+  pictures: thick dark ink outlines, long exaggerated heads, big noses, heavy-lidded half-closed eyes, small smug smiles
+  with visible teeth or closed lips, flat warm colours with one soft shadow tone, detailed period costume (wigs, hats,
+  collars, medals, buttons). Draw ORIGINAL characters in this style for each story (never copy another channel's exact
+  characters). Riders on horses MUST show both legs straddling the horse with feet in stirrups.
+- (2026-12-10) HORSES/ANIMALS: correct anatomy (long legs with knees and hooves, deep chest, arched neck, proper head
+  and ears, tail); compare the silhouette with a real horse photo before rendering; no blob or stretched shapes.
+- (2026-12-10) BACKGROUNDS NOT "AI SLOP": hand-painted graphic sets like the user's reference video: simple bold
+  shapes, clean flat colour planes with soft gradients (sunset orange/pink sky, deep blue shadow side), crisp ink edges
+  on buildings and props, a few purposeful details, atmospheric haze for distance. No noisy over-detailed textures,
+  no random clutter, no melted/warped shapes, no generic stock look.
+- (2026-12-10) CAMERA (user's reference video, 39 s, ~34 cuts = a new shot every 1.1-1.5 s): low-angle hero shots of
+  riders coming at camera; extreme close-up inserts of hands/props (a gun drawn, a gun handed over); the PROP POINTED
+  INTO THE LENS in the foreground with the face behind it; tight reaction close-ups that hold 2-3 beats of changing
+  expression; wide shots with the character small in a big set; over-the-shoulder two-shots between speaker and
+  listener; crowd shots from behind the crowd toward a speaker; a training montage of short wide shots changing time of
+  day. Mix these; no orbiting.
+
 ## Sound
 - (2026-12-07, OVERRIDES the old no-music rule) The user asked for CURIOSITY BACKGROUND MUSIC that hooks the viewer:
   a mysterious ticking/pizzicato bed in the hook, a heartbeat/tick build in the middle, a drop to silence before the
@@ -160,6 +178,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   slow transitions, no circling camera (see CAMERA RHYTHM); videos about 40 s; the middle of the story must also hook and
   the hook must force viewers to keep watching (see HOOK + MIDDLE HOOKS). Asked for a Genghis Khan hidden/untold story
   (made: Jebe shoots Genghis' horse in 1201, confesses, is spared and named "Arrow", later sends white-muzzled horses).
+
+- 2026-12-10 (live, after the Genghis/Jebe video): camera angles OK, but the background still looks like AI slop
+  (see BACKGROUNDS NOT "AI SLOP"); the horse shape was weird (see HORSES/ANIMALS); the rider had no legs; use the
+  characters in the user's attached pictures (see CHARACTER STYLE) and the camera style of the user's reference video
+  (see CAMERA, 2026-12-10). Next topic: an unknown World War 1 story; the user approves the story and script first.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

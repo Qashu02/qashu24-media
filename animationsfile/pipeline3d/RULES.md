@@ -225,3 +225,8 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   lens, ghost-archer low push, pan archers->Germans with arrows, sunburst speed ramp, church crane-down, pan lady->gent, preacher snap push,
   street pan, poster insert, walk-in tracking, snap push on the confession, low angle on the angry crowd, dutch two-shot, pull-out with a
   faint angel, end push. No whooshes.
+- 2026-12-12 battle_of_the_bees_tanga (parallax pipeline, examples/tanga_2026-12-12_parallax): low-angle swarm chase at camera, bee-in-the-lens CU, slow lateral dolly
+  shore->sulking general, ONE eye-dive memory (into Aitken's eye on the ship, past opens from the pupil; back out of his eye after the rout), crane-down
+  over the fleet, low tracking landing, snap push on the boast, slow crane over a marching column, pan column->Lettow-Vorbeck behind foreground leaves, tilt up
+  face->hives, macro hive insert, muzzle-flash snap, slow creeping push as bees pour out, dutch shake shout, speed-ramp rout, slow push on a stung face,
+  newspaper slide-in over a reader, sunburst speed ramp, pan askari->Lettow swatting, fast beach tracking, crane-up reveal of the captured loot + end push. No orbit, no whooshes.

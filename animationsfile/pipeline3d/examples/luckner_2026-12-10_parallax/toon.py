@@ -253,7 +253,7 @@ def raster(key, svg, x0, y0, w, h, scale=SCALE):
     os.replace(path + f".{os.getpid()}.png", path)
     return path
 
-HEAD_BOX = (-300, -400, 620, 700)   # head-local coords (head centre at 0,0)
+HEAD_BOX = (-300, -620, 620, 920)   # head-local coords (head centre at 0,0)
 BODY_BOX = (-600, -1060, 1200, 1090)
 HEAD_AT = (7, -838)                 # where head centre sits on the body
 

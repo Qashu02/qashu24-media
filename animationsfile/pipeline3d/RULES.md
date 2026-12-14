@@ -210,6 +210,16 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   KEEP the earlier camera language on every video: cranes up/down, camera travelling from person to person, whip pans with motion
   smear across cuts, snap/whip-ins, low hero angles, POV/over-the-shoulder, a mix of fast and slow moves, ONE eye-dive memory
   (into the main character's pupil, next scene opens from the iris), no orbit. Photo backgrounds do not change this.
+- 2026-12-14 (live, 4) v3 feedback -> STANDING RULES (examples/gevaudan_2026-12-14_v3/shots3.py):
+  * A REAL new camera angle every ~2 s = a new SHOT: different framing (wide / medium / close-up / extreme close-up / low angle /
+    over-the-shoulder / dutch / reverse) AND a different background photo (or a clearly different part of it) for every shot.
+    No sliding/panning photo plates and no characters drifting across the frame; inside a shot the camera only pushes in gently.
+  * Characters TALK TO EACH OTHER: give them short dialogue lines in their own Kokoro voices (narrator am_michael 16; e.g. bm_george 26,
+    am_onyx 17, am_puck 18, bm_lewis 27, bm_fable 25, am_fenrir 14) with lip-sync from per-speaker envelopes (assemble.py env.json),
+    cut shot / reverse-shot between speakers in close-up.
+  * WHITE sticker outline (~9 px) around every character and animal (outline() in shots3.py).
+  * Animals must be well drawn with real anatomy (beast2.py: deep chest, maned shoulders, jointed legs, paws, long snout, bushy tail).
+  * Use 2+ Unsplash photos per location so reverse/other angles change the background.
 - 2026-12-14 (live, 4) feedback on the Gevaudan v2 video ("still not good"):
   - REAL VIEW-ANGLE CHANGE every ~2 s: each new shot must look from a genuinely different viewpoint (front / reverse /
     side / high / low / close-up), with a DIFFERENT background photo or crop that matches that viewpoint. Never just pan or

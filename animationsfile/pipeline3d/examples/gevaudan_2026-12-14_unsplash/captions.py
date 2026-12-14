@@ -16,8 +16,20 @@ for (a,b),txt in zip(LN,lines):
         if len(cur)==3 or w[-1] in '.,?!' or (len(cur)==2 and len(''.join(cur))>12):
             chunks.append((ct[0][0],ct[-1][1],cur,ct)); cur=[];ct=[]
     if cur: chunks.append((ct[0][0],ct[-1][1],cur,ct))
+CUTS=[74,115,230,318,840,894,934,1186,1406]
+import numpy as np
+def smear(f):
+    # whip-pan motion smear across a cut: blend neighbours shifted sideways (fast camera whip)
+    for c in CUTS:
+        if c-3<=f<=c+2:
+            acc=None; d=1 if (c//2)%2 else -1
+            for k,w in zip(range(-2,3),(0.1,0.2,0.4,0.2,0.1)):
+                g=min(max(0,f+k),1465); a=np.asarray(Image.open(f'/home/claude/beast/frames/{g:04d}.jpg').convert('RGB'),np.float32)
+                a=np.roll(a,int(d*k*90),axis=1); acc=a*w if acc is None else acc+a*w
+            return Image.fromarray(np.clip(acc,0,255).astype(np.uint8))
+    return None
 def draw(f, src, dst):
-    im=Image.open(src).convert('RGB')
+    im=smear(f) or Image.open(src).convert('RGB')
     for c0,c1,ws,ts in chunks:
         if c0<=f<c1+4:
             d=ImageDraw.Draw(im); up=[w.upper() for w in ws]; sp=26

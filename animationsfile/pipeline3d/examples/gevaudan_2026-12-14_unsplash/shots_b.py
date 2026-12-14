@@ -81,9 +81,9 @@ MEAD=lambda: plate('meadow',(156,0,1844,3006),blur=2.5,bright=0.85)
 CITY=lambda: plate('courtyard',(710,500,2000,2793),blur=4.0,src='/home/claude/look/unsplash/')
 # ---------------------------------------------------------------- shots  fn(f, t) -> (img, (focus_y0, focus_y1))
 def s_hook(f,t):      # L0 low angle on the ridge: the giant beast howls in the fog, push-in
-    c=cam(0,2050,1500,-600+500*ease(t))
+    c=cam(0,2650-600*ease(t),1500,-700+450*ease(t))
     lay=[B(-200,1500,f,"howl",0.8,1.6)]
-    return comp(view(FOGS(),1.05,0.5,0.42),lay,c,under=lambda im: ridge(im,1950),shad=False),(600,2100)
+    return comp(view(FOGS(),1.05,0.5,0.55-0.13*ease(t)),lay,c,under=lambda im: ridge(im,1950),shad=False),(600,2100)
 def s_army(f,t):      # L1 dragoons flee across the meadow, beast chasing behind; fast lateral track
     x=-800+t*900
     lay=[ch(cc, st("shock","wide","raise","up2",f,off=k*7,walk=S.walk(f,k,1.4)), x+400+k*380,0,1300+k*60,1.0) for k,cc in enumerate((DRAGOON,DRAG2,DRAG3))]
@@ -91,7 +91,7 @@ def s_army(f,t):      # L1 dragoons flee across the meadow, beast chasing behind
     return comp(view(MEAD(),1.05,0.3+0.4*t,0.6),lay,cam(x,2250,1400,-200)),(900,2300)
 def s_france(f,t):    # L2 Versailles establishing, Louis struts in, slow crane down
     lay=[ch(LOUIS, st("smug","closed","chest","down",f,walk=S.walk(f,0,2.2) if t<0.7 else 0), -700+700*ease(min(1,t*1.4)),0,1300,1.0)]
-    return comp(view(VERS(),1.0,0.5,0.45+0.1*ease(t)),lay,cam(0,2200,1300,-300)),(900,2300)
+    return comp(view(VERS(),1.0,0.5,0.3+0.3*ease(t)),lay,cam(0,3300-1100*ease(t),1300,-500+200*t)),(900,2300)
 def s_stalk(f,t):     # L3a beast stalks through the foggy forest, low lateral dolly (foreground grass)
     x=-900+t*700
     lay=[B(x,1700,f,"crouch",0.3,1.5,sp=0.25)]
@@ -109,11 +109,11 @@ def s_size(f,t):      # L4b size reveal: tilt up from a tiny dragoon to the towe
     return comp(view(MEAD(),1.0,0.5,0.62-0.12*ease(t)),lay,c),(700,2300)
 def s_order(f,t):     # L5 Hall of Mirrors: Louis points, "send the soldiers!", slow push
     lay=[ch(LOUIS, st("anger","talk" if (f//4)%2 else "closed","point","down",f,bob=S.breathe(f,4,9)), -150,0,1250,1.0)]
-    return comp(view(MIRR(),1.0,0.5,0.6),lay,cam(80,2350,1250,-150+200*t)),(800,2400)
+    return comp(view(MIRR(),1.0,0.5,0.35+0.25*ease(t)),lay,cam(80,3400-1050*ease(t),1250,-250+200*t)),(800,2400)
 def s_duhamel(f,t):   # L6 Duhamel's "genius plan": finger up, dragoons behind, dutch push
     lay=[ch(cc, st("worry","closed","hold","down",f,off=k*9), -700+k*560,0,2100,1.0) for k,cc in enumerate((DRAG2,DRAG3,DRAGOON))]
     lay.append(ch(DUHAMEL, st("smug","smirk","up2","down",f,gaze=(1,-0.2)), -80,0,1150,1.0))
-    return comp(view(VILL(),1.0,0.45,0.58),lay,cam(-40,2380,1150,-100+200*ease(t),roll=3*t)),(800,2400)
+    return comp(view(VILL(),1.0,0.3+0.15*ease(t),0.58),lay,cam(-700+660*ease(t),2380,1150,-100+200*ease(t),roll=3*t)),(800,2400)
 def s_ladies(f,t):    # L7 reveal: three moustached dragoons in dresses, crane down from bonnets
     lay=[ch(cc, st(e,"closed","chest" if k==1 else "down","down",f,off=k*11,gaze=(1,0)), -560+k*560,0,1300,1.0) for k,(cc,e) in enumerate(((LADY1,"worry"),(LADY2,"smug"),(LADY3,"shock")))]
     return comp(view(MEAD(),1.0,0.5,0.6),lay,cam(0,2250+400*(1-ease(t)),1300,-250)),(800,2350)
@@ -137,12 +137,13 @@ def s_gunbearer(f,t): # L13 pan Louis -> Antoine, his own gun-bearer, in the Hal
     return comp(view(MIRR(),1.0,0.4+0.2*t,0.6),lay,cam(-500+1050*ease(t),2300,1300,-50)),(800,2350)
 def s_boom(f,t):      # L14a BOOM: Antoine fires across the meadow, a big wolf drops
     lay=[ch(ANTOINE, st("anger","closed","point","down",f), -650,0,1250,1.0), B(900,2100,f,"walk" if t<0.35 else "dead",0,1.0,sp=0.0)]
-    im=comp(view(MEAD(),1.0,0.5,0.6),lay,cam(-150,2300,1250,-250+120*t))
-    if 0.25<t<0.45: im=flash(im,720,1310,220,1-abs(t-0.33)*8)
+    w=ease(min(1,max(0,(t-0.3)/0.15)))
+    im=comp(view(MEAD(),1.0,0.35+0.3*w,0.6),lay,cam(-650+1550*w,2300,1250,-250+120*t))
+    if 0.15<t<0.32: im=flash(im,1050,1300,220,1-abs(t-0.22)*8)
     return im,(900,2400)
 def s_stuffed(f,t):   # L14b the stuffed wolf on show at Versailles, courtiers admire; tracking
     lay=[B(-200,1700,0,"walk",0,1.0,sp=0.0), ch(LOUIS, st("smug","smirk","chest","down",f,gaze=(-1,0),flip=True), 650,0,1350,1.0), ch(GENT, st("smug","closed","chest","down",f), -950,0,1450,1.0)]
-    return comp(view(VERS(),1.0,0.4+0.2*t,0.55),lay,cam(-300+500*t,2250,1400,-200)),(900,2300)
+    return comp(view(VERS(),1.0,0.35+0.3*ease(t),0.55),lay,cam(-950+1600*ease(t),2250,1400,-200)),(900,2300)
 def s_mission(f,t):   # L15 "Mission accomplished": Louis smug, slow push into the mirrors
     lay=[ch(LOUIS, st("smug","smirk","chest","down",f,bob=S.breathe(f,3,14)), 0,0,1200,1.0)]
     return comp(view(MIRR(),1.05,0.55,0.55),lay,cam(40,2380,1200,-300+400*ease(t))),(800,2400)
@@ -178,10 +179,29 @@ def s_shock(f,t):     # L20a Louis hears the news: shock, whip-in
     return comp(view(MIRR(),1.0,0.5,0.55),lay,cam(30,2380,1200,-450+700*ease(min(1,t*2.2),"out"))),(700,2400)
 def s_villager(f,t):  # L20b Chastel proud beside the beast he brought down, slow push to finish
     lay=[ch(CHASTEL, st("smug","smirk","hold","down",f,bob=S.breathe(f,3,14)), 420,0,1250,1.0), B(-1000,1500,0,"dead",0,1.3,sp=0.0)]
-    return comp(view(MEAD(),1.0,0.5,0.6),lay,cam(50,2300,1250,-350+300*ease(t))),(900,2400)
+    return comp(view(MEAD(),1.0,0.35+0.3*ease(t),0.6),lay,cam(-1000+1420*ease(t),2300,1250,-350+300*ease(t))),(900,2400)
 SHOTS=[(0,s_hook),(a(1),s_army),(a(2),s_france),(a(3),s_stalk),(a(3)+48,s_victim),(a(4),s_jaws),(a(4)+40,s_size),(a(5),s_order),(a(6),s_duhamel),
        (a(7),s_ladies),(a(8),s_bait),(a(9),s_tiktok),(a(10),s_notfooled),(a(11),s_hunter),(a(12),s_fails),(a(13),s_gunbearer),(a(14),s_boom),
        (a(14)+40,s_stuffed),(a(15),s_mission),(a(16),s_again),(a(17),s_papers),(a(18),s_chastel),(a(18)+60,s_aim),(a(19),s_over),(a(20),s_shock),(a(20)+50,s_villager)]
+EYE=(758,1679)
+def dive(im,k):
+    z=1+28*ease(k,'in'); e=ease(min(1,k*1.4))
+    cx=W/2+(EYE[0]-W/2)*e; cy=H/2+(EYE[1]-H/2)*e
+    w,h=W/z,H/z; x0=min(max(0,cx-w/2),W-w); y0=min(max(0,cy-h/2),H-h)
+    return im.transform((W,H),Image.EXTENT,(x0,y0,x0+w,y0+h),Image.BILINEAR)
+_mission=s_mission; _again=s_again
+def s_mission(f,t):   # push in, then DIVE into Louis's eye: his memory of the beast opens from the pupil
+    if t<0.55: return _mission(f,t)
+    im,fy=_mission(f,0.55); k=(t-0.55)/0.45
+    im=dive(im,k)
+    if k>0.6: im=S.iris(im,W*1.6*(1-(k-0.6)/0.4),c=(W/2,H/2))
+    return im,(0,H)
+def s_again(f,t):     # ...out of the pupil: the beast is back on the ridge
+    im,fy=_again(f,t)
+    if t<0.3:
+        k=t/0.3; im=S.zoom_to(im,W/2,H*0.45,1+3*(1-ease(k,"out"))); im=S.iris(im,W*1.7*ease(k,"out"),c=(W/2,H/2))
+    return im,fy
+SHOTS=[(a0,{'s_mission':s_mission,'s_again':s_again}.get(fn.__name__,fn)) for a0,fn in SHOTS]
 def frame(f):
     for i,(a0,fn) in enumerate(SHOTS):
         b0=SHOTS[i+1][0] if i+1<len(SHOTS) else TOTAL

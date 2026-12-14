@@ -166,14 +166,26 @@ def limb(pts, wcol, wd, sh=None):
     return o
 
 def hand(x, y, ang, SK, glove=None, size=1.0):
+    """cartoon hand: rounded palm, four chunky round-tipped fingers and a thumb (no thin claw strokes)"""
     col = glove or SK
     ca, sa = math.cos(ang), math.sin(ang)
     def R(px, py): return (x + (px*ca - py*sa)*size, y + (px*sa + py*ca)*size)
-    palm = [R(-6, -18), R(22, -22), R(38, -10), R(40, 10), R(26, 22), R(-4, 18)]
-    o = shape(palm, col, 3.2, INK, 0.4, 1)
-    for fy in (-14, -3, 8):
-        o += stroke([R(30, fy), R(48, fy+2)], 9, INK, taper=(0.05, 0.3)) + stroke([R(30, fy), R(46, fy+2)], 5.5, col, taper=(0.05, 0.3))
-    o += stroke([R(10, -20), R(18, -36)], 10, INK) + stroke([R(10, -20), R(18, -34)], 6, col)
+    def cap(px, py, r, c):
+        pts = [R(px + r*math.cos(k*math.pi/6), py + r*math.sin(k*math.pi/6)) for k in range(12)]
+        return shape(pts, c, 2.6, INK, 0.2, 1)
+    def finger(p0, p1, r):
+        o = stroke([R(*p0), R(*p1)], 2*r*size + 6, INK, taper=(0, 0))
+        o += stroke([R(*p0), R(*p1)], 2*r*size, col, taper=(0, 0))
+        tip = [R(p1[0] + r*math.cos(k*math.pi/8 - math.pi/2), p1[1] + r*math.sin(k*math.pi/8 - math.pi/2)) for k in range(9)]
+        o += poly_fill([R(*p0)] + tip, col) + stroke(tip, 3, INK, taper=(0, 0))
+        return o
+    o = ""
+    for fy, ln in ((-13, 50), (-4, 54), (5, 52), (14, 46)):
+        o += finger((24, fy), (ln, fy + 1), 5.2)
+    palm = [R(-6, -19), R(14, -22), R(30, -18), R(36, -4), R(34, 12), R(26, 21), R(6, 22), R(-6, 17)]
+    o += shape(palm, col, 3.2, INK, 0.4, 1)
+    o += finger((14, -15), (30, -25), 5.6)
+    o += stroke([R(26, -12), R(30, 14)], 2, INK, opacity=0.35)
     return o
 
 def body_svg(c, armF="down", armB="down", walk=0.0, sit=False):
@@ -190,8 +202,8 @@ def body_svg(c, armF="down", armB="down", walk=0.0, sit=False):
         s += stroke([((sh[0]+el[0])/2-8, (sh[1]+el[1])/2), ((sh[0]+el[0])/2+10, (sh[1]+el[1])/2+8)], 2.2, FINE, opacity=0.6) + stroke([(el[0]-10, el[1]-4), (el[0]+8, el[1]+10)], 2.2, FINE, opacity=0.6)
         if c.get("cuff"): s += stroke([(wr[0]-(wr[0]-el[0])*0.12, wr[1]-(wr[1]-el[1])*0.12), wr], 44, c["cuff"], taper=(0, 0), wobble=0.1)
         ang = math.atan2(wr[1]-el[1], wr[0]-el[0])
-        s += hand(wr[0], wr[1], ang, SK, c.get("glove"), 2.5)
         if c.get("props", {}).get(pose): s += c["props"][pose](wr[0], wr[1], ang)
+        s += hand(wr[0], wr[1], ang, SK, c.get("glove"), 2.5)
         return s
     if c.get("back_fn"): o += c["back_fn"]()
     o += arm(shB, armB, coat, True)
@@ -242,7 +254,7 @@ def raster(key, svg, x0, y0, w, h, scale=SCALE):
     return path
 
 HEAD_BOX = (-300, -400, 620, 700)   # head-local coords (head centre at 0,0)
-BODY_BOX = (-400, -1060, 800, 1090)
+BODY_BOX = (-600, -1060, 1200, 1090)
 HEAD_AT = (7, -838)                 # where head centre sits on the body
 
 def head_png(c, expr, mouth, gaze=(1, 0)):

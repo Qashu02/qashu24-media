@@ -193,6 +193,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 
 - 2026-12-10 (2, after the Sea Devil video): transition noise "not good" (see TRANSITION SOUNDS); story wish: the unknown enemy
   as an animal killing soldiers, or a miracle (see STORY THEME).
+- 2026-12-14 (live): HANDS must always be complete. A pointing/long arm pose was clipped by the body raster box (half hand / half
+  telegram) and the old hand looked like thin claws. Fixed in toon.py: BODY_BOX widened to (-600,-1060,1200,1090), new hand() with a
+  round palm, 4 chunky round-tipped fingers + thumb, and props are drawn BEFORE the hand so fingers grip them. Clear cache_toon/ after
+  any toon.py change. In QA, zoom on every hand in the contact sheet. Sample realistic sets + cinema grade (look still pending the
+  user's decision): examples/cinema_look_2026-12-14.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

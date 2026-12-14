@@ -198,6 +198,14 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   round palm, 4 chunky round-tipped fingers + thumb, and props are drawn BEFORE the hand so fingers grip them. Clear cache_toon/ after
   any toon.py change. In QA, zoom on every hand in the contact sheet. Sample realistic sets + cinema grade (look still pending the
   user's decision): examples/cinema_look_2026-12-14.
+- 2026-12-14 (live, 2): NEW LOOK. Backgrounds = real Unsplash photos (search + download_asset, crop to 9:16, slight blur) with the kit
+  characters composited on top (contact shadows, ground matched per photo), then the cinema grade (examples/gevaudan_2026-12-14_unsplash/
+  grade_mod.py: natural slightly desaturated colour, soft directional light, shallow depth of field, subtle motion blur, lens softness,
+  4% 35mm grain; no oversharpening/neon). This 4% grain REPLACES the old "no grain/old-TV finish" rule (no vignette-heavy TV look though).
+  Change the camera angle ~every 2 s. Animals in a story = drawn as a big hand-inked creature (beast.py) when the user asks for a "giant".
+  Stories: user wants the best-hooked story with spicy "if this happened today..." lines and a funny twist ending.
+  Encode at -b:v 12M so the MP4 stays < 100 MB for GitHub (grain inflates the size). ANIMATIONSFILE = Zapier YouTube connection
+  "YouTube" (02dc40c3-...), NOT the default "YouTube #3" (Little Helpers Club): always pass connection_id.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

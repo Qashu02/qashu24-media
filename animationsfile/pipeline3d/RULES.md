@@ -210,6 +210,17 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   KEEP the earlier camera language on every video: cranes up/down, camera travelling from person to person, whip pans with motion
   smear across cuts, snap/whip-ins, low hero angles, POV/over-the-shoulder, a mix of fast and slow moves, ONE eye-dive memory
   (into the main character's pupil, next scene opens from the iris), no orbit. Photo backgrounds do not change this.
+- 2026-12-14 (live, 4) feedback on the Gevaudan v2 video ("still not good"):
+  - REAL VIEW-ANGLE CHANGE every ~2 s: each new shot must look from a genuinely different viewpoint (front / reverse /
+    side / high / low / close-up), with a DIFFERENT background photo or crop that matches that viewpoint. Never just pan or
+    zoom the same flat photo for consecutive shots; panning one plate does not count as an angle change.
+  - Characters must not drift/slide around the frame; they stand (or walk only when the story says so), and the camera
+    does the moving between angles.
+  - Characters TALK TO EACH OTHER: give them short dialogue lines in their own voices (Kokoro voices per character),
+    face to face, lip-synced, shot / reverse-shot, alongside the narrator.
+  - WHITE OUTLINE (sticker outline, ~8-10 px) around every character and animal on photo backgrounds.
+  - Animals must be well drawn (proper anatomy: deep chest, jointed legs with paws, real wolf head and fur texture);
+    check them against a reference before rendering. The Gevaudan beast was judged not good enough.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

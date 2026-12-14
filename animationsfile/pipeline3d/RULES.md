@@ -206,6 +206,10 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   Stories: user wants the best-hooked story with spicy "if this happened today..." lines and a funny twist ending.
   Encode at -b:v 12M so the MP4 stays < 100 MB for GitHub (grain inflates the size). ANIMATIONSFILE = Zapier YouTube connection
   "YouTube" (02dc40c3-...), NOT the default "YouTube #3" (Little Helpers Club): always pass connection_id.
+- 2026-12-14 (live, 3): the user rejected small push/pan-only moves on the photo plates ("change it as you did on the previous videos").
+  KEEP the earlier camera language on every video: cranes up/down, camera travelling from person to person, whip pans with motion
+  smear across cuts, snap/whip-ins, low hero angles, POV/over-the-shoulder, a mix of fast and slow moves, ONE eye-dive memory
+  (into the main character's pupil, next scene opens from the iris), no orbit. Photo backgrounds do not change this.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

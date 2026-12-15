@@ -232,6 +232,17 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   - Animals must be well drawn (proper anatomy: deep chest, jointed legs with paws, real wolf head and fur texture);
     check them against a reference before rendering. The Gevaudan beast was judged not good enough.
 
+- 2026-12-15 (live, during the daily run): the Unsplash-photo version of the Mimi/Toutou video was rejected: "the camera angles and other
+  things were bad, the background should work as well, it should be like the previous videos' camera angles like the France taxis".
+  STANDING RULES from now on (override the 2026-12-14 Unsplash-photo look):
+  * Use the PAINTED PARALLAX pipeline (examples/taxis_2026-12-13_parallax + scenes from luckner/tanga/mons) for every video: hand-painted
+    layered sets at real depths so the camera moves THROUGH the set with parallax. No flat stock-photo backgrounds, no cinema grade/grain.
+  * Camera language = the taxis video: low tracking with speed ramps, prop/newspaper sliding into the lens, straight top-down map with an
+    animated route/arrows, slow lateral dollies along a line of people, snap push-ins on faces, crane-downs, pans person-to-person, a
+    silhouette shot against a giant moon, POV, sunburst inserts, ONE eye-dive memory (in and back out), slow zoom-out ending. No orbit.
+  * Keep from 2026-12-14: a new shot about every 1.5-2 s, characters talk to each other with lip-sync, white sticker outline on
+    characters/props in the foreground, complete hands. Worked example: examples/mimi_toutou_2026-12-15_parallax/shots2.py.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
@@ -269,3 +280,10 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   face->hives, macro hive insert, muzzle-flash snap, slow creeping push as bees pour out, dutch shake shout, speed-ramp rout, slow push on a stung face,
   newspaper slide-in over a reader, sunburst speed ramp, pan askari->Lettow swatting, fast beach tracking, crane-up reveal of the captured loot + end push. No orbit, no whooshes.
 - 2026-12-13 taxis_of_the_marne_meter (parallax pipeline, examples/taxis_2026-12-13_parallax): low tracking speed-ramp convoy, CU through the cab window with streaming lamps, meter prop-into-lens insert, straight top-down war map with creeping arrows, slow lateral dolly on marching Germans, snap push on a pointing officer, slow pan window->Gallieni, snap push, OTS on the order, crane-down over the cab rank, comic squeeze side shot, pan poilu->driver, whip to the 2nd driver, side-by-side race tracking, meter-in-foreground push, SILHOUETTE convoy across a giant moon, POV over the bonnet following a tail light (zoom push), pan poilus->German, newspaper slide-in over a sunburst, ONE eye-dive memory (into the old driver's eye at dawn, the meter spinning to 70,012 opens from the pupil, back out), pan driver->Gallieni with the bill, slow zoom-out payout reveal. No orbit, no whooshes.
+- 2026-12-15 mimi_toutou_navy_boats (painted parallax, shots2.py): low tracking speed-ramp beside the boat, snap push on a laughing German,
+  pan from the hull name up to a face, crane-down over the lake port, slow lateral dolly along the German crew, whip into London + low hero,
+  tilt face->skirt, pan to a shocked sailor, shaking torpedo flash, slow dolly two-shot at the HOTEL, newspaper slide-in, top-down Africa map
+  with the route drawing + stamps, SILHOUETTE crew dragging the boat past a giant moon, ONE eye-dive memory (jungle -> Admiralty -> back out),
+  OTS + reverse snap push dialogue, slow pan boat->enemy steamer, OTS gun flashes, sunburst name inserts with a whip, crane-up hero ending,
+  seagull landing on the deadpan prisoner.
+

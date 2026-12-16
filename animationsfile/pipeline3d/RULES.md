@@ -243,6 +243,16 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Keep from 2026-12-14: a new shot about every 1.5-2 s, characters talk to each other with lip-sync, white sticker outline on
     characters/props in the foreground, complete hands. Worked example: examples/mimi_toutou_2026-12-15_parallax/shots2.py.
 
+- 2026-12-16 (live, during the daily run): the user said the painted backgrounds are "not good" and asked for the REALISTIC look of the
+  2026-12-14 cinema-look sample (examples/cinema_look_2026-12-14: the right-hand taxi frame + the office frame): STANDING RULE from now on:
+  * Backgrounds = realistic procedural plates (numpy fbm textures, light falloff, haze, soft focus), built as PARALLAX LAYERS so the camera
+    language stays (sky z9000 / mountains z6200 / hills or town z3200-3400 / ground z1250, interiors = bg_office plate at z1900).
+    Worked example: examples/salonika_2026-12-16_real (plates.py + realism.py: depth-grouped soft focus, contact shadow under characters,
+    warm key light, natural desaturated grade, 4% grain).
+  * Characters and props stay the channel's cartoon style, crisp, with the white sticker outline, in front of the realistic plate.
+  * Objects/props (cars, boats, carts...) must be drawn carefully and look good ("the car should also be good").
+  * Make plate boxes big enough for every camera (sky to y -22000, hills/town down to y +3000) and QA the frame edges for bands.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
@@ -287,3 +297,8 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   OTS + reverse snap push dialogue, slow pan boat->enemy steamer, OTS gun flashes, sunburst name inserts with a whip, crane-up hero ending,
   seagull landing on the deadpan prisoner.
 
+- 2026-12-16 gardeners_of_salonika (realistic plates + parallax): low tracking speed-ramp along diggers, snap push on Clemenceau, dutch flash-forward
+  push on Ludendorff, crane-down over Salonika bay, slow lateral dolly along the landing army, low shovel-into-lens, slow pan along trenches, tilt up
+  to a gardener with a cabbage, newspaper slide-in, slow pan along the Bulgarian line, mosquito slide-in over a sunburst (whip), dolly along the
+  hospital queue, 1-vs-20 stamp, OTS dialogue, ONE eye-dive memory (dawn trench -> laughing Paris office -> back out), top-down map with arrows,
+  low charge tracking, shaking explosions, snap push surrender, telegram slide-in, dutch shake NEIN, pan Ludendorff->Kaiser, slow zoom-out ending.

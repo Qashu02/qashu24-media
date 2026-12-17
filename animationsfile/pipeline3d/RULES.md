@@ -302,3 +302,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   to a gardener with a cabbage, newspaper slide-in, slow pan along the Bulgarian line, mosquito slide-in over a sunburst (whip), dolly along the
   hospital queue, 1-vs-20 stamp, OTS dialogue, ONE eye-dive memory (dawn trench -> laughing Paris office -> back out), top-down map with arrows,
   low charge tracking, shaking explosions, snap push surrender, telegram slide-in, dutch shake NEIN, pan Ludendorff->Kaiser, slow zoom-out ending.
+- 2026-12-17 leaning_virgin_of_albert (realistic plates + parallax, examples/albert_2026-12-17_real): crane UP a tower from marching soldiers to the
+  sideways statue, slow creeping push on the statue in smoke, creeping push on the old Tommy looking up, ONE eye-dive memory (1918 -> 1915 opens
+  from the pupil as a crane-down from the upright statue -> back out after the moon shot), shell flash + shake on the dome, slow push as the statue
+  tips over, tilt from the engineer up the chain to the statue, OTS snap push on the Aussie, whip Aussie->Tommy, slow lateral dolly along the
+  Germans, stamp over a red sunburst, SILHOUETTE of the sideways statue against a giant moon, low speed-ramp tracking of the German charge, gun
+  flash beside the pointing officer, dome hit with shake, slow-motion fall following the statue down, dutch snap push on the officer, newspaper
+  slide-in above cheering soldiers, slow zoom-out to the empty tower top. No orbit, no whooshes. NOTE: newspaper/telegram fg layers: dx must be
+  about cam.x + 640 (layer x0 -760, s 0.15), or the paper ends up off-screen; encode at -b:v 12M (crf 18 gave 666 MB).

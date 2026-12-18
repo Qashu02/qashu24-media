@@ -37,6 +37,15 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   soldiers (bees, hippos, lions, rats, snakes...), or a so-called MIRACLE of the war (Angels of Mons, the Miracle of the Marne...).
   Still true, little-known, with a twist; propose the story and script for approval first when the user is present.
 
+- (2026-12-18, TOP PRIORITY, user: channel is ~1 month old with only 17 subscribers, "you have only one chance") THREE TWISTS per story:
+  a twist in the HOOK (first 3 s show a shocking/unexpected fact, not an establishing line), a MID twist at about 45-55% of the video
+  ("But here's what nobody expected..."), and the FINAL twist in the last 5-8 s. Before scripting, write the 3 twists as 3 one-line beats;
+  if a story cannot give 3 real, verified surprises, reject it. Research properly: compare at least 3 candidate stories (web search) and pick
+  the one with the most surprising beats, not the first one found.
+- (2026-12-18) EXCITEMENT ("excitement is low"): every line must push the story forward (no slow setup lines like "Okay, so. Place, year.");
+  faster, more energetic delivery (atempo 1.25-1.4, shorter gaps, 0.3-0.5 s pause only right before a twist), a new shot every 1-1.5 s,
+  an SFX hit + punch-in zoom or shake on every reveal word, constant movement in frame (people doing things, smoke, birds, flags).
+
 ## Picture
 - The channel's own ANIMATIONSFILE kit characters (cel_kit: gen.make / char_layers sprites),
   FULL BODY in frame, inside a 3D cel-shaded Remotion world (pipeline3d/).
@@ -72,7 +81,18 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   hairlines. Clean, bright picture. (2026-12-04)
 - Characters do not always have open mouths; thumbnail faces use closed-mouth expressions
   (smirk, shock with closed lips, side-eye).
-- Captions on (Luckiest, cream with yellow active word), above the bottom 25%.
+- (2026-12-18) BUSY, FULL SETS ("background was not full of things"): no near-empty plates. Every shot needs 3 filled depth layers:
+  FOREGROUND props near the lens (sandbags, crates, barrels, carts, wheels, lamps, wire, rubble, flags), MIDGROUND extras (a crowd of 6-12
+  people DOING things: carrying, digging, pointing, running, horses/vehicles), BACKGROUND landmarks + life (smoke columns, birds, banners,
+  distant buildings, searchlights). At least ~8 distinct objects visible per frame; QA: reject any frame where the background is mostly
+  empty sky/wall/ground.
+- (2026-12-18) HANDS DOWN BY DEFAULT ("the character's hand is up in every shot, not good"): idle/talking pose = arms down, hip, hold
+  (rifle/prop) or chest. Raised/pointing/up arms (raise, upF, up2, wave, point) ONLY on the one beat where the action needs it (a cheer at
+  the end, one point at the target), max once per character per video. QA: check every character's arms in the contact sheet.
+- (2026-12-18, replaces the old 3-word captions) CAPTIONS = ONE WORD AT A TIME, big (Luckiest ~170 px, cream/yellow, thick dark outline),
+  timed to each spoken word, never phrases or paragraphs. A caption must NEVER cover a face or mouth ("subtitles were on the character's
+  mouth"): place it in a clear area per shot (default y 74-80% of the height, just above the bottom 25%; if a face/body is there, move it to
+  the clearest band) and QA every shot for caption/face overlap.
 - BACKGROUNDS (2026-12-05, 3): rich, colourful, MEANINGFUL sets, never dry/empty: every set must
   say where we are (landmark buildings, flags/banners, lanterns, crowds of extras, props of the
   story, distant mountains/city skyline), saturated colour palette per place, a dramatic sky
@@ -252,6 +272,11 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Characters and props stay the channel's cartoon style, crisp, with the white sticker outline, in front of the realistic plate.
   * Objects/props (cars, boats, carts...) must be drawn carefully and look good ("the car should also be good").
   * Make plate boxes big enough for every camera (sky to y -22000, hills/town down to y +3000) and QA the frame edges for bands.
+
+- 2026-12-18 (after the Leaning Virgin of Albert video; channel ~1 month, 17 subscribers, "you have only one chance"): excitement still low
+  (see EXCITEMENT); backgrounds not full of things (see BUSY, FULL SETS); English subtitles sat on the characters' mouths and must be ONE word at
+  a time (see CAPTIONS); a character's hand was up in every shot (see HANDS DOWN BY DEFAULT); stories need a twist at the start, in the middle
+  and at the end, and stories must be researched better (see THREE TWISTS). Applies from the next video.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

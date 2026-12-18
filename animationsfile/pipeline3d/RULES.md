@@ -133,6 +133,13 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   audio/music_k.py of the Dec 7 video), sidechain-ducked under the voice (about -25 LUFS before ducking), PLUS real SFX.
 - (old, replaced for music) NO background music. Real-world sound effects only (footsteps, doors, crowd, wind,
   engines, gunshot, coins...), as a bed ducked under the voice. Final about -14 LUFS.
+- (2026-12-18, OVERRIDES the ZipVoice clone / Kokoro voice rules) ALL VOICES = GOOGLE AI STUDIO (Gemini TTS), because the user finds the
+  clone and Kokoro robotic. Use Zapier app "Google AI Studio (Gemini)" (selected_api GoogleMakerSuiteCLIAPI), action generate_audio (model
+  gemini TTS default, voiceName per character), one call per line, then stitch with ffmpeg. Narrator voice Fenrir (backup Puck); German officers
+  Algenib / Sadachbia; shocked/breathless characters Enceladus. If the Zapier connection is missing or fails, STOP and notify the user before
+  falling back to Kokoro.
+- (2026-12-18) TONE = JOYFUL: the narrator sounds happy and bubbly, laughing his way through the story (audible smile, little laughs), never
+  serious or dark; scripts are written with playful asides ("Yep.", "Nope!", "Seriously.").
 - Voice = the user's narrator clone (ZipVoice + pipeline3d/voice/prompt5.wav), ALWAYS with
   the fp32 ZipVoice models (text_encoder.onnx/fm_decoder.onnx, the less robotic ones), never
   int8 alone. The user said twice it sounds robotic/like reading (2026-12-04), so:
@@ -277,6 +284,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   (see EXCITEMENT); backgrounds not full of things (see BUSY, FULL SETS); English subtitles sat on the characters' mouths and must be ONE word at
   a time (see CAPTIONS); a character's hand was up in every shot (see HANDS DOWN BY DEFAULT); stories need a twist at the start, in the middle
   and at the end, and stories must be researched better (see THREE TWISTS). Applies from the next video.
+- 2026-12-18 (2): make the videos JOYFUL, and generate every voice with Google AI Studio (see ALL VOICES = GOOGLE AI STUDIO).
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

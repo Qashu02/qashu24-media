@@ -15,6 +15,8 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   result says channelTitle ANIMATIONSFILE. Playlist "Crazy True History, Animated 📜" = PLdIsdqtJ2pJk.
 - Vertical 1080x1920 thumbnail on every YouTube upload (run "Update Video Thumbnail"
   after the upload until the result shows shortsAspectRatio).
+- TITLES (2026-12-18, user: "titles are too lengthy", OVERRIDES every longer curiosity-title rule): 3-5 words + one emoji + " #shorts"
+  on YouTube (e.g. "Trumpets on a Speeding Train 🎺 #shorts"). Use the same short title + emoji (without #shorts) on TikTok and Instagram.
 
 ## Story
 - A unique, funny, little-known TRUE story (dead people only). Never a topic, person or event
@@ -299,6 +301,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * COMPLETE FRAMES: the main character is fully in frame (hat to shoes; captions may cover the legs), vehicles are not chopped off, and no shot is ever
     empty while waiting for something to enter. QA the first, middle and last frame of every shot for cut-off subjects.
   * Every set is filled in depth (foreground fence/props, action, landmarks, sky with clouds/birds/stars).
+- 2026-12-18 (4, live): titles too long -> 3-5 words + emoji + hashtag (see TITLES in Format).
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

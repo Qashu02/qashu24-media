@@ -138,6 +138,12 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   gemini TTS default, voiceName per character), one call per line, then stitch with ffmpeg. Narrator voice Fenrir (backup Puck); German officers
   Algenib / Sadachbia; shocked/breathless characters Enceladus. If the Zapier connection is missing or fails, STOP and notify the user before
   falling back to Kokoro.
+  HOW (tested 2026-12-18): the action reads the prompt WORD FOR WORD, so never put style instructions in it ("Say joyfully:" was spoken
+  aloud); carry the joy with punctuation (!, ..., CAPS) and the voice choice. Free tier = 10 requests/day PER MODEL (gemini-3.8-flash-tts
+  and gemini-3.8-flash-lite-tts each; 503 "high demand" happens, retry once), so make ONE request for the whole narrator part (lines joined
+  with " ... ") plus one per character line, then split the narrator file on its pauses. Check every take with action audio_understanding
+  (model gemini-3.5-flash-lite: exact transcript + tone). The audio URL host zapier-dev-files.s3.amazonaws.com must be on this
+  environment's network allowlist to download the files; if the download is refused, notify the user.
 - (2026-12-18) TONE = JOYFUL: the narrator sounds happy and bubbly, laughing his way through the story (audible smile, little laughs), never
   serious or dark; scripts are written with playful asides ("Yep.", "Nope!", "Seriously.").
 - Voice = the user's narrator clone (ZipVoice + pipeline3d/voice/prompt5.wav), ALWAYS with

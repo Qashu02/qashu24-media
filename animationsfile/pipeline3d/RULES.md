@@ -146,6 +146,14 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   with " ... ") plus one per character line, then split the narrator file on its pauses. Check every take with action audio_understanding
   (model gemini-3.5-flash-lite: exact transcript + tone). The audio URL host zapier-dev-files.s3.amazonaws.com must be on this
   environment's network allowlist to download the files; if the download is refused, notify the user.
+- (2026-12-18, OVERRIDES "Narrator voice Fenrir (backup Puck)") NARRATOR = CLEARLY MALE + FULL OF JOY. The user said the trumpet-train voice
+  sounded like a girl. Measured: the Fenrir narrator sat at a median pitch of ~185-230 Hz (female range), peaks above 300 Hz.
+  * Use a deeper male Google AI Studio voice: try Orus first, then Charon, then Algenib; do not use Fenrir or Puck for the narrator.
+    Male characters also get male voices; keep a female voice only for a female character.
+  * CHECK before rendering: median pitch (f0) of the narrator must be about 100-150 Hz and the 90th percentile under ~230 Hz. If it is higher,
+    try the next voice. Never raise the pitch in editing (no asetrate lift); speed up with atempo only.
+  * The joy must stay: lively pitch movement, smiling delivery, "Haha!", "Yep!", "!" and CAPS in the script. Deep but flat/serious = also rejected.
+    Generate 2 voices for the first lines, check both with audio_understanding ("male or female? joyful or flat?"), keep the male, most joyful one.
 - (2026-12-18) TONE = JOYFUL: the narrator sounds happy and bubbly, laughing his way through the story (audible smile, little laughs), never
   serious or dark; scripts are written with playful asides ("Yep.", "Nope!", "Seriously.").
 - Voice = the user's narrator clone (ZipVoice + pipeline3d/voice/prompt5.wav), ALWAYS with
@@ -302,6 +310,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
     empty while waiting for something to enter. QA the first, middle and last frame of every shot for cut-off subjects.
   * Every set is filled in depth (foreground fence/props, action, landmarks, sky with clouds/birds/stars).
 - 2026-12-18 (4, live): titles too long -> 3-5 words + emoji + hashtag (see TITLES in Format).
+- 2026-12-18 (5, live, applies from the next video): narrator sounded like a girl -> clearly male, fully joyful voice (see NARRATOR = CLEARLY MALE).
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

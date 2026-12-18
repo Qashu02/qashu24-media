@@ -292,6 +292,14 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   and at the end, and stories must be researched better (see THREE TWISTS). Applies from the next video.
 - 2026-12-18 (2): make the videos JOYFUL, and generate every voice with Google AI Studio (see ALL VOICES = GOOGLE AI STUDIO).
 
+- 2026-12-18 (3, live, after the first trumpet-train video: "why are you not using three.js... the character or background in the frame is not
+  complete, make it more engaging"). STANDING RULES, override the parallax/realistic-plate pipeline and the old "low-poly 3D" ban:
+  * Build every video as REAL 3D in THREE.JS: examples/trumpet_train_3d_threejs_2026-12-18 (3D caricature characters, ink outlines, toon light,
+    real sets and a real 3D camera). Reuse its lib.js and write new sets/props per story.
+  * COMPLETE FRAMES: the main character is fully in frame (hat to shoes; captions may cover the legs), vehicles are not chopped off, and no shot is ever
+    empty while waiting for something to enter. QA the first, middle and last frame of every shot for cut-off subjects.
+  * Every set is filled in depth (foreground fence/props, action, landmarks, sky with clouds/birds/stars).
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
@@ -350,3 +358,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   slide-in above cheering soldiers, slow zoom-out to the empty tower top. No orbit, no whooshes. NOTE: newspaper/telegram fg layers: dx must be
   about cam.x + 640 (layer x0 -760, s 0.15), or the paper ends up off-screen; encode at -b:v 12M (crf 18 gave 666 MB).
 - 2026-12-18 trumpet_train_doppler (realistic plates + parallax, examples/trumpet_train_2026-12-18): low speed-ramp tracking beside the wheels, snap push on the trumpeters, platform POV whoosh-past, footplate medium on the shouting scientist, crane-down to the platform, Doppler ring graphic over a sunburst (rings bunch up ahead), slow dolly along the waiting listeners, hailstorm crane + shaking close-ups, whip into June, hero close-up of the charging engine, listener double-take with the train streaking behind, ring graphic on the real train, confetti cheer, creep at dusk, tilt up to a starry sky, snap push head-shake, radar-gun medium, speeding car + stamp. No eye-dive this time.
+- 2026-12-18 trumpet_train_doppler_3d (three.js): 3/4 front of the charging train -> dolly back along it to the band, side tracking of the band, OTS behind the platform
+  crowd, snap push on the footplate, crane-down along the platform, high 3/4 with 3D sound rings, push on the listeners, winter crane-down, shaking snow push,
+  snap push on the frozen trumpeter, whip pan into June, low trackside charge, reverse angle behind the listener with the train passing, side-on ring shot,
+  rear 3/4 ring shot, low confetti push, dusk creep, night tilt up to the stars, head-shake push, roadside cop push, road pan following the car to the stop.

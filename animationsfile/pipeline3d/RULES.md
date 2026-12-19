@@ -317,6 +317,23 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   Wide shots are the minority (about 1 in 4). Put a fast whip pan (4th SH value 1/-1 = direction) on about a third of the cuts, not all.
   Worked example: examples/trumpet_train_3d_threejs_2026-12-18/main.js, array SH (41 shots) with helper sf(base,ry,azimuth,dist,t): dist 3.9-4.3
   keeps a character full body in frame. Before rendering, print the longest shot and look at the first + last frame of every shot.
+- 2026-12-19 (2, live, navy sea lions v1: "why is the outer so black, the eyes look like a sketch, make it normal, look at a picture first, 3D only"; then
+  "make the water more watery, clouds like clouds, the boat and its bow prettier"). STANDING RULES for every video from now on (override the ink-outline /
+  toon-light look of 2026-12-18):
+  * NO BLACK OUTLINES and no toon/cel shading on characters, props or sets. Smooth real 3D: MeshStandard/MeshPhysical materials, soft shadows, environment
+    reflections (text captions keep their dark outline).
+  * EYES = normal 3D eyes: round glossy eyeball with a coloured iris, pupil, catchlight and skin-coloured lids. Animals get their REAL eye type (a sea lion
+    has big, fully dark, shiny eyes with no white).
+  * REFERENCE FIRST: before modelling any animal, vehicle, boat or landmark, search real photos (Unsplash), LOOK at them, then model the shape from them.
+  * WATER = realistic: planar reflection, fresnel, moving ripples, turquoise-to-deep colour, sun glints, foam along hulls (water() in world2.js).
+  * CLOUDS = fluffy cumulus sprites lit from above (makeCloudTex), never grouped balls. BOATS = lofted curved hulls (hull()) with a raised raked bow,
+    varnished wood, teak deck, chrome details; never flat extruded blocks.
+  * BACKGROUND LIFE must look good too ("the mountains, the birds above, everything"; "trees and the lighthouse still not good; use a lovely colour theme"):
+    rolling smooth hills with soft field colours (coast()), full leafy trees + pines + blossom trees (treeGeos/plant), cottages, a detailed lighthouse
+    (lighthouse()), anatomical gulls with bent tapered wings (gull()), cobbles and brick textures, sandy seabed. No lumpy noise hills, no plain cylinders.
+  * COLOUR THEME: warm pastel (sky blue to peach horizon, cream clouds with lilac shade, turquoise water, fresh greens, coral red accents).
+  * Keep plants/props out of the camera's foreground; check the first and last frame of every shot.
+  * Worked example: examples/sea_lions_3d_threejs_2026-12-19 (lib.js, lion.js, world2.js, main.js).
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

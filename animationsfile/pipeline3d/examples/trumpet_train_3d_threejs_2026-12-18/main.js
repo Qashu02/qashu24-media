@@ -43,7 +43,7 @@ const env=window.ENV||{}; const talk=(w,f)=>{const e=env[w];return e?clamp((e[f]
 const seeGull=(f,x,y,z,n=4,sp=.1)=>gulls.forEach((g,i)=>{if(i>=n)return;g.visible=true;g.position.set(x+i*2.2-3+f*sp*(i%2?1:.8),y+sin(i*2.3+f/20)*.8+i*.5,z-i*1.4);g.rotation.y=PI/2;const a=sin(f/2.6+i)*.55;for(const[w,s]of g.w)w.rotation.z=s*a});
 // SHOTS
 const top=.62;
-const SH=[
+const OLD=[
 [0,55,(f,t)=>{mood('day');const X=70+f*.46;T.drive(X);play(f);steam(f,X,.46);const k=io((t-.3)/.55);look(ad(mix([17,4.6,7.6],[-2.4,3.7,11.6],k),X),ad(mix([2.2,2.7,0],[-8.3,2.5,0],k),X),lerp(52,50,k),lerp(.04,0,k));place(buys,X-1,1.27,0,.6,{f,l:'hip',r:'down',open:.7});seeGull(f,X-12,7.5,-4)}],
 [55,104,(f,t)=>{mood('day');const X=70+f*.46;T.drive(X);play(f,{ry:1.05});steam(f,X,.46);const k=out(t*1.6);look(ad(mix([-.8,2.0,12.6],[-3.4,2.3,11.2],k),X),ad(mix([-8.0,2.7,0],[-8.35,2.75,0],k),X),50,-.03);seeGull(f,X-18,7,-6)}],
 [104,152,(f,t)=>{mood('day');const X=-9+(f-104)*.52;T.drive(X);play(f);steam(f,X,.52);place(buys,X-1,1.27,0,-.4,{f});crowdRow(f,[[0,3.2,top,-4.2,-.5,{open:.95,l:'hip',mouth:.5}],[1,.6,top,-3.7,-.3,{open:.9}],[2,-2.2,top,-4.5,-.2,{open:.95,mouth:.4}],[3,-4.8,top,-3.8,-.3,{r:'up',mouth:.7}],[4,-7.6,top,-4.5,-.1,{mouth:.6,open:1}],[7,5.6,top,-3.7,-.5,{open:.9}],[6,-10.5,top,-4,-.1,{}]]);look(mix([11.5,3.3,-6.9],[10.6,3.0,-6.5],t),[-3,2.3,-1.6],50)}],
@@ -72,6 +72,59 @@ const SH=[
   place(cop,.9,0,-2.0,caught?.75:-.5,{f,r:caught?'up':[-.07,1.22,.5],l:caught?'hip':[.12,1.16,.46],open:.7,angry:.6,mouth:caught?.7:0,bob:caught?.05*Math.abs(sin(f/4)):0});radar.visible=!caught;radar.position.set(0,1.3,.56);pcar.visible=true;pcar.position.set(-8.5,0,-4.1);pcar.rotation.y=-.1;
   const k=io((f-1170)/18);const s=caught&&f<1196?.06:0;look([lerp(9.5,7.6,k)+sin(f*2.3)*s,lerp(2.4,3.5,k)+sin(f*3)*s,lerp(8,12.4,k)],mix([-9,1.8,1.2],[-1.5,2.1,0],k),lerp(48,52,k))}]
 ];
+// ---- v3: new angle every ~1-1.5 s, travelling person -> person. sf = single on a character: base pos, facing ry, camera azimuth from his face
+const sf=(b,ry,az,d,t,o={})=>{const dd=d*(1.07-.09*out(t*1.4)),a=ry+az,ty=o.ty??1.42;look([b[0]+sin(a)*dd,b[1]+(o.h??1.6),b[2]+cos(a)*dd],[b[0]+(o.dx||0),b[1]+ty,b[2]+(o.dz||0)],o.fov||50,o.roll||0)};
+const TB=(X,i)=>[X-5.9-i*1.72,1.45,i%2?.15:-.1], o=(i,f,a,b)=>{OLD[i][2](f,b==null?(f-OLD[i][0])/(OLD[i][1]-OLD[i][0]-1):a+(b-a)*clamp((f-CUR[0])/(CUR[1]-CUR[0]-1)))};
+let CUR;
+function carScene(f,X,rot,caught,copOn){modOn(f);ycar.visible=true;ycar.position.set(X,0,1.6);ycar.rotation.y=rot;ycar.w.forEach(w=>w.rotation.z=-X/.42);
+ carRide(buys,.2,.78,0,{f,l:[-.22,1.2,.5],r:[.22,1.2,.5],open:caught?1:.6,brow:caught?1:0,mouth:caught?0:.5,frown:caught,gx:caught?1:0});
+ [0,1,2].forEach(i=>{const c=tr[i];sc.attach(c);c.t.visible=true;c.t.position.set(0,.13,.26);c.t.rotation.set(-.12,0,0);carRide(c,-1.15-(i===1?.5:0),1.0,[-.62,0,.62][i],{f,l:[-.1,1.52,.6],r:[.1,1.5,.52],nod:-.12,open:caught?1:.6,turn:sin(f/5+i)*.1,brow:1,bob:.04*Math.abs(sin(f/3+i))})});
+ if(copOn){place(cop,.9,0,-2.0,caught?.75:-PI/2+.15,{f,r:caught?'up':[-.07,1.22,.5],l:caught?'hip':[.12,1.16,.46],open:.7,angry:.6,mouth:caught?.7:0,bob:caught?.05*Math.abs(sin(f/4)):0});radar.visible=!caught;radar.position.set(0,1.3,.56)}
+ pcar.visible=true;pcar.position.set(-8.5,0,-4.1);pcar.rotation.y=-.1}
+const ride=(f,v,f0,x0,op)=>{mood('day');const X=x0+(f-f0)*v;T.drive(X);play(f,op);steam(f,X,v);return X};
+const SH=[
+[0,34,(f,t)=>{const X=ride(f,.46,0,70,{});place(buys,X-1,1.27,0,.6,{f,l:'hip',open:.7});seeGull(f,X-12,7.5,-4);look(ad(mix([17,4.6,7.6],[14.6,3.4,7.2],io(t)),X),ad(mix([2.2,2.7,0],[1.2,2.7,0],io(t)),X),52,lerp(.04,0,t))}],
+[34,64,(f,t)=>{const X=ride(f,.46,0,70,{ry:.4});place(buys,X-1,1.27,0,.1,{f,l:'hip',r:'chest',open:.6,brow:1,tilt:.06*sin(f/6)});sf([X-1,1.27,0],.1,.28,4.3,t,{h:1.0,ty:1.5,roll:-.03})},1],
+[64,96,(f,t)=>{const X=ride(f,.46,0,70,{ry:1.05});seeGull(f,X-18,7,-6);look(ad(mix([-1.8,1.6,9.2],[-3.6,1.9,8.6],io(t)),X),ad([-8.2,2.75,0],X),52,-.03)},-1],
+[96,128,(f,t)=>{const X=ride(f,.46,0,70,{ry:.2,open:.95});sf(TB(X,1),.2,-.62,4.3,t,{h:1.9,ty:1.5,dx:.4,roll:.03})}],
+[128,152,(f,t)=>{const X=ride(f,.55,128,33,{});crowdRow(f,[[0,-.05,top,-3.3,.05,{open:1,mouth:.8,brow:1,turn:.35,l:'chin',r:'down'}],[3,1.4,top,-4.5,.1,{open:1,mouth:.6,turn:.4}],[4,-1.4,top,-4.5,0,{open:1,mouth:.9,turn:.4,brow:1}],[1,-.75,top,-6.6,.1,{open:.9,turn:.3}],[2,.75,top,-6.8,.1,{open:.9,turn:.3}]]);look([lerp(.5,.1,t),2.3,lerp(3.3,2.4,out(t*1.6))],[0,2.05,-4],50)},1],
+[152,177,(f,t)=>{const X=ride(f,.4,0,90,{ry:.2}),m=talk('B',f);place(buys,X-1,1.27,.25,.12,{f,mouth:m,open:.95,angry:.7,brow:1,nod:m*.12,bob:m*.05,l:'hip',r:'hip'});sf([X-1,1.27,.25],.12,.1,3.9,out(t*2),{h:1.75,ty:1.45})}],
+[177,200,(f,t)=>{const X=ride(f,.4,0,90,{ry:.2}),m=talk('B',f);place(buys,X-1,1.27,.25,-.3,{f,mouth:m,open:.85,angry:.8,nod:m*.12,bob:m*.05,l:'hip',r:[-.55,1.75,.35]});look(ad(mix([3.4,4.1,7.4],[3.0,3.8,6.8],t),X),ad([-2.6,2.5,0],X),54,.04)}],
+[200,216,(f,t)=>{const X=ride(f,.4,0,90,{mode:'hold',ry:.3,open:1,over:{0:{brow:1,r:'up'},1:{brow:1}}});tr[0].t.position.set(0,-.4,.3);const b=TB(X,0);look([b[0]+1.4,3.2,lerp(5.6,5.0,t)],[b[0]-.85,2.8,0],50,-.03)},-1],
+[216,235,(f,t)=>{mood('day');T.drive(1.5);play(f,{mode:'hold'});crowdRow(f,[[0,.1,top,-4.5,1.15,{l:'down',r:'chin',gx:.6,open:.8,turn:.1}],[1,-.35,top,-5.9,1.0,{open:.9,turn:.2}],[4,-3,top,-4.6,1.4,{}],[3,-3.8,top,-6.2,1.4,{}],[8,-6.5,top,-5,1.5,{}]]);look([lerp(5.2,4.8,t),2.4,-4.1],[0,2.05,-5.15],50)}],
+[235,264,(f,t)=>{mood('day');T.drive(1.5);play(f,{mode:'hold'});place(buys,3.2,top,-5.1,-PI/2+.2,{f,l:'hip',r:t>.35?[.2,2.45,.2]:'chest',open:.6,nod:t>.35?.12:0,brow:1});crowdRow(f,[[2,6.4,top,-4.2,-1.4,{}],[7,7.2,top,-6.4,-1.5,{open:.8}],[6,9.6,top,-4.9,-1.5,{}]]);look([lerp(-1.2,-.7,out(t*1.6)),2.2,-4.3],[3.2,2.05,-5.05],50,.02)},1],
+[264,292,(f,t)=>{o(5,f,0,.6)}],
+[292,319,(f,t)=>{const X=ride(f,.36,274,80,{ry:0});doRings(f,X-1,.30,3.0);const b=TB(X,0);look([b[0]+2.6,2.1,lerp(6.6,6.0,t)],[b[0]-.65,2.85,0],52,-.04)},-1],
+[319,351,(f,t)=>{mood('day');T.drive(-34);const e=i=>({f,r:i?'ear':'down',l:i?'down':'ear',tilt:(i?-1:1)*.14,gx:-.8,open:.85,turn:-.25});crowdRow(f,[[0,0,top,-3.4,0,e(1)],[3,1.75,top,-3.9,-.1,e(0)],[6,-1.75,top,-3.9,.1,e(0)],[8,-.9,top,-6.9,0,e(0)]]);sf([0,top,-3.4],0,-.3,4.9,t,{h:1.9})},1],
+[351,387,(f,t)=>{mood('day');T.drive(-34);const e=i=>({f,r:i?'ear':'down',l:i?'down':'ear',tilt:(i?-1:1)*.14,gx:-.8,open:.85,turn:-.25,brow:1});crowdRow(f,[[0,0,top,-3.4,0,e(1)],[3,1.75,top,-3.9,-.1,{...e(0),turn:.3,gx:.6}],[2,3.1,top,-6.4,0,e(1)]]);crowd[0].visible=false;sf([1.75,top,-3.9],-.1,.5,4.0,t,{h:1.2,ty:1.4,roll:-.03})}],
+[387,428,(f,t)=>{o(7,f,.1,.75)}],
+[428,460,(f,t)=>{mood('winter');winterOn(f);const X=-14+(f-387)*.12;T.drive(X);play(f,{mode:'hold',shiver:1,ice:1,frown:1});steam(f,X,.12);place(buys,X-1,1.27,0,.15,{f,l:'fold',r:'fold',frown:1,sad:1,open:.8,turn:sin(f*2.5)*.05,tilt:sin(f*2.1)*.02});sf([X-1,1.27,0],.15,.2,4.2,t,{h:1.7});hail(f,[X,0,2])},1],
+[460,486,(f,t)=>{mood('winter');winterOn(f);T.drive(-4);play(f,{mode:'hold',shiver:1,ice:1,frown:1,open:.9,over:{2:{l:'fold',r:'fold',brow:1}}});tr[2].t.position.set(0,-.35,.3);sf(TB(-4,2),.0,.5,4.0,t,{h:1.2,ty:1.5,roll:.03});hail(f,[-13,0,2])},-1],
+[486,526,(f,t)=>{mood('winter');winterOn(f);T.drive(-4);play(f,{mode:'hold',shiver:1,ice:1,frown:1,open:.75});look([lerp(-6.6,-8.4,io(t))+sin(f*2.1)*.012,3.0,7.6],[-11.8,2.75,0],52);hail(f,[-11,0,3])}],
+[526,568,(f,t)=>{mood('winter');winterOn(f);T.drive(-4);const m=talk('T',f);play(f,{mode:'hold',shiver:1,ice:1,frown:1,talk:1,m,over:{1:{open:.75,sad:1,nod:-.05*m,l:'fold',r:'fold'},2:{turn:.7,open:1}}});tr[1].t.position.set(0,-.35,.3);look([lerp(-9.4,-9.7,t),3.0,lerp(4.4,4.0,t)],[-12.1,2.75,0],50);hail(f,[-11.5,0,2])}],
+[568,611,(f,t)=>{mood('winter');winterOn(f);T.drive(-4);const m=talk('T',f),k=out((f-583)/7);play(f,{mode:'hold',shiver:1,ice:1,frown:1,talk:1,m,over:{1:{open:f>583?1:.7,brow:f>583?1:0,nod:-.05*m,l:'fold',r:'fold'}}});tr[1].t.position.set(0,-.35,.3);sf([-11.62,1.45,.15],.12,-.45,lerp(4.4,3.5,k),0,{h:1.5,ty:1.5,roll:.04*k+sin(f*2.3)*.004});hail(f,[-11.5,0,2])}],
+[611,646,(f,t)=>{o(10,f)}],
+[646,680,(f,t)=>{o(11,f,.4,1)}],
+[680,706,(f,t)=>{const X=ride(f,.5,646,88,{ry:.9,open:.95});sf(TB(X,0),.9,-.75,3.9,t,{h:1.2,ty:1.55,dx:.35,roll:-.05})},1],
+[706,732,(f,t)=>{const X=ride(f,.5,706,-10,{});crowdRow(f,[[1,25.75,top,-3.5,-.15,{l:'ear',open:.9,gx:-.6,turn:-.3,brow:1}],[5,24.2,top,-3.6,-.1,{r:'ear',open:.9,gx:-.6,turn:-.3}],[8,27.3,top,-4.8,-.2,{open:.8,turn:-.3}]]);look([lerp(27,26.4,t),2.1,1.5],[25,2.0,-4],50,.02)},-1],
+[732,757,(f,t)=>{o(13,f)}],
+[757,781,(f,t)=>{const X=ride(f,.5,732,9,{ry:PI}),m=talk('L',f);place(hero,25,top,-5.2,.1,{f,mouth:m,open:1,brow:1,r:'ear',bob:m*.06,turn:.25,nod:-.1});crowdRow(f,[[1,26.1,top,-7.4,0,{open:1,mouth:.4}],[9,23.4,top,-6.4,0,{open:.9}]]);sf([25,top,-5.2],.1,-.4,3.9,t,{h:.9,ty:1.55,roll:.04})}],
+[781,825,(f,t)=>{o(14,f)}],
+[825,857,(f,t)=>{o(15,f)}],
+[857,888,(f,t)=>{o(16,f)}],
+[888,914,(f,t)=>{o(17,f,0,1)}],
+[914,939,(f,t)=>{o(17,f,1,1);place(hero,-1.3,top,-3.9,.75,{f,l:'up',r:'up',mouth:.9,open:.9,bob:.1*Math.abs(sin(f/4))});look([lerp(2.6,2.2,t),1.6,lerp(.6,.2,t)],[-.35,2.15,-3.9],50,-.04)},1],
+[939,976,(f,t)=>{o(18,f)}],
+[976,1004,(f,t)=>{o(19,f,0,.25);look([lerp(28.3,28.0,t),2.2,lerp(.2,-.2,t)],[25.35,2.2,-4.7],54)}],
+[1004,1037,(f,t)=>{o(19,f,.35,1)}],
+[1037,1062,(f,t)=>{o(20,f)}],
+[1062,1086,(f,t)=>{o(20,f);place(crowd[0],23.55,top,-5.2,.5,{f,mouth:.8,open:1,brow:1,l:'chin',r:'down'});sf([23.55,top,-5.2],.5,-.35,3.9,t,{h:1.5,dx:.35})},-1],
+[1086,1112,(f,t)=>{o(21,f,0,.6)}],
+[1112,1152,(f,t)=>{o(21,f);sf([2.2,0,6.6],-PI/2+.95,.55,3.9,t,{h:1.0,ty:1.55,roll:-.04})}],
+[1152,1174,(f,t)=>{const X=-62+(f-1152)*.95;carScene(f,X,0,false,false);look([X+lerp(8.6,7.9,t),2.8,1.6+4.5],[X+.35,1.7,1.6],52,.03+.01*sin(f*2))},1],
+[1174,1188,(f,t)=>{carScene(f,-34+(f-1174)*2.05,0,false,true);look([6.9,2.8,-.9],[-9,1.4,-1.0],50)},-1],
+[1188,1233,(f,t)=>{const v=out((f-1188)/12);carScene(f,-3.5+v*2.9,-.18*v,true,true);const s=f<1196?.06:0;look([7.6+sin(f*2.3)*s,3.5+sin(f*3)*s,lerp(12.4,11.9,t)],[-1.5,2.1,0],52)}]
+];
 function carRide(c,lx,ly,lz,p){c.visible=true;const a=ycar.rotation.y;c.position.set(ycar.position.x+lx*cos(a)+lz*sin(a),ly-.2,ycar.position.z-lx*sin(a)+lz*cos(a));c.rotation.set(0,PI/2+a+(c===buys?0:.35),0);c.pose(p)}
 let wOn=false;function winterOn(){june.visible=false;winter.visible=true;T.snow.visible=true}
 function modOn(f){mood('day');june.visible=false;mod.visible=true;T.visible=false}
@@ -79,18 +132,21 @@ function beam(){}
 const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),EU=new THREE.Euler(),S1=new THREE.Vector3(1,1,1),P1=new THREE.Vector3();
 const hs=Array.from({length:700},()=>[rnd(),rnd(),rnd(),rnd()]);
 function hail(f,c){hailM.visible=true;hs.forEach((h,i)=>{const sp=.28+.2*h[3];const y=10-((f*sp+h[1]*10)%10);const x=c[0]+(h[0]-.5)*20-(10-y)*.22,z=c[2]+(h[2]-.5)*15;const dd=Math.hypot(x-cam.position.x,y-cam.position.y,z-cam.position.z);const s=dd<3.2?0.001:.6+h[3]*.8;M4.compose(P1.set(x,y,z),Q.identity(),S1.set(s,s*1.5,s));hailM.setMatrixAt(i,M4)});hailM.instanceMatrix.needsUpdate=true}
-function confetti(f,c){conf.visible=true;for(let i=0;i<420;i++){const h=hs[i];const y=8-((f*(.05+.05*h[3])+h[1]*8)%8);M4.compose(P1.set(c[0]+(h[0]-.5)*10+sin(f/9+i)*.3,y,c[2]+(h[2]-.5)*9),Q.setFromEuler(EU.set(f*.2+i,i,f*.13)),S1.set(1.2,1.2,1.2));conf.setMatrixAt(i,M4)}conf.instanceMatrix.needsUpdate=true}
+function confetti(f,c){if(CUR&&CUR[0]===914)c=[c[0]-1,0,c[2]-3.5];conf.visible=true;for(let i=0;i<420;i++){const h=hs[i];const y=8-((f*(.05+.05*h[3])+h[1]*8)%8);M4.compose(P1.set(c[0]+(h[0]-.5)*10+sin(f/9+i)*.3,y,c[2]+(h[2]-.5)*9),Q.setFromEuler(EU.set(f*.2+i,i,f*.13)),S1.set(1.2,1.2,1.2));conf.setMatrixAt(i,M4)}conf.instanceMatrix.needsUpdate=true}
 window.SH=SH.map(s=>s.slice(0,2));
+let WH=0;
 function setup(f){const i=Math.max(0,SH.findIndex(s=>f>=s[0]&&f<s[1])),s=SH[i]||SH[SH.length-1];
  june.visible=true;winter.visible=false;mod.visible=false;T.visible=true;T.snow.visible=false;[buys,cop,...crowd,tele,pcar,ycar,car2,hailM,conf,...puffs,...rings,...gulls].forEach(o=>o.visible=false);radar.visible=false;
  tr.forEach((c,k)=>{if(c.parent!==T)T.add(c);c.position.set(-5.9-k*1.72,1.45,k%2?.15:-.1);c.scale.setScalar(1);c.visible=false});
  for(const[g,v,o]of spins)g.rotation.z=f*v+o;
- s[2](f,(f-s[0])/(s[1]-s[0]-1));
+ CUR=s;s[2](f,(f-s[0])/(s[1]-s[0]-1));
+ const nx=SH[i+1];let w=0;if(s[3]&&f-s[0]<4&&s[0]!==611)w=s[3]*[.5,.26,.1,.03][f-s[0]];else if(nx&&nx[3]&&nx[0]-f<=3&&nx[0]!==611)w=-nx[3]*[0,.42,.18,.05][nx[0]-f];WH=w;if(w){cam.rotateOnWorldAxis(new THREE.Vector3(0,1,0),w);cam.updateMatrixWorld()}
  sky.position.copy(cam.position);star.position.copy(cam.position);const d=new THREE.Vector3();cam.getWorldDirection(d);const fx=Math.round((cam.position.x+d.x*9)/4)*4,fz=Math.round((cam.position.z+d.z*9)/4)*4;sun.target.position.set(fx,0,fz);const back=cam.position.z<-5&&d.z>0;sun.position.set(fx+(mod.visible?-16:14),34,fz+(back?-22:22));sun.target.updateMatrixWorld()}
 const CAP=window.CAP||[];
 function txt(s,x,y,sz,col,rot=0,al='center'){g2.save();g2.translate(x,y);g2.rotate(rot);g2.font=`${sz}px Luckiest`;g2.textAlign=al;g2.lineJoin='round';g2.strokeStyle='#1a0d08';g2.lineWidth=sz*.2;g2.strokeText(s,0,sz*.06);g2.strokeText(s,0,0);g2.fillStyle=col;g2.fillText(s,0,0);g2.restore()}
 window.frame=(f,o={})=>{setup(f);R.render(sc,cam);g2.drawImage(R.domElement,0,0);const u=W/1080;
  if(f>=611&&f<618){const a=(618-f)/7;g2.globalAlpha=.18;for(let k=1;k<6;k++){g2.drawImage(C2,k*26*a*u,0);g2.drawImage(C2,-k*26*a*u,0)}g2.globalAlpha=1}
+ if(Math.abs(WH)>.04){const a=Math.abs(WH)*2;g2.globalAlpha=.18;for(let k=1;k<6;k++){g2.drawImage(C2,k*20*a*u,0);g2.drawImage(C2,-k*20*a*u,0)}g2.globalAlpha=1}
  const pop=(a)=>{const x=clamp((f-a)/5);return x<=0?0:1+.35*sin(x*PI)*(1-x*.3)};
  if(f>=825&&f<857)txt('HIGH!',W*.5,H*.2,190*u*pop(828),'#ffd21f',-.07);if(f>=857&&f<888)txt('LOW...',W*.5,H*.2,190*u*pop(860),'#6fcbff',.06);
  if(f>=1188&&f<1191){g2.fillStyle=`rgba(255,255,255,${.85-(f-1188)*.28})`;g2.fillRect(0,0,W,H)}

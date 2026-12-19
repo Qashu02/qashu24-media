@@ -311,6 +311,12 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Every set is filled in depth (foreground fence/props, action, landmarks, sky with clouds/birds/stars).
 - 2026-12-18 (4, live): titles too long -> 3-5 words + emoji + hashtag (see TITLES in Format).
 - 2026-12-18 (5, live, applies from the next video): narrator sounded like a girl -> clearly male, fully joyful voice (see NARRATOR = CLEARLY MALE).
+- 2026-12-19 (live, trumpet-train video: "the angle does not change every 2 sec, it must change person to person, character to character").
+  STANDING RULE for every video: NO shot longer than ~45 frames (1.5 s; hard limit 60), so a 41 s video has ~35-42 shots. Each new shot moves to
+  ANOTHER character (speaker -> listener -> crowd -> hero...), from a clearly different side/height; never just a push-in on the same person.
+  Wide shots are the minority (about 1 in 4). Put a fast whip pan (4th SH value 1/-1 = direction) on about a third of the cuts, not all.
+  Worked example: examples/trumpet_train_3d_threejs_2026-12-18/main.js, array SH (41 shots) with helper sf(base,ry,azimuth,dist,t): dist 3.9-4.3
+  keeps a character full body in frame. Before rendering, print the longest shot and look at the first + last frame of every shot.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
@@ -374,3 +380,5 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   crowd, snap push on the footplate, crane-down along the platform, high 3/4 with 3D sound rings, push on the listeners, winter crane-down, shaking snow push,
   snap push on the frozen trumpeter, whip pan into June, low trackside charge, reverse angle behind the listener with the train passing, side-on ring shot,
   rear 3/4 ring shot, low confetti push, dusk creep, night tilt up to the stars, head-shake push, roadside cop push, road pan following the car to the stop.
+- 2026-12-19 trumpet_train_doppler_3d_v3 (three.js, 41 shots): character singles hopping scientist -> band -> crowd -> scientist -> band -> whispering couple ->
+  reverse on the scientist, whip pans between people, low side singles on a trumpeter, front/reverse on the shouting listener, OTS of the cop, car-mounted shot, wide stop.

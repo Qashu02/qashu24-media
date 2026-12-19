@@ -382,3 +382,6 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   rear 3/4 ring shot, low confetti push, dusk creep, night tilt up to the stars, head-shake push, roadside cop push, road pan following the car to the stop.
 - 2026-12-19 trumpet_train_doppler_3d_v3 (three.js, 41 shots): character singles hopping scientist -> band -> crowd -> scientist -> band -> whispering couple ->
   reverse on the scientist, whip pans between people, low side singles on a trumpeter, front/reverse on the shouting listener, OTS of the cop, car-mounted shot, wide stop.
+- 2026-12-19 navy_sea_lions (three.js, 49 shots, examples/sea_lions_3d_threejs_2026-12-19): low water-level shot of leaping sea lions, side tracking, deck line-up, low angle on the U-boat captain, single -> over-the-sea-lions reverse, ONE eye-dive memory
+  (into the admiral's pupil -> rowboat + periscope -> back out of his eye), hammer raise from below + crash shake, walk-in, side-eye three-shot, underwater sound rings and chase, pool wide -> water-level double-take, READY/SET/GO cutting person to person,
+  underwater charge at camera, dusk waiting gag, chalkboard reveal, from behind the audience -> reverse on the audience, poster push, zoom-out ending.

@@ -1,0 +1,2 @@
+Bat Bomb (2026-12-20). three.js 0.170 + esbuild. `npx esbuild main.js --bundle --format=iife --outfile=bundle.js`, then `node render.js out 1080 0-650` and `650-1303 thumb` in parallel (~40 min total).
+kit.js = painted materials (mats), K batcher, B-25 bomber, staff car, furry bat. sets.js = airfield (hangars, tower, mesas, bat hut), clinic, lab, office, cave, ice room. main.js = lights/moods, cast, fire+explosion sprites, shot list SH, time stop (wt), whip pans, one-word captions. a/mix.py = all sound effects + light music.

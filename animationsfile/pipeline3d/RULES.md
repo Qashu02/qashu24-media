@@ -360,6 +360,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Unsplash stays allowed (the user only asked WHY it is used): look at real photos as shape/colour REFERENCE only; never put a photo in the video.
   * VOICE = medium: not slow, not rushed (about 2.6-2.9 words per second; total speed-up about 1.1-1.18).
   * Textures and background colours must be better than the 2026-12-20 harbour test scene: finer, cleaner surfaces and richer colours.
+- 2026-12-20 (user, on the bat bomb v1): "screen is flickering", "background poora ana chahiye, sab cheezein manage karo, itna zoom nahi karna". RULES: (1) frame wide: whole background readable, whole characters or at least waist-up, every sign/board/text fully inside the frame, faces about 30% of the width, never an extreme close-up; (2) camera moves stay small and slow (no strong push-ins, no whip pans); (3) no flicker: no white flash frames, no blinking lights, never two boxes on the same plane (kit.js box() now adds a tiny random size so faces cannot z-fight), render at 1.33x and scale down to 1080; (4) before publishing run examples/bat_bomb_3d_threejs_2026-12-20/flick.py: shots without fast action should stay under about hf 4.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

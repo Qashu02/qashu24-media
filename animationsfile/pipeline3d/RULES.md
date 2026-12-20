@@ -353,6 +353,13 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
     instead of speeding up the voice.
   * Camera rule unchanged: a really different angle / person at least every 2 s (best 1-1.6 s).
   * Render at 1080x1920 (about 5 s/frame per process, two processes, about 1 hour for 45 s): start the render at least 1 h 45 min before the slot.
+- 2026-12-20 (3, live; the user stopped the Emden video: "change the story... why use Unsplash... make an experiment-type video done by some military for the first
+  time in the world... voice normal, medium fast... improve the texture and background colours of the last scene... first take approval of the story from me"):
+  * STORY THEME now: real MILITARY EXPERIMENTS that were tried for the FIRST TIME in the world (funny, true, with the three twists).
+  * When the user is in the chat: propose the story + script and WAIT for approval before any voice or render work.
+  * Do NOT use Unsplash (overrides "REFERENCE FIRST: search Unsplash" and all older Unsplash permissions).
+  * VOICE = medium: not slow, not rushed (about 2.6-2.9 words per second; total speed-up about 1.1-1.18).
+  * Textures and background colours must be better than the 2026-12-20 harbour test scene: finer, cleaner surfaces and richer colours.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

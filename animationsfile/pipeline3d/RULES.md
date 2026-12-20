@@ -344,6 +344,15 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * TIME-STOP EFFECT: freeze everything in the air (splashes, debris, birds, confetti, smoke, thrown objects) while ONE character keeps walking/talking, the
     camera glides slowly through the frozen scene, sound drops to a low hum, then time snaps back with a hit. Only when the story has a real moment for it
     (a reveal, an impact, a "wait, stop" beat); at most once per video, never as decoration.
+- 2026-12-20 (2, live, after the 5 s harbour test: "now generate scenes like this; the voice was too fast, fix it; keep the old rules, change every 2 sec; save
+  it"). STANDING RULES:
+  * EVERY video = the cinematic look of examples/cinematic_background_2026-12-20 (textured PBR sets, low sun, long shadows, cirrus sky, AO + bloom + grade). The
+    look is APPROVED.
+  * VOICE SPEED (overrides "atempo 1.25-1.4"): natural storytelling pace. Total speed-up of the Google voice at most ~1.05-1.12, keep its own pauses, 0.15-0.3 s
+    between sentences, 0.4-0.6 s before a twist. Target about 2.3-2.6 words per second over the whole video: so write SHORT scripts (95-110 words for ~43 s)
+    instead of speeding up the voice.
+  * Camera rule unchanged: a really different angle / person at least every 2 s (best 1-1.6 s).
+  * Render at 1080x1920 (about 5 s/frame per process, two processes, about 1 hour for 45 s): start the render at least 1 h 45 min before the slot.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

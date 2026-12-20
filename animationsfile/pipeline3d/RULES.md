@@ -334,6 +334,16 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * COLOUR THEME: warm pastel (sky blue to peach horizon, cream clouds with lilac shade, turquoise water, fresh greens, coral red accents).
   * Keep plants/props out of the camera's foreground; check the first and last frame of every shot.
   * Worked example: examples/sea_lions_3d_threejs_2026-12-19 (lib.js, lion.js, world2.js, main.js).
+- 2026-12-20 (live; the user sent 8 stills of a 3D history channel: "I want backgrounds like this", and "add effects like time stopped, things frozen in
+  the air while the person keeps moving, but only when needed"). Sample made: examples/cinematic_background_2026-12-20 (sample.jpg). STANDING RULES:
+  * BACKGROUND LOOK (overrides the warm-pastel / smooth plain surfaces of 2026-12-19): cinematic late-afternoon or blue-hour light. LOW sun with LONG shadows
+    across the ground, deep blue sky going to peach with stretched cirrus, haze in the distance, ambient occlusion, slight bloom, warm/cool grade. REAL SURFACE
+    TEXTURES with bump + roughness on everything (cracked concrete slabs, brick, planks, rust, canvas). Accurate detailed machines (rivets, plates, cables,
+    wires). Foreground, middle and far props in every frame, small life (birds, weeds, pebbles). Vary light per story: golden hour, snowy blue shadows, dusk lamps.
+  * Take only the lighting/texture/detail level from references. Sets, vehicles and characters stay our own original designs.
+  * TIME-STOP EFFECT: freeze everything in the air (splashes, debris, birds, confetti, smoke, thrown objects) while ONE character keeps walking/talking, the
+    camera glides slowly through the frozen scene, sound drops to a low hum, then time snaps back with a hit. Only when the story has a real moment for it
+    (a reveal, an impact, a "wait, stop" beat); at most once per video, never as decoration.
 
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw

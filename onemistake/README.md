@@ -1,0 +1,94 @@
+# One Mistake — daily Short pipeline (fully cloud)
+
+Channel: **One Mistake** (YouTube, channel id UCIrr8QdevpMs9CKSCkTnrrQ, Zapier YouTube connection id
+`0202007f-9e66-81cd-b202-29003461332e`, called "YouTube #2"; the default YouTube connection is a DIFFERENT channel,
+so ALWAYS pass this connection_id). Owner is in Pakistan (Asia/Karachi). Runs entirely in the cloud: never use
+computer/device/browser tools, never Google Drive sharing.
+
+## Format (standing rules from the owner, newest wins)
+
+- Niche: **WHAT IF / One Mistake** — a real historical moment (war, crisis, near-miss, disaster) where ONE mistake
+  or ONE decision changed (or almost changed) history. First the true story, then "WHAT IF..." the consequence.
+  Old, verifiable events; facts checked on 2+ sources. Never a topic already in `_published.md`.
+- ~33-38 s, 8 short lines, hook in line 1 (first 2 s). Fast narration.
+- Voice: Google AI Studio TTS (Zapier "Google AI Studio (Gemini)" generate audio), voice **Puck**, joyful/upbeat,
+  model `gemini-3.8-flash-tts` (free tier: 3 req/min, 10/day; on 429 wait 25 s; if the daily cap is hit use
+  `gemini-2.5-flash-preview-tts` with the same voice). One request per line; download the returned URL with curl.
+  Style prompt: "Say in an upbeat, energetic, storytelling YouTube Shorts voice, fast pace:".
+- Look (see `football/scene.py` + `scripts/popup_render.py`, the reference build "One Match War"):
+  - satellite map background everywhere (also behind the tilted board — never empty navy);
+  - countries = real map shape filled with the FULL flag, thin white edge (NO thick black outline), big cartoon
+    eyes with expressions (neutral/shocked/scared/angry/happy/smug/sad), THIN small eyebrows;
+  - tiny code-drawn 3D "pop-up book" soldiers standing up off the map, marching from one country into another;
+    everything happens ON the map (no separate scenes/panels);
+  - camera: NO spinning. The map stands facing the camera, then falls flat with a bounce, soldiers walk on it;
+    new angle/zoom about every 2 s;
+  - light contrast only (final grade `eq=contrast=1.02:saturation=1.04`), no heavy look;
+  - big condensed-caps title cards/counters at the top (fy 0.13-0.31).
+- One-word subtitles (`scripts/make_ass.py`, keywords yellow); keep them clear of the titles.
+- Sound: NO music. Real-world SFX only (gunfire, booms, crowd, planes, wooden thud on every map fall, glitches,
+  hard cut at the end) — copy `scripts/fw_sfx.py` and retime to the new story. Mix with `--sfx-db -5`.
+- No photos of real people. Real people only as names or labelled illustrations.
+- Title: exactly **3 words**, curiosity hook (examples: "One Match War", "One Vote Away", "America Nuked Itself?").
+  Description: 2-4 sentences of the true story + "WHAT IF..." line + "Country characters are illustrations. Voice:
+  AI (Google AI Studio)." + 4-6 hashtags incl. #Shorts #OneMistake #WhatIf #History. 8-12 tags. Category 27.
+- Thumbnail: vertical 1080x1920 JPEG < 2 MB, clean strong frame (map character), 2-line hook in big type,
+  small tag "TOPIC · YEAR" (`scripts/make_thumb.py`, env CONTRAST=1.03 COLOR=1.05).
+
+## Kit
+
+`onemistake_kit.tar.gz` holds everything at the paths the scripts expect:
+`/home/claude/{scripts,football,petrov,iranair,b59,gold,dl,env.sh}` and the cinematic-film skill.
+
+```bash
+cd /home/claude && tar xzf /home/claude/qashu24-media/onemistake/onemistake_kit.tar.gz
+S=/root/.claude/skills/synced/89ce6567-b187-475e-b266-98447e849d88_0fd65b6b-ccea-4faa-b3bf-597ea06fc309/cinematic-film
+[ -d "$S" ] || { mkdir -p "$(dirname $S)"; cp -r /home/claude/cinematic-film "$S"; }
+pip install --break-system-packages skia-python soundfile 2>/dev/null | tail -1   # numpy/opencv/pillow/scipy usually present
+```
+
+`petrov/ iranair/ b59/ gold/` are only there because scenes import helpers from each other
+(`football/scene.py` imports `petrov/scene.py`, which imports `iranair/scene.py`). Do not delete them.
+
+## Steps for a new video (copy the football project)
+
+1. `cp -r football <slug>` and replace every `/home/claude/football` inside `<slug>/scene.py` with `/home/claude/<slug>`.
+2. Write `<slug>/script.json` (8 lines; `text` with digits, `spoken` with numbers as words) and
+   `<slug>/map.json` (albers projection centred on the region; keep = the countries involved; places for faces,
+   border, cities). Run `python3 $S/scripts/make_map.py --project <slug>`, then
+   `python3 scripts/make_sat.py <slug> land 20000 <lon_min> <lat_min> <lon_max> <lat_max> 4` (pad the box ~20°).
+   Add any new flag painter to `scripts/map_chars.py` (see flag_honduras etc.) and uniforms to UNIFORMS.
+3. Voice: one Puck TTS per line -> `<slug>/audio/lines/segNN.wav` (16-bit wav, mono). Write `audio/segments.json`
+   like football's (caption, gap_after). `python3 $S/scripts/build_narration.py --project <slug> --lead 0.15 --tail 2.5`
+   -> keep a copy of timing.json as `timing_natural.json`, then rerun with `--target` ~8-10% shorter than natural
+   (tempo ≤ 1.15) for the fast read. Write `audio/T.json` (story clock: line starts + key words, in final seconds).
+4. Rewrite the scene (`build_film` = pass A flat map items/camera; `popups()` = faces, troops, props, HUD;
+   tilt keys = stand at each line start, fall on key words). Probe stills at 540x960:
+   `python3 $S/scripts/render.py --project <slug> --size 540x960 --probe 1,5,9,...` and for pass B render a short clip
+   then `python3 scripts/popup_render.py <slug> clip.mp4 out.mp4 <t0>`. LOOK at every still with Read and fix:
+   characters upright, soldiers on the map, titles readable, nothing cut off, no navy background, light contrast.
+5. Full render 1080x1920: pass A `python3 $S/scripts/render.py --project <slug> --size 1080x1920 --out <slug>/out/passA.mp4`
+   (~5 min, run in background and poll), pass B `python3 scripts/popup_render.py <slug> <slug>/out/passA.mp4 <slug>/out/film_pop.mp4 0`.
+6. Sound: `python3 $S/scripts/render.py --project <slug> --cues`, `python3 $S/scripts/build_sfx.py --project <slug>`,
+   then your `<slug>_sfx.py` (copy of fw_sfx.py) -> `audio/sfx.wav`, `python3 $S/scripts/mix_soundtrack.py --project <slug> --sfx-db -5`.
+7. Captions + finish: `python3 scripts/make_ass.py <slug> <slug>/out/subs.ass 1080 1920` (add new numbers to SPOKEN and
+   new keywords to KEY), then
+   `ffmpeg -i <slug>/out/film_pop.mp4 -i <slug>/audio/mix.m4a -vf "eq=contrast=1.02:saturation=1.04,ass=<slug>/out/subs.ass" -c:v libx264 -preset veryfast -crf 20 -c:a aac -b:a 160k -shortest -movflags +faststart <final>.mp4`
+   Keep it under 25 MB (re-encode with -b:v 4500k if needed). QA: contact sheet of ~12 frames, view it, ffprobe
+   1080x1920 30 fps, audio present.
+8. Thumbnail with `scripts/make_thumb.py` from a clean frame (no subtitle). View it.
+
+## Publish (cloud only)
+
+1. Copy `<slug>.mp4` and `<slug>_thumb.jpg` into `onemistake/videos/<YYYY-MM-DD>/` of this repo, commit, push
+   (git -c user.name="Qashu02" -c user.email="124063679+Qashu02@users.noreply.github.com"; on reject: fetch, rebase,
+   push; never force). Raw URL: `https://raw.githubusercontent.com/Qashu02/qashu24-media/main/onemistake/videos/<date>/<file>`;
+   verify with `curl -sIL` (200 + same size; retry up to 3 min).
+   Fallback host if GitHub fails: Buffer `upload_client_file` (org 6b0b10be9ea3ef62a35111a1) returns a public S3 URL.
+2. Zapier YouTube "Upload Video" (selected_api YouTubeV4CLIAPI, connection_id above): video + thumbnail URLs, 3-word
+   title, description, tags, category_id 27, made_for_kids false, default_language en, default_audio_language en,
+   notify_subscribers true, privacy_status public (or private + publish_at for a scheduled slot).
+   If it answers "throttled", wait 10 min and retry (max 3 tries), then report.
+3. "Update Video Thumbnail" (upload_video_thumbnail) with the video id + thumbnail URL; repeat until the result shows
+   `shortsAspectRatio`.
+4. Append `date | topic | title | link` to `_published.md`, commit, push.

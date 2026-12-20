@@ -1,0 +1,10 @@
+# One Mistake — published topics (never repeat)
+
+date | topic | title | link
+2026-12 | India–Pakistan 2025 conflict | (early test) | -
+2026-12 | Russia–Ukraine | (early test) | -
+2026-12-13 | Iran Air 655 / USS Vincennes 1988 | 290 People Died Because of ONE Wrong Signal | https://youtube.com/shorts/VCjJLOB5Njg
+2026-12-14 | Petrov false alarm 1983 | ONE GLITCH AWAY FROM WW3 | https://youtube.com/shorts/j3XLcMBYmfo
+2026-12-15 | B-59 submarine, Arkhipov 1962 | One Vote From World War 3 / One Vote Away | https://youtube.com/shorts/81Bkbot4aHQ
+2026-12-18 | Goldsboro B-52 bombs 1961 | America Nuked Itself? | https://youtube.com/shorts/X36H3VSAiXw
+2026-12-20 | Football War, Honduras vs El Salvador 1969 | One Match War | (uploading)

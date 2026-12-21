@@ -60,6 +60,7 @@ mkdir -p ~/.fonts && cp football/fonts/cond.ttf ~/.fonts/BebasNeue.ttf && fc-cac
 - `scripts/probe.sh <proj> <new_dir> t1 t2 ...` + `scripts/sheet.sh <dir> <abs prefix>`: pass A+B stills as contact sheets.
 - `scripts/finish.sh <proj> <proj>_sfx.py <final.mp4>`: sound, mix, captions, grade. `straydog_sfx.py` reads all times from
   T.json and the thuds from the scene's tilt keys, so it follows any retime.
+- `scripts/asr_check.py <proj>` (pip install pocketsphinx): rough offline transcript of each line; run it before the full render.
 - `scripts/word_times.py`: word times pinned to the real pauses in the voice; used by gen_T.py and make_ass.py.
 - If the natural read lands at ~33 s already, skip the tempo squeeze (Puck reads fast on its own).
 - The whole scene is driven by T.json: build and check it with dummy audio while waiting for the voice.

@@ -7,5 +7,5 @@ date | topic | title | link
 2026-12-14 | Petrov false alarm 1983 | ONE GLITCH AWAY FROM WW3 | https://youtube.com/shorts/j3XLcMBYmfo
 2026-12-15 | B-59 submarine, Arkhipov 1962 | One Vote From World War 3 / One Vote Away | https://youtube.com/shorts/81Bkbot4aHQ
 2026-12-18 | Goldsboro B-52 bombs 1961 | America Nuked Itself? | https://youtube.com/shorts/X36H3VSAiXw
-2026-12-20 | Football War, Honduras vs El Salvador 1969 | One Match War | (uploading)
+2026-12-20 | Football War, Honduras vs El Salvador 1969 | One Match War | https://youtube.com/shorts/7BLwa28H9KU
 2026-12-21 | War of the Stray Dog, Greece vs Bulgaria 1925 (Petrich incident) | Dog Starts War | https://youtube.com/shorts/6XndK2fEV7E

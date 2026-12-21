@@ -1,0 +1,3 @@
+NOT PUBLISHED. Finished draft (script, voices, all 42 shots laid out, thumbnail) of "They Bombed the Sky": Robert Dyrenforth's US-government rainmaking blasts, Texas 1891-92. Kept because the user asked for a different topic on 2026-12-21.
+kit.js, world2.js, render.js, index.html and the font are the same as in ../jet_train_3d_threejs_2026-12-21. Needs: a/mix.py (sound), and two fixes before use: the soot-faced men (so1/so2) must be replaced by normal faces with a few smudges, and drops/telegram/newspaper framing checked.
+Sources: Texas Monthly "Rain of Error", Smithsonian Magazine, texasescapes.com.

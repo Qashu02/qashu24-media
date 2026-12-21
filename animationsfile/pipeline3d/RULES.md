@@ -366,6 +366,14 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * OBJECT SOUNDS: every visible physical action gets its own real sound on the exact frame: something falls, a box or tin drops and rolls, a door creaks, footsteps, a stamp hits, paper rustles, metal clinks, cloth moves. Before mixing, go through the shot list and write one sound per action; put small falling/dropping gags in the story so there is something to hear. Real foley, no generic whooshes.
   * CAMERA PERSON TO PERSON: the camera must visibly travel from one character to the other (a smooth pan or dolly that starts on person A and lands on person B), not only hard cuts to a new angle. Use it in most scenes with two or more people. Keep the frame wide and the move smooth, so it neither flickers nor zooms in.
 
+- 2026-12-21 (live, user, in Roman Urdu: "every time you take an idea related to the same thing... take an idea like joining a train and an airplane, or putting
+  car wheels on a train; once you have done one, change the topic"). STANDING RULES, override every earlier single-theme rule (WW1, animals, military experiments):
+  * CHANGE THE TOPIC EVERY DAY: never the same KIND of story as any of the last 5 lines in _published.md (not war after war, not experiment after experiment, not
+    train after train). Before choosing, write the category of the last 5 videos and pick a different one.
+  * PREFERRED KIND OF IDEA: true, crazy MASH-UPS where people joined two things that do not belong together (train + plane, car + boat, bus + aeroplane, bicycle + rail...),
+    explained with a real person, a real problem and three twists. One mash-up, then move to another topic category.
+  * Accuracy still comes first: real people, dead people only, two or more sources.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
@@ -434,3 +442,7 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   (into the admiral's pupil -> rowboat + periscope -> back out of his eye), hammer raise from below + crash shake, walk-in, side-eye three-shot, underwater sound rings and chase, pool wide -> water-level double-take, READY/SET/GO cutting person to person,
   underwater charge at camera, dusk waiting gag, chalkboard reveal, from behind the audience -> reverse on the audience, poster push, zoom-out ending.
 - 2026-12-20 Bat Bomb (examples/bat_bomb_3d_threejs_2026-12-20): 38 shots in 43.4 s, every shot under 1.7 s; low cart push-in, side tracking with the trolley, top-down hatch opening, hero bat close-up, whip pans at 7 cuts only, stamp macro with shake, low cave angle, sky falling shots, over-the-shoulder, ONE time stop (frames 822-892) with the dentist walking through frozen bats (user disliked its blue freeze look: see the 2026-12-20 rules), explosion wide, car blow-up with pull-back, ending group shot with slow rise. Sets are rebuilt per story but kit.js materials, the sky and the fire sprites can be reused.
+- 2026-12-21 jet_engines_on_a_train (three.js, examples/jet_train_3d_threejs_2026-12-21): 35 shots in 45.5 s; 3/4 front tracking of the train, side-high roof tracking, bomber banking over the
+  camera, conductor with an airliner passing over, desk toy smash, about 12 smooth person-to-person pans (boss->Don, Don->jets, Don->Ruth, Don->boss in the cab, reader->boy, Don->tarp...), driver's cab
+  looking back, speedometer insert, ONE time stop with normal colours (hats frozen in the air, camera swings ~90 degrees from behind the crowd to the train's nose), crane lift, snow blast, rock-on-the-head ending.
+  No whip pans, no eye-dive, no flashes.

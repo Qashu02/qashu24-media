@@ -14,6 +14,9 @@ computer/device/browser tools, never Google Drive sharing.
 - Voice: Google AI Studio TTS (Zapier "Google AI Studio (Gemini)" generate audio), voice **Puck**, joyful/upbeat,
   model `gemini-3.8-flash-tts` (free tier: 3 req/min, 10/day; on 429 wait 25 s; if the daily cap is hit use
   `gemini-2.5-flash-preview-tts` with the same voice). One request per line; download the returned URL with curl.
+  NOTE (2026-12-21): Zapier turns every model name into `gemini-3.8-flash-tts`, so the fallback shares the same 10/day
+  cap; the cap resets at midnight Pacific (12:00/13:00 Pakistan time). Never burn requests on tests. The voice usually
+  READS THE STYLE PROMPT ALOUD first: find the first ~0.4-1.0 s silence (silencedetect -40dB) and keep only what follows.
   Style prompt: "Say in an upbeat, energetic, storytelling YouTube Shorts voice, fast pace:".
 - Look (see `football/scene.py` + `scripts/popup_render.py`, the reference build "One Match War"):
   - satellite map background everywhere (also behind the tilted board — never empty navy);
@@ -45,7 +48,20 @@ cd /home/claude && tar xzf /home/claude/qashu24-media/onemistake/onemistake_kit.
 S=/root/.claude/skills/synced/89ce6567-b187-475e-b266-98447e849d88_0fd65b6b-ccea-4faa-b3bf-597ea06fc309/cinematic-film
 [ -d "$S" ] || { mkdir -p "$(dirname $S)"; cp -r /home/claude/cinematic-film "$S"; }
 pip install --break-system-packages skia-python soundfile 2>/dev/null | tail -1   # numpy/opencv/pillow/scipy usually present
+# 2026-12-21 update, unpack AFTER the kit: newer scripts, the straydog project, atlas + water map the kit lacked
+tar xzf /home/claude/qashu24-media/onemistake/kit_update.tar.gz
+cp -rn football/assets/prep/{*.png,photos} straydog/assets/prep/
+mkdir -p ~/.fonts && cp football/fonts/cond.ttf ~/.fonts/BebasNeue.ttf && fc-cache -f     # subtitle font
+. ./env.sh      # sets $S
 ```
+
+**Newest reference build = `straydog/`** (copy this one, not football). Extra helpers in the update:
+- `scripts/gen_T.py <proj>`: writes `audio/T.json` from `audio/timing.json` + `audio/keys.json` ({name: [line, word index]}).
+- `scripts/probe.sh <proj> <new_dir> t1 t2 ...` + `scripts/sheet.sh <dir> <abs prefix>`: pass A+B stills as contact sheets.
+- `scripts/finish.sh <proj> <proj>_sfx.py <final.mp4>`: sound, mix, captions, grade. `straydog_sfx.py` reads all times from
+  T.json and the thuds from the scene's tilt keys, so it follows any retime.
+- The whole scene is driven by T.json: build and check it with dummy audio while waiting for the voice.
+- `popup_render.py`: `under` (countries continue past the frame edge), `red` (what-if wash), `fade_out`.
 
 `petrov/ iranair/ b59/ gold/` are only there because scenes import helpers from each other
 (`football/scene.py` imports `petrov/scene.py`, which imports `iranair/scene.py`). Do not delete them.

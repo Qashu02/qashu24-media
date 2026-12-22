@@ -394,6 +394,21 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * FOLLOW PROMPT: the last ~1.5 s add a short, subtle spoken + caption line, e.g. "Follow for more crazy true history!", before the loop line; keep it under 6 words.
   * PACING: no shot over 1.5 s in the middle third, an SFX or visual beat every second, keep 40-45 s.
 
+- 2026-12-22 (2, live, on the first Cher Ami version: "the girl is coming out from inside the table"; the user sent a reference video: "make it like this for the camera angle and
+  background; characters stay my old ones, but background, texture and saturation like my reference video"). STANDING RULES from this video on:
+  * BACKGROUND LOOK (overrides the plain low-poly trees, bare hills and pale skies): deep complementary colours, cobalt-blue / violet dusk sky with stars + orange-peach horizon, warm practical lights
+    (glowing windows, lanterns) against blue shadows, visible surface texture on EVERYTHING (cracked mud, stone, bark, canvas, planks), leaf-card trees, grass tufts, fallen leaves,
+    snow mountains and a village on the skyline. Grade: saturation about 1.2 + warm highlights / blue shadows. Two moods per story at least (dusk + sunset, or night + lamplit interior).
+  * CAMERA (from the reference): low angle, waist-up to knee-up, wide lens close to the subject (fov 50-58), small Dutch tilt (.03-.07 rad, alternating), a prop near the lens (sandbags, wire, a gun
+    barrel pointing INTO the lens, a held-up note), slow continuous push inside every shot, a new angle about every second.
+  * Keep the channel's own 3D characters. Take only light, texture, colour and camera language from references, never another channel's characters or sets.
+  * NO CLIPPING: nobody may intersect furniture, walls or props. A lady's skirt is .58 wide: keep her at least .7 from a table edge. Check every character near a prop in the contact sheet.
+  * ANIMAL FACES: check the hero animal's eyes at full size before the long render (the first pigeon's eyes were buried in its head).
+  * FACTS: open at least 2 sources and check EVERY claim before the voice is made (the first script said "lost an eye" and "two pigeons shot down", which the sources do not support). Doubtful
+    famous stories get a spoken "or so the legend goes".
+  * Worked example: examples/cher_ami_3d_threejs_2026-12-22 (front.js = textured ground, forest(), grass(), mountains(), village(), pigeon(); shots.js = moods SK/FW and all shots).
+    Google TTS quota: gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts have separate 10-a-day limits; use the lite model when the first says 429.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
@@ -466,3 +481,6 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   camera, conductor with an airliner passing over, desk toy smash, about 12 smooth person-to-person pans (boss->Don, Don->jets, Don->Ruth, Don->boss in the cab, reader->boy, Don->tarp...), driver's cab
   looking back, speedometer insert, ONE time stop with normal colours (hats frozen in the air, camera swings ~90 degrees from behind the crowd to the train's nose), crane lift, snow blast, rock-on-the-head ending.
   No whip pans, no eye-dive, no flashes.
+- 2026-12-22 cher_ami_pigeon (three.js, examples/cher_ami_3d_threejs_2026-12-22): 47 shots in 46.9 s; bird flying at the lens with flak, side tumble, table-level two-shot, sandbags in the lens, crane-down through
+  barbed wire, low angle up at the ridge, shell bursts with shake, cannon barrel into the lens, over-the-hands note, note insert, basket push-in, rifle profile, aerial glide, 4 person-to-person pans, low museum
+  push-ins, result-card slam. Alternating small Dutch tilts, no orbit, no whip pans, no eye-dive, no time stop.

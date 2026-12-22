@@ -1,0 +1,1 @@
+Cher Ami (2026-12-22). three.js 0.170 + esbuild. main.js is generated: body.js (cast + props) + helpers + shots.js + tail.js; edit main.js directly when reusing. `npx esbuild main.js --bundle --format=iife --outfile=bundle.js`, then two processes `SKIP=1 node render.js out 1080 0-1407:2` and `1-1407:2` (about 60-75 min on 2 CPUs), `node render.js out 1080 thumb`.

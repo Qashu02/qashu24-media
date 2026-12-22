@@ -1,0 +1,1 @@
+node -e "const s=require('fs').readFileSync('shots.js','utf8');const a=[...s.matchAll(/^\[(\d+),/mg)].map(m=>+m[1]);a.push(1407);const o=[];for(let i=0;i<a.length-1;i++)o.push(Math.round(a[i]+(a[i+1]-a[i])*${1:-.5}));console.log(o.join(' '))"

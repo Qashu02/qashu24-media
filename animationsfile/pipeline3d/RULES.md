@@ -439,6 +439,9 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   TRUTH: the user's template allows a fictional town. On a TRUE story keep every fact real and use the template only as structure (a step the sources do not support is dropped, never invented). A made-up
   town is only for psychology videos the user asks for, and those must not carry "true story" titles, hashtags or playlist.
 
+- 2026-12-22 (5, user): only TRUE stories from the niche, told in the SCRIPT TEMPLATE above (no fictional towns). He picked the CHIMP story as the next video (2026-12-23), before Franklin's turkey and the
+  monks. Script + checked facts: examples/chimp_daughter_draft/script.md.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

@@ -1,7 +1,7 @@
 """Vintage paper-map texture (brownish, like an old printed atlas) in world units, 1 px per unit."""
 import json, math, numpy as np, cv2, skia
 K = 9000
-X0, Y0, X1, Y1 = -2300, -1500, 2900, 2300
+X0, Y0, X1, Y1 = -2300, -2700, 2900, 2300
 W, H = X1 - X0, Y1 - Y0
 md = json.load(open("/home/claude/papermap/assets/prep/map_c.json"))
 land = json.load(open("/home/claude/papermap/assets/prep/map_land.json"))["regions"]["None"]
@@ -28,6 +28,7 @@ surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(skia.Color(0, 0, 0))
 c.drawPath(path(land), skia.Paint(Color=skia.Color(255, 255, 255), AntiAlias=True))
 sea = surf.makeImageSnapshot().toarray()[..., 0].astype(np.float32) / 255
 if sea.mean() > 0.6: sea = 1 - sea          # whichever way the rings run, the sea is the smaller part here
+sea[: (-1500 - Y0) + 1, :] = np.maximum(sea[: (-1500 - Y0) + 1, :], 1.0)   # beyond the map frame up north: open sea
 rng = np.random.default_rng(5)
 def noise(sig, amp):
     n = rng.standard_normal((H // 4 + 1, W // 4 + 1)).astype(np.float32)

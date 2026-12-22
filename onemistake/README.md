@@ -12,6 +12,9 @@ computer/device/browser tools, never Google Drive sharing.
   small serif labels (letter-spaced country names), 3D tilted camera gliding/turning, shallow depth of field (top and
   bottom soft), dotted white route, 3D red location pin dropping with a bounce, white rings. Normal contrast.
   Approved test clip + code: `onemistake/style/papermap/` (make_tex.py builds the paper texture, render.py the shot).
+  Full combined look (2026-12-22, newest): `render10.py` / `one_mistake_paper_map_10s.mp4` = this paper map PLUS the
+  story countries filled with their flag (multiplied into the paper so it looks printed) with the cartoon eyes popping
+  up, the 3D red pin, and PAPER CUT-OUT soldiers that pop up off the map with the same bounce as the pin and march.
 - **NEW LOOK (owner feedback 2026-12-22, overrides the older look rules below where they clash; the map colour above wins):**
   - contrast too high: keep a simple, NORMAL look. Final grade with no boost (`eq=contrast=1.0:saturation=1.0`, or drop
     the eq filter); thumbnail env CONTRAST=1.0 COLOR=1.0;

@@ -374,6 +374,26 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
     explained with a real person, a real problem and three twists. One mash-up, then move to another topic category.
   * Accuracy still comes first: real people, dead people only, two or more sources.
 
+- 2026-12-22 (user: "work on these recommendations", after YouTube Studio's channel report; "lock the audio of the bat bomb video and do it in every video").
+  STANDING RULES from the next video on (override any earlier line they conflict with):
+  * AUDIO LOCKED = the Bat Bomb video (examples/bat_bomb_3d_threejs_2026-12-20/a/asm.py + a/mix.py). Copy both files and change ONLY the lines/timings:
+    - narrator: Google AI Studio voice ORUS (gemini TTS), one request for the whole narration, the same joyful "!"/"..." writing style; never Charon/Fenrir/Puck
+      for the narrator again (the 2026-12-21 Charon voice is NOT the standard). Character lines: male voices as before (e.g. Algenib), female only for women.
+    - assembly: T=1.08 tempo, pitch factor PD narrator .975 (asetrate+atempo exactly as in asm.py), same trim/squeeze, same gaps (.05-.3 s, .4-.55 s before a twist), TAIL .75.
+    - mix: voice -15 LUFS, SFX bed -22.5, light curiosity music (the ost() plucks + ticks of mix.py) -27, sidechain duck d=1-.5*clip(env/.07), final -14 LUFS with
+      the same soft limiter. Real object foley on every action stays.
+  * TOPIC QUEUE (from YouTube Studio, use one per day in this order unless the user asks otherwise; still verify every fact, 3 twists, dead people only):
+    1. Cher Ami, the WW1 pigeon that saved the "Lost Battalion" (Argonne, Oct 1918, ~194 survivors).
+    2. The Great Emu War (Western Australia, Nov-Dec 1932, Major Meredith, machine guns vs emus).
+    3. The Ghost Army's inflatable tanks (US 23rd Headquarters Special Troops, WW2).
+    4. Unsinkable Sam, the cat of three shipwrecks (Bismarck, HMS Cossack, HMS Ark Royal, 1941). Historians doubt it: tell it as "the legend of" and say so in the
+       description, or swap it for a fully documented story.
+    After the queue, pick stories like these: bizarre military history, animals in war/history, strange "hard to believe it's real" true events, rotating categories.
+  * HOOK: the first 2 seconds show the wildest visual/twist of the story (no setup line, no establishing shot), with the caption saying the shocking fact.
+  * LOOP ENDING: the last line leads back into the first line (e.g. last line ends "...and that's why" / the first frame is the same moment), so the Short rewatches.
+  * FOLLOW PROMPT: the last ~1.5 s add a short, subtle spoken + caption line, e.g. "Follow for more crazy true history!", before the loop line; keep it under 6 words.
+  * PACING: no shot over 1.5 s in the middle third, an SFX or visual beat every second, keep 40-45 s.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

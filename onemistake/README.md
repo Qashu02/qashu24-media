@@ -7,7 +7,12 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
-- **NEW LOOK (owner feedback 2026-12-22, overrides the older look rules below where they clash):**
+- **MAP COLOUR (owner feedback 2026-12-22, newest): brownish VINTAGE PAPER ATLAS** like his After Effects reference:
+  olive-brown paper land with soft stains and grain, pale grey-blue sea, dashed dark-red borders, thin red roads,
+  small serif labels (letter-spaced country names), 3D tilted camera gliding/turning, shallow depth of field (top and
+  bottom soft), dotted white route, 3D red location pin dropping with a bounce, white rings. Normal contrast.
+  Approved test clip + code: `onemistake/style/papermap/` (make_tex.py builds the paper texture, render.py the shot).
+- **NEW LOOK (owner feedback 2026-12-22, overrides the older look rules below where they clash; the map colour above wins):**
   - contrast too high: keep a simple, NORMAL look. Final grade with no boost (`eq=contrast=1.0:saturation=1.0`, or drop
     the eq filter); thumbnail env CONTRAST=1.0 COLOR=1.0;
   - map: NOT satellite. A simple flat map: plain light-blue sea, plain sand land, thin coastlines, countries in the

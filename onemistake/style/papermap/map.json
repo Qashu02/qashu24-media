@@ -1,0 +1,134 @@
+{
+ "maps": [
+  {
+   "name": "c",
+   "source": "/home/claude/dl/atlas/package/countries-10m.json",
+   "object": "countries",
+   "projection": {
+    "type": "albers",
+    "lon0": 28,
+    "lat0": 64,
+    "p1": 56,
+    "p2": 74
+   },
+   "frame": [
+    -2,
+    50,
+    62,
+    82
+   ],
+   "keep": [
+    "Norway",
+    "Sweden",
+    "Finland",
+    "Russia",
+    "Estonia",
+    "Latvia",
+    "Lithuania",
+    "Belarus",
+    "Ukraine",
+    "Poland",
+    "Denmark",
+    "Germany",
+    "Kazakhstan"
+   ],
+   "places": {
+    "Oslo": [
+     59.91,
+     10.75
+    ],
+    "Moscow": [
+     55.75,
+     37.62
+    ],
+    "Murmansk": [
+     68.97,
+     33.08
+    ],
+    "Helsinki": [
+     60.17,
+     24.94
+    ],
+    "Stockholm": [
+     59.33,
+     18.07
+    ],
+    "StPete": [
+     59.94,
+     30.31
+    ],
+    "Arkh": [
+     64.54,
+     40.54
+    ],
+    "Tromso": [
+     69.65,
+     18.96
+    ],
+    "Smolensk": [
+     54.78,
+     32.04
+    ],
+    "Yaroslavl": [
+     57.63,
+     39.87
+    ],
+    "Minsk": [
+     53.9,
+     27.56
+    ],
+    "Riga": [
+     56.95,
+     24.1
+    ],
+    "Rovaniemi": [
+     66.5,
+     25.73
+    ],
+    "Kazan": [
+     55.79,
+     49.12
+    ],
+    "NizhNov": [
+     56.33,
+     44.0
+    ],
+    "Vologda": [
+     59.22,
+     39.89
+    ],
+    "Petroz": [
+     61.79,
+     34.36
+    ],
+    "Tallinn": [
+     59.44,
+     24.75
+    ],
+    "Kirkenes": [
+     69.73,
+     30.05
+    ]
+   }
+  },
+  {
+   "name": "land",
+   "source": "/home/claude/dl/atlas/package/land-10m.json",
+   "object": "land",
+   "projection": {
+    "type": "albers",
+    "lon0": 28,
+    "lat0": 64,
+    "p1": 56,
+    "p2": 74
+   },
+   "frame": [
+    -2,
+    50,
+    62,
+    82
+   ],
+   "places": {}
+  }
+ ]
+}

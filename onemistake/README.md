@@ -7,6 +7,18 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **NEW LOOK (owner feedback 2026-12-22, overrides the older look rules below where they clash):**
+  - contrast too high: keep a simple, NORMAL look. Final grade with no boost (`eq=contrast=1.0:saturation=1.0`, or drop
+    the eq filter); thumbnail env CONTRAST=1.0 COLOR=1.0;
+  - map: NOT satellite. A simple flat map: plain light-blue sea, plain sand land, thin coastlines, countries in the
+    story filled with their flag + white edge + cartoon face (faces stay as they are);
+  - soldiers: flat PAPER CUT-OUT soldiers (solid colour shapes, thick white paper edge, soft drop shadow, little
+    fold-out stand) standing on the map, instead of the 3D pop-up soldiers;
+  - camera: 3D overhead angles that turn and glide over the map (board tilted back in perspective, slow rotation and
+    a new angle about every 2 s) instead of the stand-then-fall board;
+  - approved style frame: `onemistake/style/one_mistake_new_style.png`, code in `onemistake/style/new_style_mock.py`
+    (flat map + flags + faces + `paper_soldier()` + perspective camera) — build the next video from it.
+
 - Niche: **WHAT IF / One Mistake** — a real historical moment (war, crisis, near-miss, disaster) where ONE mistake
   or ONE decision changed (or almost changed) history. First the true story, then "WHAT IF..." the consequence.
   Old, verifiable events; facts checked on 2+ sources. Never a topic already in `_published.md`.

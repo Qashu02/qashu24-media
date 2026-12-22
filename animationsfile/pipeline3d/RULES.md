@@ -409,6 +409,23 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Worked example: examples/cher_ami_3d_threejs_2026-12-22 (front.js = textured ground, forest(), grass(), mountains(), village(), pigeon(); shots.js = moods SK/FW and all shots).
     Google TTS quota: gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts have separate 10-a-day limits; use the lite model when the first says 429.
 
+- 2026-12-22 (3, user, in Roman Urdu, on the finished Cher Ami video: "the topic was not fun, it was boring at the end; look for something good, experiment-based, hooked stories; the ending was no
+  fun"). STANDING RULES from the NEXT video on (newest wins):
+  * TOPIC = FUNNY REAL EXPERIMENTS on people or animals with a visible, physical gag (someone gets zapped, jumps, barks, floats...). These come BEFORE the 2026-12-22 YouTube Studio queue; the Emu War,
+    inflatable tanks and Unsinkable Sam stay only as backups. The setting, country and kind of experiment must still differ from day to day.
+  * ENDING = THE BIGGEST LAUGH. The Cher Ami ending failed because the twist was only INFORMATION (a card saying "male"), told in a quiet lab. The final twist must be something that HAPPENS on screen, to
+    a character we know, as payback or a role reversal, with a reaction shot and a real sound. Test before scripting: "is the last 6 s funny with the sound off?" If not, pick another story.
+  * ENERGY MUST RISE: no calm explaining scene after 70% of the video. Biggest action at 75-95%, then punchline. The follow line goes OVER the final gag (max 1.5 s), never in a separate calm scene.
+  * NEXT TOPICS, facts already checked in the sources:
+    1. BEN FRANKLIN'S TURKEY (do on 2026-12-23, the exact anniversary: 23 Dec 1750). He wants to kill a turkey by electricity from two big glass jars in front of guests, says such birds "eat uncommonly
+       tender"; the company chats, he gets distracted, holds the chain and takes the whole shock himself: a flash, a crack "as loud as a pistol", he hears nothing, shakes all over, his hand goes white
+       like "dead flesh". On Christmas Day he writes that he is ashamed of "so notorious a blunder" and asks that it not be made public (his own letter survives, so everybody knows). Do NOT say what
+       happened to that turkey (not recorded). Sources: founders.archives.gov/documents/Franklin/01-04-02-0028, Smithsonian Magazine.
+    2. 200 ELECTRIC MONKS (Abbe Nollet, 1746): about 200 Carthusian monks linked by wires, one jar, all jump at once; King Louis XV finds it so funny that he has it repeated on 180 of his own guards.
+       Sources differ on numbers and order: say "about 200". Sources: heise.de/-10518680, ethw.org/Nollet_Electrifies_Royal_Guard.
+    3. THE CHIMP RAISED AS A SISTER (Winthrop Kellogg, 1931-32): baby chimp Gua raised with his son Donald for 9 months to become human; she beats him on many tests; then the BOY starts copying the
+       chimp's noises. Why it stopped is not certain. Keep it light, nothing about Donald's later life. Source: Smithsonian Magazine.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

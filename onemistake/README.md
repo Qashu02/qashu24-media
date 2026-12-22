@@ -65,6 +65,12 @@ mkdir -p ~/.fonts && cp football/fonts/cond.ttf ~/.fonts/BebasNeue.ttf && fc-cac
 - If the natural read lands at ~33 s already, skip the tempo squeeze (Puck reads fast on its own).
 - The whole scene is driven by T.json: build and check it with dummy audio while waiting for the voice.
 - `popup_render.py`: `under` (countries continue past the frame edge), `red` (what-if wash), `fade_out`.
+- NOTE (2026-12-22): the TTS daily cap was already spent at the morning run and only 7 lines came through after the
+  13:00 PKT reset; line 8 reused a phrase cut from line 1. Generate the voice FIRST (before any building) and keep a
+  plan for a line built from audio already received. Never run a second `render.py` for the same project while the full
+  render runs: they share `<proj>/out/chunks` and the full render gets corrupted (pass absolute --out paths).
+- NOTE (2026-12-22): for maps near the Arctic, extend the satellite past the pole (`y0 -= 3500` in make_sat) and clean
+  Russia's outline (it wraps over the pole as a thin sliver); see the `_clean()` helper in the lostletter scene.
 
 `petrov/ iranair/ b59/ gold/` are only there because scenes import helpers from each other
 (`football/scene.py` imports `petrov/scene.py`, which imports `iranair/scene.py`). Do not delete them.

@@ -20,3 +20,26 @@ ran through Britain. Foreign minister Arthur Zimmermann's coded telegram offered
 for joining the war; British code-breakers in Room 40 cracked it, America published it, Zimmermann admitted it, and
 the US declared war on April 6, 1917. WHAT IF he had stayed quiet? + standard footer + #Shorts #OneMistake #WhatIf
 #History #WW1 #Zimmermann.
+
+## PUBLISH PLAN (owner's instruction 2026-12-22, overrides "privacy public / post now" for THIS video only)
+The owner asked to SCHEDULE this video for **2026-12-23 18:17 Pakistan time (13:17 UTC)** on YouTube, Instagram and
+TikTok, all three. The voice can only be made after the TTS reset (~13:00 PKT), so: record, build, QA, host, then:
+- **YouTube** (connection 0202007f-9e66-81cd-b202-29003461332e): Upload Video with privacy_status **private** and
+  publish_at **2026-12-23T13:17:00Z** (plus title/description/tags/category as usual), then Update Video Thumbnail
+  until shortsAspectRatio. If Zapier refuses publish_at, upload it private and use mcp__claude-code-remote__send_later
+  to wake at 18:15 PKT and switch it to public (YouTube Make API Request videos.update status.privacyStatus=public),
+  or if that is impossible, upload public at 18:17 from that wake-up.
+- **Instagram + TikTok via Publer** (Zapier app Publer, selected_api App232404CLIAPI, connection
+  02905969-beea-84ba-bd54-46b0305b1b7b, workspace 6b2a6d60b8ba8e9cad6ec5b0; accounts: Instagram "onemistake.history"
+  6b2a7434b8ba8e9cad6ed3f6, TikTok "One mistake" 6b2a7608b8ba8e9cad6ed799). Publer cannot download from
+  raw.githubusercontent.com: first Buffer upload_asset (org 6b0b10be9ea3ef62a35111a1) with the raw URL, then Publer
+  upload_media with the returned S3 "source" URL, then ONE create_post with both account_ids, media_ids [the Publer
+  media id], state **scheduled**, scheduled_at **2026-12-23T13:17:00Z**, text = caption below. Never call create_post
+  twice (an interrupted call already published once on 2026-12-22 and made a duplicate reel); if a call errors, check
+  post_scheduled / new_published_post before retrying.
+- Caption (IG/TikTok): "Germany mailed its biggest secret through its enemy's front door 📨\n\nIn 1917 Zimmermann's
+  coded telegram offered Mexico Texas, New Mexico and Arizona. Britain cracked it, America read it, and the US joined
+  WW1.\n\nWHAT IF he had stayed quiet? ⚠️\n\nCountry characters are illustrations. Voice: AI.\n\n#OneMistake #WhatIf
+  #History #WW1 #HistoryShorts"
+- Log line: "2026-12-23 | Zimmermann Telegram 1917 | Germany's Worst Text | https://youtube.com/shorts/<id> (scheduled
+  18:17 PKT; IG+TikTok via Publer)". Report in Roman Urdu with all three.

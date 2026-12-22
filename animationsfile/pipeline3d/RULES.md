@@ -426,6 +426,19 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
     3. THE CHIMP RAISED AS A SISTER (Winthrop Kellogg, 1931-32): baby chimp Gua raised with his son Donald for 9 months to become human; she beats him on many tests; then the BOY starts copying the
        chimp's noises. Why it stopped is not certain. Keep it light, nothing about Donald's later life. Source: Smithsonian Magazine.
 
+- 2026-12-22 (4, user: "you have to write the script like this"). SCRIPT TEMPLATE for every video from the next one on (overrides the follow prompt, the spoken loop line and older script shapes):
+  1. PARADOX HOOK: first sentence = a bold, absurd-sounding claim with a surprising outcome. No greeting, no intro.
+  2. PIVOT: second sentence starts with "You see," and introduces the place/person with an extreme problem.
+  3. TWO FAILED NORMAL FIXES, past tense, both realistic.
+  4. ONE EXTREME FIX, switch to vivid present tense ("goes", "puts", "says"), one shocking visual action, one short sharp line of crowd backlash, then a calm 3-4 word reply.
+  5. VISUAL SCOREBOARD: a countable sign on screen that it worked (a counter ticking up from zero).
+  6. LATE REVEAL: "You see," again at about 65%, the real human psychology in simple words; then three rapid, specific examples of changed behaviour, the last one a funny visual detail. No moral, no
+     call-to-action, no follow line.
+  LENGTH asked for: 175-195 words, 40-50 s. That is about 4 words/s; at the locked voice pace (2.6-2.9) it runs 60-70 s. Until the user decides, keep the structure and the locked pace and cut to
+  about 125-135 words.
+  TRUTH: the user's template allows a fictional town. On a TRUE story keep every fact real and use the template only as structure (a step the sources do not support is dropped, never invented). A made-up
+  town is only for psychology videos the user asks for, and those must not carry "true story" titles, hashtags or playlist.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

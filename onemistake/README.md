@@ -7,6 +7,9 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **PREPARED VIDEO FIRST (2026-12-22):** if `onemistake/next/READY.md` exists, today's video is that prepared
+  project: follow READY.md instead of researching a new topic, publish it, then `git rm -r onemistake/next` in the
+  same commit as the log line.
 - **SCRIPT STYLE (owner rule 2026-12-22, newest; replaces "~33-38 s, 8 short lines" below):** every One Mistake
   script is a 55-60 s voiceover of **175-195 words**, still a REAL, verified historical mistake + WHAT IF, written in
   this narrative shape:

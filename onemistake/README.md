@@ -7,6 +7,21 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **SCRIPT STYLE (owner rule 2026-12-22, newest; replaces "~33-38 s, 8 short lines" below):** every One Mistake
+  script is a 55-60 s voiceover of **175-195 words**, still a REAL, verified historical mistake + WHAT IF, written in
+  this narrative shape:
+  1. Paradox hook (first sentence, no greeting): a bold, absurd-sounding claim with a surprising outcome.
+  2. Sentence 2 starts with "You see," and sets the real place/time and its extreme problem.
+  3. Two normal fixes that failed (past tense) — the ordinary steps people took that did not stop the danger.
+  4. One extreme moment in vivid PRESENT tense ("goes", "puts", "is brought"), with one short sharp line of pressure
+     from the crowd/officers/generals and a calm 3-4 word reply or reaction. Honesty: never invent a quote for a
+     named real person; use a real documented quote, or narrate the reaction ("Yeltsin waits. And waits.").
+  5. Visual scoreboard: a concrete countable sign on screen (a counter, a clock running down, a number ticking).
+  6. Then the "WHAT IF...?" line, and a second "You see," at about 65% of the words explaining the human psychology
+     in simple everyday words; end on three rapid, specific changes that followed, the last one a funny visual
+     detail. No moral summary, no call-to-action.
+  Count the words and the position of the second "You see," with a script before recording. Voice: split the
+  script into 8 TTS segments (the daily cap is 10 requests). Example: `onemistake/style/script_example.md`.
 - **MAP COLOUR (owner feedback 2026-12-22, newest): brownish VINTAGE PAPER ATLAS** like his After Effects reference:
   olive-brown paper land with soft stains and grain, pale grey-blue sea, dashed dark-red borders, thin red roads,
   small serif labels (letter-spaced country names), 3D tilted camera gliding/turning, shallow depth of field (top and

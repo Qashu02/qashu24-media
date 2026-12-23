@@ -2,14 +2,19 @@
 const sh=(f,t0,a=.06)=>S3(f,shk((f-t0)/30,a));
 IN.home=()=>{mood(V(.3,.8,.5).normalize(),'#ffe2b8',3.2,'#fff2dc','#8a6248',1.0,.5,.98,[0,0,-1],11);lamp(0,'#ffc070',9,[0,3.3,-1.2]);lamp(1,'#ffe8c0',10,[-3.4,2.6,-4.6]);lamp(2,'#ffe8c0',8,[3.4,2.6,-4.6])};
 IN.night=()=>{ST.home.visible=true;mood(V(.3,.8,.5).normalize(),'#9fb4ff',.7,'#6a7ab8','#3a2a30',.55,.25,1.0,[4.9,0,-3.9],7);lamp(0,'#ffa850',11,[6.2,1.6,-2.4]);lamp(1,'#ffb860',5,[4.9,2.6,-2.6])};
-const HOME=()=>{inn('home');DOOR.g.rotation.y=0},NIGHT=()=>{DOOR.g.rotation.y=0;ST.home.visible=true;sc.background=new THREE.Color('#1a1412');sc.fog.near=400;sc.fog.far=900;IN.night()};
+const HOME=()=>{inn('home');DOOR.g.rotation.y=0;sky.visible=true;const U=skyM.uniforms;U.c0.value.set(1.25,1.12,.95);U.c1.value.set(.8,.92,1.05);U.c2.value.set(.38,.6,1.0);U.c3.value.set(.16,.36,.85);U.cl.value.set(1,1,1);U.sr.value=0;U.st.value=0;U.sd.value=V(.5,.5,-.7).normalize()},NIGHT=()=>{DOOR.g.rotation.y=0;ST.home.visible=true;sc.background=new THREE.Color('#1a1412');sc.fog.near=400;sc.fog.far=900;IN.night()};
 const KD={f:0,sit:1,open:.72,brow:.2,mouth:0,l:[-.2,1.05,.55],r:[.2,1.05,.55]};
 const GU=(f,o={},x=-.55,y=.65,z=-2.5,ry=0)=>put('gua',x,y,z,ry,{...KD,f,...o});
 const DO=(f,o={},x=.55,y=.65,z=-2.5,ry=0)=>put('don',x,y,z,ry,{...KD,f:f+20,open:.82,...o});
 const KE=(f,o={},x=-2.5,z=-1.9,ry=.9)=>put('kel',x,0,z,ry,{f,open:.75,brow:.2,l:'down',r:'hip',...o});
 const LU=(f,o={},x=2.5,z=-1.9,ry=-.9)=>put('lu',x,0,z,ry,{f:f+9,open:.75,brow:.2,l:'hip',r:'down',...o});
 const TK=[885,897,909];
-const ticks=f=>{TK.forEach((t,i)=>{if(f>=t){const s=Math.min(1,(f-t+1)/5);obj('tk'+i,.06,2.86-i*.34,-5.33,[0,0,0],s*1.0);obj('x'+i,1.05,2.86-i*.34,-5.33,[0,0,0],s*1.0)}})};
+const ticks=(f,bx=0,by=2.75,bz=-5.4)=>{TK.forEach((t,i)=>{if(f>=t){const s=Math.min(1,(f-t+1)/5);obj('tk'+i,bx+.06,by+.11-i*.34,bz+.07,[0,0,0],s*1.0);obj('x'+i,bx+1.05,by+.11-i*.34,bz+.07,[0,0,0],s*1.0)}})};
+const SCH=f=>{window.BX=[35.3,44.7,-3.7,3.7,3.6];DOOR.g.rotation.y=0;ST.school.visible=true;sc.background=new THREE.Color('#1a1412');sc.fog.near=400;sc.fog.far=900;mood(V(.3,.8,.5).normalize(),'#ffe8c8',3.0,'#fff2dc','#7a6a48',1.0,.5,.98,[40,0,-1],8);lamp(0,'#ffd090',8,[40,3.2,-1]);lamp(1,'#ffe8c0',7,[36.2,2.2,-3.4]);ticks(f,40,2.15,-3.9)};
+const KS=(n,x,f,o={})=>put(n,40+x,0,-1.12,0,{...KD,f:f+(n=='don'?20:0),open:n=='don'?.82:.72,l:[-.2,1.16,.55],r:[.2,1.16,.55],...o});
+const GAR=()=>{window.BX=[-60,60,0,120,30];window.ZK=1.2;DOOR.g.rotation.y=0;ST.garden.visible=true;sky.visible=true;sc.background=null;const U=skyM.uniforms;U.c0.value.set(1.25,1.12,.95);U.c1.value.set(.8,.92,1.05);U.c2.value.set(.38,.6,1.0);U.c3.value.set(.16,.36,.85);U.cl.value.set(1,1,1);U.sr.value=0;U.st.value=0;U.sd.value=V(.5,.5,-.7).normalize();sc.fog.color.set('#cfe2f0');sc.fog.near=40;sc.fog.far=260;mood(V(.45,.75,.5).normalize(),'#fff0d6',4.6,'#bcd8ff','#6a8a4a',1.2,.7,.95,[0,0,61],9)};
+const GS=(n,x,z,ry,f,o={})=>put(n,x,-.3,60+z,ry,{...KD,f:f+(n=='don'?20:0),open:.8,l:[-.2,.85,.45],r:[.2,.85,.45],...o});
+
 const DIN=(f,o={})=>{HOME();GU(f,o.g);DO(f,o.d);if(o.k!==0)KE(f,o.k);if(o.l!==0)LU(f,o.l);ticks(f)};
 const crawl=(f,x,z,ry)=>{const g=put('don',x,.18,z,ry,{f,open:.85,brow:.4,mouth:0,l:[-.235,1.05+.08*Math.sin(f*.35),.665],r:[.235,1.05-.08*Math.sin(f*.35),.665],nod:-1.0});g.rotation.set(1.25,ry,0,'YXZ');g.children[2].rotation.x=-1.25+.25*Math.sin(f*.35);g.children[3].rotation.x=-1.25-.25*Math.sin(f*.35);g.updateMatrixWorld();return g};
 const bark=(f,a)=>{const t=f-a;return t>=0&&t<9?Math.sin(t/9*PI):0};
@@ -45,16 +50,16 @@ const SH=[
 // "It's for science."
 [698,(f,u)=>{HOME();put('lu',1.2,0,1.2,-1.07,{f,open:.9,brow:.6,angry:.6,frown:1,l:'fold',r:'fold'});put('kel',-.4,0,1.6,1.07,{f,open:.48,brow:-.1,mouth:talk('K',f),l:'hip',r:'down'});C(L3([1.9,1.85,2.0],[1.8,1.85,1.9],u),[-.4,1.85,1.6],44,-.03)}],
 // and it works!
-[734,(f,u)=>{const c=.03*Math.abs(Math.sin(f*.6));DIN(f,{g:{open:.95,brow:.6,l:[-.03,1.15+c,.42],r:[.03,1.15+c,.42]},d:{open:.9,gx:-.6},k:{open:.9,brow:.5,l:'hip',r:'hip'},l:{open:.9,brow:.6,l:'fold',r:'fold'}});C(L3([.3,1.15,2.9],[.25,1.2,2.6],u),[0,1.7,-3],54,.04)}],
+[734,(f,u)=>{SCH(f);const c=.03*Math.abs(Math.sin(f*.6));KS('gua',-.6,f,{open:.95,brow:.6,l:[-.03,1.2+c,.42],r:[.03,1.2+c,.42]});KS('don',.6,f,{open:.9,gx:-.6});put('kel',41.9,0,-2.9,-.5,{f,open:.9,brow:.5,l:'hip',r:'down'});C(L3([40.1,1.25,2.2],[40.05,1.3,1.9],u),[40,1.3,-2.5],54,.04)}],
 // SPOON? Gua wins!
-[761,(f,u)=>{DIN(f,{k:0,l:0,g:{open:.6,brow:.1,r:[.08,1.5,.5]},d:{open:.95,brow:.7,r:[.25,1.3+.15*Math.sin(f*.5),.5]}});spoonAt('sp1','gua',[.1,1.48,.6],[-.6,0,0]);const t=(f-780)/30;if(t<0)spoonAt('sp2','don',[.25,1.3+.15*Math.sin(f*.5),.62],[f*.3,0,0]);else{const p=rel('don',[.25,1.45,.62]);obj('sp2',p.x+.5*t,Math.max(.01,p.y+1.6*t-4.9*t*t),p.z+.4*t,[t*14,t*5,0])}C(L3([-.1,1.42,-.95],[-.05,1.4,-1.15],u),[0,1.45,-2.5],48,.03)}],
+[761,(f,u)=>{SCH(f);KS('gua',-.6,f,{open:.6,brow:.1,r:[.08,1.5,.5]});const dy=.15*Math.sin(f*.5);KS('don',.6,f,{open:.95,brow:.7,r:[.25,1.35+dy,.5]});spoonAt('sp1','gua',[.1,1.48,.6],[-.6,0,0]);const t=(f-780)/30;if(t<0)spoonAt('sp2','don',[.25,1.35+dy,.62],[f*.3,0,0]);else{const p=rel('don',[.25,1.5,.62]);obj('sp2',p.x+.5*t,Math.max(.01,p.y+1.6*t-4.9*t*t),p.z+.4*t,[t*14,t*5,0])}window.ZK=1;C(L3([40.0,1.55,3.0],[40.0,1.5,2.7],u),[40,1.05,-1.1],50,.03)}],
 // CUP? Gua!
-[804,(f,u)=>{DIN(f,{k:0,l:0,g:{open:.55,r:[.06,1.52,.5]},d:{open:.9,brow:.6,sad:.5,frown:1,r:[.22,1.05,.55]}});spoonAt('cup1','gua',[.06,1.42,.62],[-.9,0,0]);spoonAt('cup2','don',[.3,1.04,.75],[0,0,1.5]);C(L3([-1.35,1.38,-1.4],[-1.3,1.4,-1.6],u),[.1,1.5,-2.45],48,-.04)}],
+[804,(f,u)=>{SCH(f);KS('gua',-.6,f,{open:.55,r:[.06,1.52,.5]});KS('don',.6,f,{open:.9,brow:.6,sad:.5,frown:1,r:[.22,1.16,.55]});spoonAt('cup1','gua',[.06,1.42,.62],[-.9,0,0]);obj('cup2',40.75,.6,-.62,[0,0,1.5]);window.ZK=1;C(L3([38.3,1.5,1.9],[38.4,1.48,1.7],u),[40.0,1.0,-1.1],50,-.04)}],
 // DOORS? Gua again!
-[837,(f,u)=>{HOME();DOOR.g.rotation.y=-lerp(0,1.1,io(clamp((u-.25)/.6)));put('gua',-6.45,0,1.75,-PI/2+.3,{f,open:.9,brow:.4,l:'down',r:[-.1,1.95,.25],gx:-.2});C(L3([-4.3,.75,2.9],[-4.5,.8,2.7],u),[-6.4,1.0,1.7],50,.05)}],
+[837,(f,u)=>{HOME();DOOR.g.rotation.y=-lerp(0,1.35,io(clamp((u-.1)/.45)));put('gua',-6.45,0,1.75,-PI/2+.3,{f,open:.9,brow:.4,l:'down',r:[-.1,1.95,.25],gx:-.2});C(L3([-4.3,.75,2.9],[-4.5,.8,2.7],u),[-6.4,1.0,1.7],50,.05)}],
 // haha, the chimp is beating his own son
-[880,(f,u)=>{window.ZK=1.15;HOME();ticks(f);C(L3([.55,2.45,-2.6],[.55,2.5,-2.9],u),[.55,2.55,-5.4],50,-.03)}],
-[925,(f,u)=>{DIN(f,{l:0,d:{open:.9,brow:.7,sad:.6,frown:1,gx:-.5},g:{gx:.4,open:.55},k:{open:.6,brow:.6,mouth:.4,l:'hip',r:'hip'}},0);put('kel',1.3,0,-3.25,-.35,{f,open:.6,brow:.6,mouth:.35+.1*Math.sin(f*.8),l:'hip',r:'hip',bob:.02*Math.abs(Math.sin(f*.5))});C(L3([.65,1.25,-1.4],[.7,1.3,-1.55],u),[.75,1.7,-2.8],50,.05)}],
+[880,(f,u)=>{SCH(f);KS('gua',-.6,f,{open:.6,gy:.4});KS('don',.6,f,{open:.85,gy:.4});put('kel',41.6,0,-3.2,-.3,{f,open:.9,brow:.6,l:'hip',r:[.3,1.6,.45]});C(L3([40.5,1.9,-.6],[40.5,1.95,-.9],u),[40.5,2.15,-3.9],50,-.03)}],
+[925,(f,u)=>{SCH(f);KS('gua',-.6,f,{gx:.4,open:.55});KS('don',.6,f,{open:.9,brow:.7,sad:.6,frown:1,gx:-.5});put('kel',41.5,0,-2.0,-.4,{f,open:.6,brow:.6,mouth:.35+.1*Math.sin(f*.8),l:'hip',r:'hip',bob:.02*Math.abs(Math.sin(f*.5))});C(L3([40.45,1.15,.4],[40.5,1.2,.2],u),[40.9,1.2,-1.6],50,.05)}],
 // then one day... at the table...
 [972,(f,u)=>{DIN(f,{g:{open:.6},d:{open:.7}});obj('or1',.62,1.23,-2.15);spoonAt('sp1','gua',[.2,1.05,.62],[0,0,0]);C(L3([-1.2,1.9,1.6],[-.9,1.8,1.0],u),[0,1.2,-2.2],50,-.03)}],
 // somebody barks.
@@ -71,14 +76,14 @@ const SH=[
 // at an orange!
 [1251,(f,u)=>{window.ZK=1.45;const m=Math.max(bark(f,1256),bark(f,1270));DIN(f,{k:0,l:0,g:{gx:.6},d:{open:1,brow:.9,mouth:m,gy:.6,nod:.15}});obj('or1',.6,1.23,-2.12);C(L3([.62,1.3,-1.75],[.62,1.31,-1.85],u),[.58,1.45,-2.3],50,-.05)}],
 // You see, babies copy whoever they play with...
-[1288,(f,u)=>{HOME();put('gua',-2.1,.0,2.0,PI/2-.2,{...KD,f,open:.75,mouth:.45*bark(f,1300)+.4*bark(f,1318),l:[-.2,1.0,.5],r:[.2,1.0,.5]});put('don',-1.2,0,2.1,-PI/2-.2,{...KD,f:f+20,open:.85,brow:.5,l:[-.2,1.0,.5],r:[.2,1.0,.5],mouth:.6*bark(f,1309)+.5*bark(f,1324)});C(L3([-1.7,.75,4.2],[-1.65,.8,3.8],u),[-1.65,.75,2.05],48,.04)}],
-[1330,(f,u)=>{HOME();put('gua',-2.1,.0,2.0,PI/2-.2,{...KD,f,open:.8,r:'chin',l:[-.2,1.0,.5],gx:.3});put('don',-1.2,0,2.1,-PI/2-.2,{...KD,f:f+20,open:.85,brow:.5,r:'chin',l:[-.2,1.0,.5],gx:-.3});PAN([-3.1,.85,3.3],[-2.1,.75,2.0],[-.2,.85,3.4],[-1.2,.75,2.1],u,46)}],
+[1288,(f,u)=>{GAR();GS('gua',-2.1,2.0,PI/2-.2,f,{open:.75,mouth:.45*bark(f,1300)+.4*bark(f,1318)});GS('don',-1.2,2.1,-PI/2-.2,f,{open:.85,brow:.5,mouth:.6*bark(f,1309)+.5*bark(f,1324)});C(L3([-1.5,.75,64.4],[-1.55,.8,64.0],u),[-1.65,.5,62.05],50,.04)}],
+[1330,(f,u)=>{GAR();GS('gua',-2.1,2.0,PI/2-.2,f,{open:.8,r:'chin',gx:.3});GS('don',-1.2,2.1,-PI/2-.2,f,{open:.85,brow:.5,r:'chin',gx:-.3});PAN([-3.3,.7,63.4],[-2.1,.5,62.0],[0,.7,63.6],[-1.2,.5,62.1],u,46)}],
 // ...and nobody told Donald who the human was!
-[1375,(f,u)=>{HOME();put('lu',-.1,0,.3,.5,{f,open:1,brow:.9,mouth:.25,l:'fold',r:'chin',gy:.4,gx:-.3});put('kel',-1.0,0,.0,.5,{f:f+5,open:1,brow:.9,mouth:.3,l:'down',r:'down',gy:.4,gx:-.2});put('gua',-2.1,0,2.0,PI/2-.2,{...KD,f,open:.7});put('don',-1.2,0,2.1,-PI/2-.2,{...KD,f:f+20,open:.8});PAN([.9,1.5,2.6],[-.1,1.75,.3],[.4,1.5,2.9],[-1.0,1.8,0],u,50)}],
+[1375,(f,u)=>{GAR();put('lu',1.0,0,59.0,-.6,{f,open:1,brow:.9,mouth:.25,l:'fold',r:'chin',gy:.3,gx:-.3});put('kel',.1,0,58.7,-.4,{f:f+5,open:1,brow:.9,mouth:.3,l:'down',r:'down',gy:.3,gx:-.2});GS('gua',-2.1,2.0,PI/2-.2,f,{open:.7});GS('don',-1.2,2.1,-PI/2-.2,f,{open:.8});PAN([2.0,1.4,62.8],[1.0,1.75,59.0],[1.4,1.45,63.1],[.1,1.8,58.7],u,52)}],
 // so he crawled more
-[1426,(f,u)=>{HOME();const x=lerp(-3.2,-1.4,u);crawl(f,x,2.4,PI/2);put('gua',-1.0,0,1.5,-1.9,{...KD,f,open:.5,gx:-.3,l:[-.2,1.0,.5],r:[.2,1.0,.5]});C(L3([-3.6,.42,3.9],[-2.0,.42,3.9],u),[x+.4,.35,2.4],50,.03)}],
+[1426,(f,u)=>{GAR();const x=lerp(-3.4,-1.6,u);crawl(f,x,62.6,PI/2);GS('gua',-1.0,1.5,-1.9,f,{open:.5,gx:-.3});window.ZK=1;C(L3([-3.6,.5,64.0],[-2.0,.5,64.0],u),[x+.4,.3,62.6],52,.03)}],
 // he chewed up a shoe!
-[1464,(f,u)=>{HOME();const d=put('don',-1.3,0,2.3,.3,{...KD,f:f+20,open:.75,brow:.3,l:[-.06,1.46,.45],r:[.06,1.46,.45]});hold('shoe','don',[0,1.47,.62+.02*Math.sin(f*.9)],[0,PI/2,.3],.55);C(L3([-.9,.75,3.3],[-.95,.78,3.1],u),[-1.3,.85,2.3],46,-.05)}],
+[1464,(f,u)=>{GAR();GS('don',-1.3,2.3,.3,f,{open:.75,brow:.3,l:[-.06,1.46,.45],r:[.06,1.46,.45]});hold('shoe','don',[0,1.47,.62+.02*Math.sin(f*.9)],[0,PI/2,.3],.55);GS('gua',-2.3,1.8,.6,f,{open:.5,gx:.5});C(L3([-.9,.65,63.6],[-.95,.66,63.4],u),[-1.5,.6,62.2],46,-.05)}],
 // and one of his very first words?
 [1494,(f,u)=>{HOME();window.ZK=1.15;put('kel',-1.7,0,-.4,PI-.6,{f,open:.95,brow:.8,l:[-.15,1.15,.38],r:[.15,1.15,.38],nod:.25,gy:.5});hold('clip','kel',[0,1.17,.43],[-.9,0,0],1);DO(f,{open:.8,gx:.2});GU(f,{open:.5,gx:.3});C(L3([.35,1.35,-.95],[.3,1.4,-1.0],u),[-1.5,1.6,-.5],48,.05)}],
 // his sister's name...

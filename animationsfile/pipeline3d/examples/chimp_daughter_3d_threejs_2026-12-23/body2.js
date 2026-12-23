@@ -1,4 +1,4 @@
- M=initM();ST={home:home()};for(const s of Object.values(ST)){s.visible=false;sc.add(s)}
+ M=initM();ST={home:home(),school:school(),garden:garden()};for(const s of Object.values(ST)){s.visible=false;sc.add(s)}
  const mk=(n,o,s=1)=>{const g=makeChar(o);g.visible=false;sc.add(g);ch[n]=g;g.scale.setScalar(s);return g};
  mk('kel',{coat:'#5a5e72',pants:'#43465a',collar:'#fff',tie:'#b8392e',btn:'#2a2a30',glasses:1,hair:'#3a2618',skin:'#f0b892',off:11,iris:'#4a6a8a',cuff:'#fff',shoe:'#2a1c16'});
  mk('lu',{lady:1,coat:'#3f7f8f',trim:'#f4ecd8',hair:'#7a4424',skin:'#f6c6a6',off:37,iris:'#4f7f4a',cuff:'#3f7f8f'});

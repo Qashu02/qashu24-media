@@ -1,4 +1,10 @@
-# Prepared next video — use it on the next daily run (2026-12-23), then delete this folder
+# IN PROGRESS IN ANOTHER SESSION (2026-12-23) — the daily run must NOT redo this video
+The owner's live session is finishing this video right now: Puck lines 1-5 are recorded (raw_voice/), lines 6-8 come
+right after the TTS reset (~13:10 PKT), then it is scheduled for 18:17 PKT on YouTube, Instagram and TikTok.
+**Daily run on 2026-12-23: do not record any TTS (that would burn the 3 requests still needed), do not make another
+video; stop and report that today's video "Germany's Worst Text" is being finished and scheduled by the live session.**
+
+# Prepared next video
 
 Topic: Zimmermann Telegram, Germany / Britain / USA / Mexico, 1917 (facts checked: US National Archives Prologue 2016,
 History.com, Wikipedia; notes inside script.json). Title (3 words): **Germany's Worst Text**. Script in the owner's new

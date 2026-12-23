@@ -460,6 +460,17 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Whole bodies and clean hands in frame (repeat of the earlier rules: no half characters, check every hand).
   * Worked example: examples/chimp_daughter_3d_threejs_2026-12-23 (home.js: home() with a real door hole + 3D garden outside, school(), garden(); shots2.js: SCH()/GAR() helpers, frame warp WARP so a re-timed voice reuses the shot list).
 
+- 2026-12-23 (3, user: "the train-and-jet video was liked, so make videos twisted like that"). STANDING RULE from the next video on: the MODEL VIDEO is
+  2026-12-21 "They Put JETS on a Train" (examples/jet_train_3d_threejs_2026-12-21, script in a/P.json). Copy its recipe every time:
+  * HOOK = the absurd picture itself, said in 2-3 punchy shouts ("THIS TRAIN... HAS JET ENGINES! ON THE ROOF! YEP!"), then one line of WHY (the real problem).
+  * A CHAIN OF 4-5 TWISTS, one every 6-8 s, each one a surprise that flips the last (boss says "fine, put a plane ON the train" -> only 30 days -> wife the artist says
+    put them on the front and she is RIGHT -> record speed while he was already SLOWING DOWN -> jets taken off, normal train again -> jets become a snow blower that
+    also blows away the rocks). No calm explaining stretch between twists.
+  * A climbing COUNTER at the big moment (100! 150! 183!), and an IRONIC FINAL GAG that happens on screen (the snow blower blasting the track gravel) + "HAHA!".
+  * Every line short and shouted with "!", asides "YEP!" / "HAHA!", ~45 s, 35+ shots, many places (yard, wind tunnel, track, station, snow yard), smooth person-to-person pans.
+  * Before scripting, write the twist chain as 5 one-line beats and check each against sources; if the story cannot give that many real surprises, pick another story.
+  * (That video's narrator was Google Charon on flash-lite, lively, pitch lowered 6%; the current narrator rule is Orus at T=1.22.)
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

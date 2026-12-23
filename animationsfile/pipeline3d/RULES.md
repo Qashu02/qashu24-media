@@ -450,6 +450,16 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Queue after it: the shoemaker captain (examples/kopenick_captain_draft), Caesar and the pirates (38 days captive, raises his own ransom from 20 to 50 talents, jokes he will come back for them, and does; keep the
     punishment off screen), Androcles and the lion (closest to his dog story; Gellius, Attic Nights 5.14, a legend), Franklin's turkey, the electric monks.
 
+- 2026-12-23 (2, live, user on the chimp video v1, in Roman Urdu: "look how slowly it runs... the voice and video are so slow... add twists like he went outside to play, put a school in the middle...
+  characters are half, look at the hands, look at the door: outside at the end there is a wall... they are sitting in the air"; then on the door fix: "the outside background is so weird, make it like the inside you built with code").
+  STANDING RULES from now on (override the locked T=1.08 tempo and any line they conflict with):
+  * PACE = FAST: narrator total tempo about 1.22 (asm.py T=1.22) and every gap about 0.6x the old ones; target ~45-48 s. Never a slow, calm delivery. Cuts follow the faster voice.
+  * PLACE TWISTS: the story must MOVE between several lively locations, not stay in one room: e.g. home -> classroom/school -> outside garden/street/park, with the change of place used as a mini twist in the middle ("so they took the test to school...", "then they went outside to play..."). At least 3 different sets per video, at least one outdoors.
+  * NOTHING FLOATS: a sitting character always sits ON something at the correct height (chair seat, high chair, floor/grass with hips on the ground). Check feet/seat contact in every shot of the contact sheet.
+  * NO FLAT PICTURES IN OPENINGS: what is seen through a door or window must be a REAL 3D set built in code (cut a hole in the wall, build the outside: ground, fence, trees, sky). Never a painted image plane behind a door/window, and never a wall behind an open door.
+  * Whole bodies and clean hands in frame (repeat of the earlier rules: no half characters, check every hand).
+  * Worked example: examples/chimp_daughter_3d_threejs_2026-12-23 (home.js: home() with a real door hole + 3D garden outside, school(), garden(); shots2.js: SCH()/GAR() helpers, frame warp WARP so a re-timed voice reuses the shot list).
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

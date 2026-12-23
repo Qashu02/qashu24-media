@@ -1,5 +1,5 @@
-# VIDEO FOR 2026-12-23: the Captain of Koepenick (revenge story, user request of 2026-12-23, 2:50 PM PKT)
-Script shown to the user in the chat of the 2026-12-22 session. Unless RULES.md or this file says he changed it, make this one today. Title idea: He Robbed a Town Hall 🎖️ #shorts
+# LATER, NOT 2026-12-23 (the user chose the chimp for that day): the Captain of Koepenick (revenge story, user request of 2026-12-23, 2:50 PM PKT)
+Script shown to the user in the chat of the 2026-12-22 session. Title idea: He Robbed a Town Hall 🎖️ #shorts
 
 A shoemaker robbed a town hall using the army's own soldiers, and today that town has a statue of him. You see, in 1906, Wilhelm Voigt was fresh out of a German prison, and the police wouldn't let him live anywhere. First, he got an honest job making shoes. They threw him out of town. Then he tried Berlin. They threw him out again. So Voigt buys a second-hand captain's uniform, walks up to real soldiers, and shouts, "Follow me!" And they DO! One... four... ten soldiers! He marches into town hall and arrests the mayor. "You can't do this!" He says, "Captain's orders." His cap badge is upside down. Nobody dares to tell him. Then he takes the whole cash box, and leaves a receipt! You see, nobody was obeying the man. They were obeying the coat. So his soldiers kept guarding an empty town hall. The Kaiser pardoned him. And Voigt? He went on tour, selling postcards... of himself, in the uniform.
 

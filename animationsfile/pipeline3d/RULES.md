@@ -442,6 +442,13 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - 2026-12-22 (5, user): only TRUE stories from the niche, told in the SCRIPT TEMPLATE above (no fictional towns). He picked the CHIMP story as the next video (2026-12-23), before Franklin's turkey and the
   monks. Script + checked facts: examples/chimp_daughter_draft/script.md.
 
+- 2026-12-23 (user, in Roman Urdu, before the daily run: "today write a real REVENGE type, like: the king ordered him thrown to the dogs, but the dogs loved him because he used to feed them; crazy
+  stories like that"). TOPIC TYPE from today: true, crazy POETIC-JUSTICE / REVENGE stories: someone powerful treats a small person unfairly, and it comes back at him in a way nobody expected. Still true (niche:
+  rulers, lords, officials), in the SCRIPT TEMPLATE, ending on a visual gag. A famous ancient tale that cannot be proven must be told as "the Romans swore this really happened".
+  * TODAY 2026-12-23: examples/kopenick_captain_draft/script.md (overrides the chimp story for today).
+  * Queue after it: the chimp daughter (examples/chimp_daughter_draft), Caesar and the pirates (38 days captive, raises his own ransom from 20 to 50 talents, jokes he will come back for them, and does; keep the
+    punishment off screen), Androcles and the lion (closest to his dog story; Gellius, Attic Nights 5.14, a legend), Franklin's turkey, the electric monks.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

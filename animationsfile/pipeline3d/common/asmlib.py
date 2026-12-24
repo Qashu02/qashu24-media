@@ -39,7 +39,8 @@ def build(L,PD,TAIL,years=()):
             e=tt+(b-a)*m/sum(n);e2=e if i<len(ws)-1 else min(b+.2,P[k+1][2] if k+1<len(P) else b+.5);caps.append([round(tt*30),round(e2*30),x.rstrip(':')]);tt=e
     mg=[]
     for c in caps:
-        if mg and mg[-1][1]-mg[-1][0]<9 and len(mg[-1][2]+c[2])<15 and c[0]-mg[-1][1]<2 and mg[-1][2][-1] not in '.!?,':mg[-1][1]=c[1];mg[-1][2]+=' '+c[2]
+        if mg and c[2]=='AT' and mg[-1][2][-1] not in '.!?,' and len(mg[-1][2])<14:mg[-1][1]=c[1];mg[-1][2]+=' AT'
+        elif mg and mg[-1][1]-mg[-1][0]<9 and len(mg[-1][2]+c[2])<15 and c[0]-mg[-1][1]<2 and mg[-1][2][-1] not in '.!?,':mg[-1][1]=c[1];mg[-1][2]+=' '+c[2]
         else:mg.append(c)
     caps=mg
     for i in range(len(caps)-1):

@@ -43,6 +43,7 @@ ev(slide(1,.3,300,700),s_(21,20),.4);yay(s_(22),9);yay(s_(22,16),8);yay(s_(22,32
 ev(beep(1300,.06),s_(23,2),.3);ev(cheer(1.0,.5),s_(23,8),.6);ev(S.musicbox(84,.8),s_(23,4),.7)
 # the wife
 ev(gulp(),s_(24,16),.9);ev(tap(.7),s_(24,36),.6);ev(S.clink(),s_(25,4),.5);ev(bubbles(.8,10,.4),s_(25),.6);ev(squeak(900,.12),s_(25,34),.6);ev(squeak(1000,.12),s_(25,42),.6)
+for k in range(3):ev(wood(.9),s_(25,2)+k*6,.9)
 ev(creak(.75),e_(25,4),2.0);ev(S.thud(),e_(25,26),.5);ev(tap(1.0),s_(26,-3),.7)
 for k in(2,8):ev(wood(),s_(26,10+k),.7)
 ev(S.crack(),s_(26,52),.5);ev(S.musicbox(72,.5),s_(26,58),.5)

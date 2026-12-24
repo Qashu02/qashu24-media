@@ -1,0 +1,167 @@
+"""One Mistake 3D pop-up BOOK engine (owner rule 2026-12-24): a real book lies on the paper map; it opens, streets are printed on the
+pages, buildings / characters fold up out of the paper with true cast shadows, fold down again, the page turns, the next scene pops up.
+Real perspective: every paper part is a plane in 3D (homography), so it folds and turns correctly.
+World: x right, y away from the viewer, z up. Spine = x axis (y=0). Front page y -D..0, back page y 0..D, page = 1000 x 760 units."""
+from omlib import *
+import omlib as _o
+_o.shadow = lambda *a, **k: None; _o.tab = lambda *a, **k: None
+def _cut(c, parts, edge, cast=True):
+    for pth, _ in parts: c.drawPath(pth, P(Color=C(*PAPER), Style=ST, StrokeWidth=edge, StrokeJoin=RJ))
+    for pth, col in parts: c.drawPath(pth, P(Color=C(*col)))
+_o.cut = _cut; cut = _cut
+BW, BD, TH = 1000.0, 760.0, 30.0; v3 = lambda *a: np.array(a, np.float64)
+class Cam:
+    def __init__(s, tx, ty, tz, dist, yaw, pitch, fy=0.46, foc=1.6):
+        a, p = math.radians(yaw), math.radians(pitch); s.pos = v3(tx, ty, tz) + dist * v3(math.sin(a) * math.cos(p), -math.cos(a) * math.cos(p), math.sin(p)); f = v3(tx, ty, tz) - s.pos; f /= np.linalg.norm(f)
+        r = np.cross(f, v3(0, 0, 1)); r /= np.linalg.norm(r); u = np.cross(r, f); F = foc * W; M = np.stack([F * r + W / 2 * f, -F * u + H * fy * f, f]); s.M = M; s.t = -M @ s.pos; s.f = f
+    def pt(s, p): q = s.M @ p + s.t; return (q[0] / q[2], q[1] / q[2], q[2]) if q[2] > 1 else (-9e3, -9e3, q[2])
+    def plane(s, O, U, V):                                   # local (x, y) -> O + U x + V y
+        a, b, o = s.M @ U, s.M @ V, s.M @ O + s.t; return skia.Matrix.MakeAll(a[0], b[0], o[0], a[1], b[1], o[1], a[2], b[2], o[2])
+    def scale(s, p): return 1.6 * W / max(1.0, (s.M @ p + s.t)[2])
+def camera(keys, t):
+    for a, b in zip(keys, keys[1:]):
+        if t < b[0]: u = (t - a[0]) / (b[0] - a[0]); u = u * u * u * (u * (6 * u - 15) + 10); u = 0.12 * ((t - a[0]) / (b[0] - a[0])) + 0.88 * u; return [lerp(x, y, u) for x, y in zip(a[1:], b[1:])]
+    return list(keys[-1][1:])
+class Frame3:
+    """a page: origin on the spine, d = direction away from the spine, n = page normal"""
+    def __init__(s, phi, front): s.ex = v3(1, 0, 0); a = math.radians(phi); s.o = v3(0, 0, 0); s.d = v3(0, -math.cos(a), math.sin(a)); s.n = v3(0, math.sin(a), math.cos(a)) * (1 if front else -1); s.back = not front
+    def yv(s): return -s.d if not s.back else s.d            # "away from the viewer" on this page
+LX, LY = 0.62, 0.34                                          # light from the left front: a point of height h throws its shadow to (+LX h, +LY h)
+SIL = skia.ColorFilters.Blend(C(34, 20, 8), skia.BlendMode.kSrcIn)
+def up_vec(fr, f, lean=1): a = f * math.pi / 2; return fr.yv() * (math.cos(a) * lean) + fr.n * math.sin(a)
+def base(fr, x, y): return fr.ex * x + (fr.d * (-y if not fr.back else y))
+def draw_on(c, cam, O, U, V, fn): c.save(); c.concat(cam.plane(O, U, V)); fn(c); c.restore()
+class Cut:
+    """flat cut-out standing on the page. fn(c) draws it around (0,0) = middle of the fold line, y up is negative. w, h = size (for the shadow layer)"""
+    def __init__(s, x, y, w, h, fn, lean=1, f=1.0, yaw=0.0, thick=5, z=0.0, shadow=1.0, key=None): s.key, s.x, s.y, s.w, s.h, s.fn, s.lean, s.f, s.yaw, s.thick, s.z, s.sh = (y if key is None else key), x, y, w, h, fn, lean, f, yaw, thick, z, shadow
+    def axes(s, fr): a = math.radians(s.yaw); return base(fr, s.x, s.y) + fr.n * s.z, fr.ex * math.cos(a) + fr.yv() * math.sin(a), up_vec(fr, min(1.1, s.f), s.lean)
+    def shade(s, c, cam, fr):
+        if s.f < 0.03 or s.sh <= 0: return
+        O, U, V = s.axes(fr); vz = float(V @ fr.n); g = V - fr.n * vz + (fr.ex * LX + fr.yv() * LY) * vz; O = O - fr.n * s.z + (fr.ex * LX + fr.yv() * LY) * s.z
+        c.save(); c.concat(cam.plane(O + fr.n * 0.3, U, -g)); c.saveLayer(R4(-s.w * 0.8, -s.h * 1.25, s.w * 0.8, s.h * 0.15), P(ColorFilter=SIL, Alphaf=0.42 * s.sh * min(1, s.f * 1.4), ImageFilter=skia.ImageFilters.Blur(4, 4))); s.fn(c); c.restore(); c.restore()
+    def draw(s, c, cam, fr):
+        if s.f < 0.02: return
+        O, U, V = s.axes(fr)
+        if s.thick and s.f > 0.2:                            # paper thickness on the shaded side
+            c.save(); c.concat(cam.plane(O + fr.ex * s.thick * 0.8 + fr.yv() * s.thick, U, -V)); c.saveLayer(R4(-s.w * 0.8, -s.h * 1.25, s.w * 0.8, s.h * 0.15), P(ColorFilter=skia.ColorFilters.Blend(C(150, 130, 102), skia.BlendMode.kSrcIn))); s.fn(c); c.restore(); c.restore()
+        draw_on(c, cam, O, U, -V, s.fn)
+        if s.f < 0.98: k = 1 - s.f; draw_on(c, cam, O, U, -V, lambda c: None)
+class Box:
+    """paper house: front face fn(c,w,h) around the middle of the fold line; roof / side colours; dp = depth"""
+    def __init__(s, x, y, w, h, dp, fn, roof=(200, 90, 70), side=(150, 120, 90), f=1.0, roof_fn=None): s.key, s.x, s.y, s.w, s.h, s.dp, s.fn, s.roof, s.side, s.f, s.rf = y, x, y, w, h, dp, fn, roof, side, f, roof_fn
+    def quad(s, c, cam, O, U, V, a, b, col, fn=None):
+        c.save(); c.concat(cam.plane(O, U, V)); r = R4(0, 0, a, b); c.drawRect(r, P(Color=C(*col))); 
+        if fn: c.save(); c.clipRect(r); fn(c, a, b); c.restore()
+        c.drawRect(r, P(Color=C(*PAPER), Style=ST, StrokeWidth=4, StrokeJoin=RJ)); c.restore()
+    def shade(s, c, cam, fr):
+        if s.f < 0.03: return
+        V = up_vec(fr, min(1.08, s.f)); h = s.h; O = base(fr, s.x, s.y); vz = float(V @ fr.n) * h; k = V * h - fr.n * vz + (fr.ex * LX + fr.yv() * LY) * vz; e = fr.ex * s.w / 2; b = fr.yv() * s.dp
+        pts = [O - e, O + e, O + e + b, O - e + b]; q = pts + [p + k for p in pts]; M = cam.plane(fr.n * 0.3, fr.ex, fr.yv()); loc = [(float(p @ fr.ex), float(p @ fr.yv())) for p in q]
+        hull = cv2.convexHull(np.array(loc, np.float32))[:, 0]; c.save(); c.concat(M); c.drawPath(poly([tuple(map(float, p)) for p in hull]), P(Color=C(34, 20, 8, 105 * min(1, s.f * 1.4)), MaskFilter=blurp(4))); c.restore()
+    def draw(s, c, cam, fr):
+        if s.f < 0.02: return
+        V = up_vec(fr, min(1.08, s.f)); O = base(fr, s.x, s.y); e = fr.ex * s.w / 2; b = fr.yv(); T_ = O + V * s.h; left = float((cam.pos - (O - e)) @ fr.ex) < 0; right = float((cam.pos - (O + e)) @ fr.ex) > 0
+        if left: s.quad(c, cam, T_ - e, b, -V, s.dp, s.h, s.side)
+        if right: s.quad(c, cam, T_ + e, b, -V, s.dp, s.h, [v * .85 for v in s.side])
+        s.quad(c, cam, T_ - e, fr.ex, b, s.w, s.dp, s.roof, s.rf); c.save(); c.concat(cam.plane(O, fr.ex, -V)); s.fn(c, s.w, s.h); c.drawRect(R4(-s.w / 2, -s.h, s.w / 2, 0), P(Color=C(*PAPER), Style=ST, StrokeWidth=5, StrokeJoin=RJ)); c.restore()
+def pop(t, t0, t1=1e9, d=0.42, dn=0.26):
+    """0 flat -> 1 standing (springy) at t0, folds down again just before t1"""
+    e = (t - t0) / d
+    if e <= 0: return 0.0
+    u = 1 - math.exp(-5.2 * e) * math.cos(6.4 * e); return u * (1 - ease((t - t1 + dn) / dn))
+def page(c, cam, fr, art, dark=0.0):
+    """printed page; art(c) draws in page coordinates x -500..500, y 0 (spine) .. +-760 with y up = away from the viewer -> canvas y = -y"""
+    c.save(); c.concat(cam.plane(fr.o, fr.ex, -fr.yv())); r = R4(-BW / 2, 0, BW / 2, BD) if not fr.back else R4(-BW / 2, -BD, BW / 2, 0); c.save(); c.clipRect(r); art(c); 
+    g = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, 70 if not fr.back else -70)], [C(60, 40, 20, 90), C(60, 40, 20, 0)]); c.drawRect(r, P(Shader=g))
+    if dark > 0: c.drawRect(r, P(Color=C(30, 18, 8, 255 * dark)))
+    c.restore(); c.drawRect(r, P(Color=C(214, 200, 172), Style=ST, StrokeWidth=5)); c.restore()
+def slab(c, cam, y0, y1, z0, z1, cover=(120, 44, 34)):
+    """edges of the paper block + the cover board under it"""
+    def q(O, U, V, a, b, col, lines=0):
+        c.save(); c.concat(cam.plane(O, U, V)); c.drawRect(R4(0, 0, a, b), P(Color=C(*col)))
+        for i in range(lines): c.drawLine(0, b * (i + .5) / lines, a, b * (i + .5) / lines, P(Color=C(150, 134, 106, 150), Style=ST, StrokeWidth=1.2))
+        c.restore()
+    ex, ey, ez = v3(1, 0, 0), v3(0, 1, 0), v3(0, 0, 1); B = BW / 2 + 16
+    c.save(); c.concat(cam.plane(v3(-B, y1 + (16 if y1 > 0 else 0), z0), ex, -ey)); c.drawRect(R4(0, 0, 2 * B, y1 - y0 + 16), P(Color=C(*cover))); c.restore(); q(v3(-B, y0 - (16 if y0 < 0 else 0), z0), ex, -ez, 2 * B, 7, [v * .7 for v in cover])
+    if y0 < 0: q(v3(-BW / 2, y0, z1), ex, -ez, BW, z1 - z0, (238, 228, 204), 7)
+    if cam.pos[0] > BW / 2: q(v3(BW / 2, y0, z1), ey, -ez, y1 - y0, z1 - z0, (214, 202, 174), 7)
+    if cam.pos[0] < -BW / 2: q(v3(-BW / 2, y0, z1), ey, -ez, y1 - y0, z1 - z0, (226, 214, 188), 7)
+def front_of(M, x0, y0, x1, y1, near=260.0):
+    """rectangle on a plane, cut off where it runs behind the camera"""
+    w = lambda p: M.get(6) * p[0] + M.get(7) * p[1] + M.get(8) - near; q = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; o = []
+    for a, b in zip(q, q[1:] + q[:1]):
+        wa, wb = w(a), w(b)
+        if wa > 0: o.append(a)
+        if (wa > 0) != (wb > 0): u = wa / (wa - wb); o.append((lerp(a[0], b[0], u), lerp(a[1], b[1], u)))
+    return poly(o) if len(o) > 2 else skia.Path()
+def run3(S):
+    """S: CAM keys (t, tx, ty, tz, dist, yaw, pitch); SPREADS [(back_art, front_art, items(t, 'back'|'front'))]; TURNS [t of opening, turns.., closing]; ANCH map place; cover(c)"""
+    surf = skia.Surface(W, H); ax, ay = S["ANCH"]; json.dump([k[0] for k in S["CAM"]], open(f"{PRJ}/audio/camkeys.json", "w")); TR = S["TURNS"]; TD = S.get("TD", 0.75); n = len(S["SPREADS"]); closing = len(TR) > n
+    rg = np.random.default_rng(3); wd = np.full((512, 512, 3), (92, 62, 42), np.float32); wd += cv2.GaussianBlur(rg.standard_normal((512, 512)).astype(np.float32), (0, 0), 1.2)[..., None] * 9 + cv2.resize(cv2.GaussianBlur(rg.standard_normal((512, 6)).astype(np.float32), (0, 0), 1), (512, 512))[..., None] * 12
+    wood = skia.Image.fromarray(np.dstack([np.clip(wd, 0, 255).astype(np.uint8), np.full((512, 512), 255, np.uint8)]), colorType=skia.ColorType.kRGBA_8888_ColorType)
+    wsh = wood.makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), skia.Matrix.Scale(3, 3)) if True else None
+    bs = skia.Surface(X1 - X0, Y1 - Y0); bc = bs.getCanvas(); bc.translate(-X0, -Y0); bc.drawImage(tex, X0, Y0)      # flags are printed into the map once (no paths behind the camera)
+    for key, fl, a0, a1, *bx in S["FLAGS"]: fill_flag(bc, key, fl, 1.0, bx[0] if bx else None)
+    tsh = bs.makeImageSnapshot().withDefaultMipmaps().makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), skia.Matrix.Translate(X0, Y0))
+    def leafphase(i, t): return clamp((t - TR[i]) / TD)      # 0 not yet, 1 done
+    def frame(t):
+        c = surf.getCanvas(); c.clear(C(60, 40, 28)); k = camera(S["CAM"], t); sh = [(math.sin((t - a) * 70) * b * (1 - (t - a) / .5)) for a, b in S.get("SHAKES", []) if 0 <= t - a < .5]; k[2] += sum(sh); k[0] += sum(sh) * .6; cam = Cam(*k); lift = S["drop"](t); zb = lift
+        M = cam.plane(v3(-ax, ay, -TH), v3(1, 0, 0), v3(0, -1, 0)); c.save(); c.concat(M); vis = lambda a_, b_, c_, d__: front_of(M, a_, b_, c_, d__)
+        c.drawPath(vis(X0 - 6000, Y0 - 5000, X1 + 6000, Y1 + 6000), P(Shader=wsh)); c.drawPath(vis(X0 + 30, Y0 + 40, X1 + 40, Y1 + 50), P(Color=C(20, 10, 4, 120)))
+        c.drawPath(vis(X0, Y0, X1, Y1), P(Shader=tsh)); c.drawPath(vis(X0, Y0, X1, Y1), P(Color=C(240, 226, 196), Style=ST, StrokeWidth=10)); c.clipPath(vis(X0, Y0, X1, Y1))
+        S["map_items"](c, t); c.restore(); pj = lambda x, y: (lambda q, s_: (q[0], q[1], s_ / Z))(cam.pt(v3(x - ax, ay - y, -TH)), cam.scale(v3(x - ax, ay - y, -TH)))
+        for key, (anc, t0, t1, keys) in S["FACES"].items(): face(c, *PL[anc], t0, keys, t, pj, t1, 0.16, 0.3)
+        # which spread / leaf
+        i = -1; ph = None
+        for j in range(len(TR)):
+            if t >= TR[j]: i = j
+        if i >= 0 and leafphase(i, t) < 1: e = leafphase(i, t); ph = 180 * (e * e * (3 - 2 * e)) if i < n else 180 * (1 - e * e * (1.6 - .6 * e))
+        opened = i >= 0; closed = closing and i == n and ph is None; ncur = min(i, n - 1)
+        O_ = v3(0, 0, zb); c.save(); sback = 1.0 if (opened and not closed and not (i == 0 and ph is not None and ph < 170) and not (i == n)) else 0.0
+        c.save(); c.concat(cam.plane(v3(0, 0, -TH + .5), v3(1, 0, 0), v3(0, -1, 0))); d_ = 26 + lift * .5; c.drawRect(R4(-BW / 2 - 10 + d_ * .6, (-BD if sback else 0) - d_ * .4, BW / 2 + 26 + d_ * .9, BD + 22), P(Color=C(26, 14, 6, 150), MaskFilter=blurp(16 + lift * .12))); c.restore()
+        cam.t = cam.t + cam.M @ O_                              # the book may hang above the map (drop)
+        if sback: slab(c, cam, 0, BD, -TH, 0)
+        slab(c, cam, -BD, 0, -TH, 0)
+        F0, B0 = Frame3(0, True), Frame3(180, False)
+        def items(j, side):
+            its = S["SPREADS"][j][2](t, side) if 0 <= j < n else []; return sorted([q for q in its if q.f > 0.02], key=lambda q: -q.key)
+        def lay(fr, art, its, dark=0.0):
+            page(c, cam, fr, art, dark)
+            for q in its: q.shade(c, cam, fr)
+            for q in its: q.draw(c, cam, fr)
+        def facing(fr): return float(fr.n @ (cam.pos - (O_ + fr.d * BD / 2))) > 0
+        cover = S["cover"]
+        if not opened: lay(F0, cover, [])
+        elif closed: lay(F0, cover, [])
+        elif ph is None: lay(B0, S["SPREADS"][ncur][0], items(ncur, "back")); lay(F0, S["SPREADS"][ncur][1], items(ncur, "front"))
+        else:
+            sd = 0.30 * math.sin(math.radians(ph)); old, new = (i - 1, i) if i < n else (n, n - 1)
+            Lf, Lb = Frame3(ph, True), Frame3(ph, False); fa = cover if old < 0 or i == n else S["SPREADS"][old][1]; ba = S["SPREADS"][new][0]
+            if i > 0 and i < n: lay(B0, S["SPREADS"][old][0], items(old, "back"), sd if ph > 60 else 0)
+            fnew = S["SPREADS"][new][1]
+            def leaf():
+                if facing(Lf): lay(Lf, fa, items(old, "front") if 0 <= old < n and i < n else [], .22 * math.sin(math.radians(ph)))
+                else: lay(Lb, ba, items(new, "back"), .3 * math.sin(math.radians(ph)))
+            if ph < 90: lay(F0, fnew, items(new, "front"), sd); leaf()
+            else: leaf(); lay(F0, fnew, items(new, "front"), sd)
+        c.restore()
+        if "over" in S: S["over"](c, t, cam)
+        rgb = surf.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(np.float32); c.clear(C(0, 0, 0))
+        sm = cv2.resize(cv2.GaussianBlur(cv2.resize(rgb, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.8 * Z), (W, H), interpolation=cv2.INTER_LINEAR); rgb = (rgb * (1 - DOF * .8) + sm * DOF * .8) * VIG
+        c.drawImage(skia.Image.fromarray(np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), np.full((H, W), 255, np.uint8)]), colorType=skia.ColorType.kRGBA_8888_ColorType), 0, 0)
+        if not A.nohud:
+            for text, a, b, fy, size, fg, bar in S["HUD"]:
+                if a <= t < b: title(c, text, fy, size, fg, bar, t - a, min(1, (t - a) * 8, (b - t) * 8))
+            if "hud" in S: S["hud"](c, t)
+            for text, a, b, fy, size, rgb_, rot in S["STAMPS"]:
+                if a <= t < b: stampt(c, text, fy, size, rgb_, t - a, rot)
+            if A.subs: subword(c, t)
+        if t > DUR - 0.12: c.drawRect(RW(0, 0, W, H), P(Color=C(0, 0, 0, 255 * clamp((t - DUR + 0.12) / 0.12))))
+        return surf.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)
+    if A.stills:
+        os.makedirs(A.out, exist_ok=True)
+        for v in A.stills.split(","): t = float(v); cv2.imwrite(f"{A.out}/s{t:06.2f}.png", cv2.cvtColor(frame(t), cv2.COLOR_RGBA2BGR))
+        return
+    t1 = A.t1 if A.t1 is not None else DUR; ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", A.out], stdin=subprocess.PIPE)
+    for i in range(int(round(A.t0 * FPS)), int(math.ceil(t1 * FPS - 1e-6))): ff.stdin.write(frame(i / FPS).tobytes())
+    ff.stdin.close(); ff.wait(); print("wrote", A.out)

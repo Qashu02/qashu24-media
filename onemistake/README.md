@@ -7,6 +7,11 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **POP-UP BOOK ON THE MAP (owner request 2026-12-24, newest look, sample sent, waiting for his OK):** a real book lies on the
+  paper map; it opens like a copy, the street is printed on the page, buildings / characters / vehicles fold up with true shadows,
+  then everything folds flat, the page turns and the next scene pops up; at the end the book closes. 3-5 spreads per Short.
+  Engine `onemistake/engine/om3d.py`, sample `projects/moon_attacks_10s/` + `style/popup_2026-12-24/the_moon_attacks_10s.mp4`.
+  Choose SHORT, simple topics (he found Sarajevo too long). Show him 10 s first when the look changes.
 - **PAPER POP-UP MAP (owner rule 2026-12-24, newest look):** keep the paper-map animation; every character, car, building,
   soldier folds up out of the map like a pop-up book, joined at a little paper foot, with a real cast shadow lying ON the map.
   Use the red locator pin as little as possible (normally not at all). Engine: `onemistake/engine/` (omlib.py, om_prep.py,

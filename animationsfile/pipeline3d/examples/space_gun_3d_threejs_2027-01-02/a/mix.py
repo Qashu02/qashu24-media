@@ -1,0 +1,76 @@
+import sys;sys.path.insert(0,'/home/claude/work/common');exec(open('/home/claude/work/common/mixlib.py').read())
+def big(L=3.0,g=1):# the space gun: sharp crack, chest thump, long roll
+    t=T(L);o=S.hp(nz(L),1500)*np.exp(-t*26)*1.6+S.lp(nz(L),160)*np.exp(-t*1.7)*4.0+S.bp(nz(L),120,1500)*np.exp(-t*3.6)*1.3+np.sin(2*np.pi*np.cumsum(88*np.exp(-t*5)+26)/SR)*np.exp(-t*2.0)*1.5+S.bp(nz(L),60,400)*np.exp(-((t-.75)/.5)**2)*1.0;return fade(np.tanh(o*1.25)*g,.001,.5)
+def splat():t=T(.35);return fade((S.bp(nz(.35),250,2600)*np.exp(-t*16)*1.5+np.sin(2*np.pi*np.cumsum(300*np.exp(-t*12)+80)/SR)*np.exp(-t*13)*.8)*(1-np.exp(-t*120)),.002,.06)
+def ding(f=1760,L=1.1):t=T(L);return fade((np.sin(2*np.pi*f*t)+.4*np.sin(2*np.pi*f*2.01*t)*np.exp(-t*4))*np.exp(-t*4.5)*.5,.001,.1)
+def sip(L=.32):t=T(L);return fade(S.bp(nz(L),900,3600)*(.5+.5*np.sin(2*np.pi*34*t))*np.sin(np.pi*t/L)*.5,.02,.05)
+def ring(L=.62):t=T(L);return fade((np.sin(2*np.pi*1320*t)+np.sin(2*np.pi*1660*t)*.8+.3*np.sin(2*np.pi*3300*t))*(.35+.65*(np.sin(2*np.pi*21*t)>0))*.32,.004,.05)
+def weld(L):
+    t=T(L);o=S.bp(nz(L),1500,8000)*(.4+.6*(np.sin(2*np.pi*50*t)>0))*.3+np.sign(np.sin(2*np.pi*100*t))*.05
+    for k in range(int(L*14)):i=rng.integers(0,len(o)-900);o[i:i+700]+=rng.standard_normal(700)*np.exp(-np.arange(700)/80)*rng.uniform(.2,.8)
+    return fade(o,.02,.08)
+def coo(L=.6):t=T(L);ph=2*np.pi*np.cumsum(430*(1+.12*np.sin(np.pi*t/L*2))+18*np.sin(2*np.pi*24*t))/SR;return fade((np.sin(ph)+.3*np.sin(2*ph))*np.sin(np.pi*np.minimum(1,t/L))**.7*.5,.03,.08)
+def dogs(f,n=4):
+    for k in range(n):
+        t=T(.16);ph=2*np.pi*np.cumsum(rng.uniform(260,420)*(1+.7*np.sin(np.pi*t/.16)))/SR;ev(fade(S.bp(np.sign(np.sin(ph))+nz(.16)*.5,350,2600)*np.sin(np.pi*t/.16)*.35,.004,.03),f+k*7,.6)
+def fly(L,f0=900,f1=2600,g=1):t=T(L);q=t/L;ph=2*np.pi*np.cumsum(f0*(f1/f0)**q)/SR;return fade((np.sin(ph)*.25+S.bp(nz(L),600,4000)*.35)*(1-.5*q)*g,.03,.15)
+def shot(h,soup=1):
+    ev(big(),h,2.3);ev(S.whoosh(.5),h+2,1.0);dogs(h+20,4)
+    for k in range(6):ev(wood(.8),h+3+k*3.4,.7);ev(squeak(rng.uniform(900,1500),.1),h+5+k*4,.3)
+    if soup:ev(slide(1,.35,300,900),h+3,.6);ev(splat(),h+19,1.5);ev(clank(.2),h+19,.7)
+def beach(a,b):waves(a,b,.8);gulls(a,b,max(1,int(P(a,b)*1.0)))
+SP=((s_(10,36),s_(11,-2)),(s_(11,62),s_(12,46)),(s_(13,38),s_(14,-2)),(e_(21,58),e_(21,98)))
+for a,b in((0,s_(2,-2)),(s_(7,-4),s_(10,-3)),(s_(12,46),s_(13,-2)),(s_(14,-2),s_(14,29)),(s_(16,-9),s_(17,-4)),(s_(19,-10),e_(21,58)),(e_(21,98),NF)):beach(int(a),int(b))
+for a,b in((s_(2,-2),s_(5,-3)),(s_(13,-2),s_(13,38)),(s_(14,29),s_(16,-9)),(s_(17,-4),s_(19,-10))):room(int(a),int(b))
+for a,b in((s_(5,-3),s_(7,-4)),):put(hum2(P(a,b))*1.6,a,1.2)
+for a,b in SP:put(fade(S.lp(nz(P(a,b)),240)*.10+np.sin(2*np.pi*73*T(P(a,b)))[:int(P(a,b)*SR)]*.05,.1,.15),a,1.1)
+# hook
+ev(creak(.6),s_(0,4),.8);ev(strain(.8),s_(0,14),.6);ev(S.whoosh(.6),s_(0,36),.7)
+ev(sip(),s_(1,4),.8);ev(sip(),s_(1,24),.8);ev(S.clink(),s_(1,14),.4);shot(e_(1,5));ev(splat()*.5,e_(1,38),.8)
+# money
+for k in range(9):ev(slam()*.5,s_(2,7)+k*6.84,.8);ev(S.clink(),s_(2,8)+k*6.84,.7)
+ev(boing(150,.4),s_(2,46),.6)
+ev(S.musicbox(79,.7),s_(3,4),.4);ev(S.whoosh(.4),s_(3,62),.9);ev(clang(700,.5,.6),s_(3,80),.9);ev(clank(.25),s_(3,85),.7)
+ev(ding(1568,1.0),s_(4,6),.8);ev(S.whoosh(.35),s_(4,4),.6)
+# shop
+for k in range(8):ev(clank(.12),s_(5,-2)+k*5.5,.45)
+ev(strain(.9),s_(5,4),.7);ev(clang(130,2.4,1.4),s_(5,44),2.0);ev(slam(),s_(5,44),1.4)
+ev(weld(P(s_(5,53),s_(6,-5))),s_(5,53),1.3);steps(s_(6,-2),12,4.6,.7);ev(slide(1,1.2,240,700)*.4,s_(6),.5);ev(ding(1318,.8),e_(6,-3),.9)
+# beach
+ev(whistle(.7,1500,300),s_(7,-4),1.0);ev(boom(2.0,1.2),s_(7,16),1.7);ev(clang(110,1.8,1.2),s_(7,16),1.2);dogs(s_(7,30),3)
+for k in range(4):ev(tuba([50,54,57,54][k],.18),s_(7,44)+k*6,.5)
+ev(creak(.3),s_(7,48),.5);ev(gulp(),s_(7,66),.7)
+for o in(0,10,21):ev(beep(1200,.12),s_(8,o),.7)
+for k in range(5):ev(sip(.14),s_(8,18)+k*4,.8)
+shot(e_(8,5));ev(S.pop(),e_(9,2),.5);ev(growl(.4,60)*.6,s_(9,-6),.6)
+# flight
+ev(fly(1.3),s_(10,-3),1.4);put(wind(P(s_(10,-3),s_(10,36)),2.2),s_(10,-3),1.4);ev(ding(1318,.8),s_(10,4),.8);ev(fly(1.0,1500,3300,.6),s_(10,36),.8);ev(ding(1568,1.0),s_(10,40),.9)
+put(wind(P(s_(11,-2),s_(11,62)),1.3),s_(11,-2),1.0);ev(sip(),s_(11,12),.8);ev(sip(),s_(11,28),.8);shot(s_(11,44));ev(ding(1760,1.4),s_(11,66),1.2)
+for k,n in enumerate((74,78,81,86)):ev(S.musicbox(n,1.0),s_(12,4)+k*9,.55)
+fanfare(s_(12,48),1.0);ev(murmur(1.6,.5),s_(12,50),.6)
+for k in range(7):ev(tap(1.3),s_(12,52)+k*5.7,.8)
+# satellite
+for k in range(4):ev(S.whoosh(.35),s_(13)+k*9.2,.5)
+for o in(40,54,68):ev(beep(1750,.10),s_(13,o),.55)
+f=s_(14);
+for k in range(5):ev(drum(70),s_(14,-1)+k*6,.8)
+ev(ding(2093,.9),s_(14,35),1.3);ev(slam(),s_(14,37),.8);ev(clank(.2),s_(14,42),.7)
+for k in range(10):ev(flapc(.06)*.5,s_(14,46)+k*3,.5)
+ev(slide(0,.8,520,150),s_(15,4),.7);ev(S.clink(),s_(15,26),.8);ev(S.clink(),s_(15,31),.5);ev(S.pop(),s_(15,17),.4)
+ev(sip(.5),e_(16,3),1.2);ev(S.musicbox(79,.8),s_(16,-6),.5)
+ev(S.crack(),s_(17,3),.3);ev(creak(.4),s_(17,20),.5)
+ev(ring(),s_(17,46),1.4);ev(ring(),s_(17,76),1.4)
+ev(clank(.12),s_(18,-4),.8);ev(gulp(),s_(18,20),1.1);ev(slide(0,.6,400,120),s_(18,24),.6);ev(squeak(700,.2),s_(18,30),.3)
+# today
+put(wind(P(s_(19,-10),s_(20)),1.3),s_(19,-10),1.0);ev(creak(.9),s_(19,8),1.0);ev(creak(.7),s_(19,44),.9);ev(squeak(620,.3),s_(19,66),.5);ev(clang(520,.9,.8),s_(19,90),1.2);ev(clank(.15),s_(19,95),.5)
+ev(sip(),s_(20,8),.8);ev(sip(),s_(20,28),.7)
+for k in range(7):ev(flapc(.12),s_(20,16)+k*6,.5)
+ev(tap(1),s_(20,56),.8);ev(coo(),s_(20,58),1.0)
+for k in range(3):ev(drum(65),s_(21)+k*9,.7)
+ev(coo(.4),e_(21,7),1.1);ev(tap(1.6),e_(21,20),1.0);ev(S.tick(True),e_(21,21),1.4)
+ev(big(3.6),e_(21,26),2.6);ev(S.whoosh(.6),e_(21,28),1.2);ev(slide(1,.9,300,2200),e_(21,29),.9);dogs(e_(21,46),2)
+for k in range(5):ev(beep(1980,.12),e_(21,62)+k*16,.9)
+ev(S.musicbox(74,1.0),e_(21,66),.6);ev(S.musicbox(81,1.0),e_(21,82),.6);ev(coo(.5),NF-24,.9);ev(S.clink(),e_(21,104),.5)
+ost(0,e_(1,3),mi,.44,[50,53,55,57]);ost(s_(2),s_(5,-4),ma,.46,[50,57,55,57]);ost(s_(5),s_(7,-6),br,.5,[50,57,55,57]);ost(s_(7,30),e_(8,3),ma,.46,[50,57,55,57]);ost(s_(10,-2),s_(12,-4),br,.5,[50,57,55,57]);ost(s_(12,46),s_(14,28),br,.48,[50,57,55,57])
+ost(s_(17),s_(17,44),mi,.36,None);ost(s_(19),s_(20),mi,.38,[50,53]);ost(s_(20),s_(21,-6),ma,.34,None);ost(e_(21,96),NF,ma,.48,[50,57,55,57])
+finish()

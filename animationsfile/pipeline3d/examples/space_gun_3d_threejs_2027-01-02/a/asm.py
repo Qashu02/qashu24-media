@@ -1,0 +1,27 @@
+import sys;sys.path.insert(0,'/home/claude/work/common')
+from asmlib import build
+T=1.34;n=lambda c,gap=.08,g=1.03:('N','n',None,None,T,gap,c,g);h=lambda t,gap:('H','h',None,None,1,gap,t,1.1)
+L=[
+n('THIS CANNON IS AIMING... AT SPACE!',.03),#0
+n('AND THE NEIGHBORS... ARE NOT READY!',.06),#1  boom + soup after
+n("IT'S THE 1960S! ROCKETS COST A FORTUNE!",1.95),#2
+n('SO ENGINEER GERALD BULL SAYS... WHY USE A ROCKET?',.06),#3
+('B','b',None,None,1,.12,'JUST SHOOT IT UP THERE!',1.1),#4
+n('HE TAKES TWO GIANT NAVY GUNS... AND WELDS THEM TOGETHER!',.25),#5
+n('ONE HUNDRED NINETEEN FEET LONG!',.25),#6
+n('AND HE PUTS IT ON A BEACH... IN BARBADOS!',.1),#7
+n('THREE! TWO! ONE!',.25),#8  boom after
+h('MY SOUP!',1.85),#9
+n('TWENTY SIX KILOMETERS! A HUNDRED!',.25),#10
+n('AND THE SISTER GUN IN ARIZONA? ONE HUNDRED EIGHTY!',.25),#11
+n("THAT'S SPACE! FROM A GUN! AND NOBODY HAS EVER BEATEN IT!",.2),#12
+n('NEXT PLAN? SHOOT A SATELLITE INTO ORBIT!',.15),#13
+n("HE'S SO CLOSE! AND THEN...",.08),#14
+n('THE MONEY RUNS OUT!',.5),#15
+h('FINALLY! SOUP!',.7),#16
+n('BUT ONE MAN STILL WANTS A GIANT CANNON!',.25),#17  ring ring
+n('SADDAM HUSSEIN! UH OH!',.75),#18
+n('AND THE SPACE CANNON TODAY? STILL ON THAT BEACH! RUSTING!',.5),#19
+n('WAITING FOR SOMEBODY... TO PUSH THE BUTTON!',.1),#20
+h('NO! NO NO NO!',1.0)]#21
+build(L,{'n':.98,'h':1,'b':1},4.3,('1960S!',))

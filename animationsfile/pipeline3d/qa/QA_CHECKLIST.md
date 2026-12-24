@@ -32,3 +32,9 @@ F. TRUTH: names, numbers and places match the script's fact list.
 4. Fix every BLOCKER (and cheap MINORs), render only those shots again, send them back to the SAME agent (SendMessage) until all are APPROVED. Maximum 4 rounds; if something still fails, change the shot to a simpler one.
 5. Full render only after the approval. Afterwards the agent checks a contact sheet of the finished video (every 15th frame) once more; upload only after its final "APPROVED FOR UPLOAD".
 6. Put the QA result (rounds, what was fixed) in the report to the user. Every new complaint of the user is added to this list the same day.
+
+## Added from QA experience (2026-12-24)
+- MOTION: open 6 consecutive frames of every shot with wheels, tracks, propellers or walking: they must turn the right way (vehicle going right = wheels clockwise) and not so fast that they seem to stand still (max about 0.1 m of roll per frame).
+- THUMBNAIL is checked like a shot, and must be rendered again after every pose or set change.
+- Bystanders are fully in frame from the first frame of the shot; ropes never cross a face.
+- Sound: true peak of the final mp4 at most -1 dBTP.

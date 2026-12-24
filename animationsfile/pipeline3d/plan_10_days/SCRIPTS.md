@@ -17,6 +17,12 @@ Re-check each fact against the sources on the day. If today's date already has a
 | 9 | 2027-01-01 | Sergeant Stubby | This Dog Heard Bombs First 🐶 #shorts | |
 | 10 | 2027-01-02 | Project HARP space cannon | They Shot Space With a Cannon 🚀 #shorts | |
 
+**HOW TO USE THE SCRIPTS BELOW (user feedback 2026-12-24, RULES.md "2026-12-24 (2)")**: they hold the checked facts and the story line, but they are written in the OLD style. Before recording, rewrite the day's script in the tank v2 style:
+hook that promises trouble, 5-6 short character lines by 3-4 voices with jokes, one running gag, a sound gag (silent gap + big sound) for every big event, a new turn every 6-8 s, a last joke that calls back to an earlier line. Keep every fact and every "never say" note. Length up to about 60 s.
+Gag ideas: Day 2 the officer writes "soldier" on the bear's papers and the bear salutes / everyone carries one shell, the bear carries a crate; Day 3 the lawyer asks the pig questions, "Oink" is written down as an answer; Day 4 one soldier trips and the "tank" goes pfffft;
+Day 5 only documented facts, stomach-rumble sounds, no invented lines for living people; Day 6 the pigeon wants a pay rise in corn; Day 7 empty jet lands, the engine is still running, a cow stares (no invented lines for living people); Day 8 the sea answers every whip with a splash in his face;
+Day 9 the dog hears it first, everyone laughs, then the whistle; Day 10 every shot shakes the whole island and somebody's soup.
+
 Changes made to the pasted plan so that everything we say is TRUE:
 - Day 4: the inflatable army (Ghost Army) worked AFTER D-Day (June 1944 on), so never say "before D-Day".
 - Day 10: the cannon never launched a satellite (Martlet 4 was never built). It holds the height record for a gun: 180 km.
@@ -26,7 +32,7 @@ Changes made to the pasted plan so that everything we say is TRUE:
 - Days 5 and 7 are about people who may still be alive: respectful, only documented facts, NO invented lines in their mouths.
 
 ---
-## Day 1: They Put WINGS on a Tank
+## Day 1: They Put WINGS on a Tank (v1 text, rejected as "not interesting"; the published v2 text is in examples/flying_tank_v2_3d_threejs_2026-12-24/README.md)
 N: This tank... has WINGS! And a tail! Yep! And it really FLEW!
 N: It's 1942. Soviet planes can drop soldiers behind enemy lines! But tanks? The tank lands HERE... and the crew lands way over THERE! Oops!
 N: So a designer named Oleg Antonov says... fine!

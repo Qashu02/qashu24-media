@@ -21,7 +21,7 @@ D. FRAME
  12. The picture shows what the narrator is saying at that moment.
  13. No flicker/flash, no blue freeze tint, no black outlines, no blown-out white areas.
 E. FLOW (whole video)
- 14. No shot longer than about 2 s, a clearly different angle each time, at least 3 places with one outdoors, a twist every 6-8 s, the ending gag is visible and funny with the sound off.
+ 14. (changed 2026-12-24) A clearly new angle about every 2 s, the camera always moving (circles around a person or travels from person to person), whip/zoom smear between scenes, at least 3 places with one outdoors, a twist every 6-8 s, the ending gag is visible and funny with the sound off.
  15. Fast: voice gaps short, nothing drags.
 F. TRUTH: names, numbers and places match the script's fact list.
 
@@ -38,3 +38,11 @@ F. TRUTH: names, numbers and places match the script's fact list.
 - THUMBNAIL is checked like a shot, and must be rendered again after every pose or set change.
 - Bystanders are fully in frame from the first frame of the shot; ropes never cross a face.
 - Sound: true peak of the final mp4 at most -1 dBTP.
+
+## Added from the user's v1 feedback (2026-12-24)
+- CAMERA MOVES ARE WANTED: a person who is partly in frame in the MIDDLE of a travelling shot is fine; the subject must be complete in the first and last frame of the shot, and a speaking face stays visible.
+- FLICKER TEST on the rendered frames: qa/flicker.py (compares every frame with the mean of its neighbours); open the worst 10 frames outside the transitions and explain or fix each one.
+- FACING: stripes or a wrong dark colour on a big smooth body = its faces are flipped (reverse the index order).
+- Held things stay attached (gun, rope, broom) until the frame they are thrown; ropes go past the body, not through it.
+- SOUND LIST: every visible action has its own sound at the right frame (list them with frame numbers and check the levels in the final mix).
+- FUN TEST: at least one laugh every 6-8 s, a running gag, and an ending joke that calls back to an earlier line.

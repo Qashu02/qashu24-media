@@ -486,6 +486,21 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * What it caught on day 1 (do not repeat): hangar with an open gap between roof and doors (sky visible through the building), arms going through the hatch wall (use DR's rim pose), parachutists without hands, hands inside fuel cans, hands-on-head pose hiding
     the face, wings lowered with no rope, people sliced by the frame edge.
 
+## 2026-12-24 (2) USER FEEDBACK ON THE FLYING TANK v1 ("not interesting") = THE NEW STANDARD FOR EVERY VIDEO, overrides older rules
+(engine and example to copy: examples/flying_tank_v2_3d_threejs_2026-12-24)
+- FUN SCRIPT: add my own jokes, character dialogue and running gags between the true facts. At least 5-6 short character lines by 3-4 different voices (tank v2: "My TANK!", "Are you... feeling okay?",
+  "So now it's a tank... that can't SHOOT?!", "But it can FLY!", "You're too HEAVY! Bye bye!", "Bye bye?! BYE BYE?!", a real scream, "I'm ALIVE!", "Need a ride?"). Imagined lines: say so in the description; never in the mouth of a living person.
+- ONE RUNNING GAG through the whole video (tank v2: a small bird stares at the pilot, watches him fall, lands on his head and stays there).
+- TWISTS IN THE STORY: the hook promises trouble ("any second now it's going to FALL out of the sky!"), a new turn every 6-8 s, the villain's line comes back as the last joke.
+- SOUND FOR EVERY ACTION: whatever is seen is heard. Falling = falling whistle, then a big CRASH with debris; metal = CLANG; glass, wood creak, rope snap, engine, backfire, tracks, horn, cheering, birds, wind; a soft whoosh on every transition.
+  Leave a silent gap in the voice for the big ones. Events are a separate bus at about -19.5 LUFS (ducked only 35%), beds -26, music -28, voice -15 (a/mix5.py).
+- CAMERA: a new angle about every 2 s and the camera never stands still: it CIRCLES around a person (60-120 degrees) or TRAVELS from one person to the next inside the shot. This cancels "no orbit" and the 0.8-1.5 s cuts.
+- TRANSITIONS: scene to scene with a camera whip + motion smear (5 frames out, 4 frames in; left/right/up/down/zoom, trans3.js), never a bare hard cut.
+- NO SCREEN FLICKER. Causes found in v1: 50 cuts in 43 s, flames/smoke/wind sprites with random values per frame, propellers turning > 0.5 rad per frame, tracks moving > half a link per frame, shadow stripes on flipped faces,
+  fine ribbed/bumpy textures seen from far away, caption words popping for 3 frames. Rules: 35-37 shots per minute at most, only smooth (sin/phase) sprite motion, propeller 0.42 rad/frame and no see-through disc, track/wheel phase max 0.055 m per frame,
+  bump scale faded out when the camera is high (HB in trans3.js), captions stay at least 9 frames and touch each other (asm.py merges short words).
+- LENGTH: up to about 60 s is OK when it is full of jokes and events (tank v2 = 58.8 s).
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
@@ -563,3 +578,5 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   push-ins, result-card slam. Alternating small Dutch tilts, no orbit, no whip pans, no eye-dive, no time stop.
 - 2026-12-23 chimp_raised_as_daughter (three.js, examples/chimp_daughter_3d_threejs_2026-12-23): 41 shots in 55 s, one 1931 house set; low front single on Gua in the high chair, person-to-person pans (Kellogg->Gua, Gua->Donald, Luella->Kellogg, the silent 'who barked?' pan), snap reaction close-ups, top-down notebook insert, floor-level shoe tilt-up, night nursery push, blackboard scoreboard with ticks, floor-level crawl tracking, clipboard-drop gag + smug wave ending. No whip pans, no eye-dive, no time stop.
 - 2026-12-24 flying_tank_a40 (three.js, examples/flying_tank_3d_threejs_2026-12-24): 50 shots in 43 s, 3 sets (countryside/sky, airfield, design office); 3/4 front and rear fly-alongs, low under the bomber, parachute drop, fast person-to-person cuts, props thrown at the lens (gun, ammo, headlights), high wide of the tow, dial insert, rope snap with shake, track close-up, touchdown shake, propeller falls off as the last gag. No whip pans, no eye-dive, no time stop.
+- 2026-12-24 flying_tank_a40 v2 (examples/flying_tank_v2_3d_threejs_2026-12-24): 36 shots in 58.8 s, every one a moving camera: face -> big reveal pull-back, orbit with the staring bird, pilot -> parachutists, crash behind a proud general, wreck circle, flight from the tank to the lost crew,
+  office half circles, throw-away props from thrower to ground, crane over the bomber, engine -> pilot, half circle around Sergei after the snap, fall seen from above, bounce landing, tank -> farm girl, propeller drop, pilot -> tank -> both. Whip/zoom smear at every cut.

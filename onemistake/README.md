@@ -7,6 +7,12 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **PAPER POP-UP MAP (owner rule 2026-12-24, newest look):** keep the paper-map animation; every character, car, building,
+  soldier folds up out of the map like a pop-up book, joined at a little paper foot, with a real cast shadow lying ON the map.
+  Use the red locator pin as little as possible (normally not at all). Engine: `onemistake/engine/` (omlib.py, om_prep.py,
+  om_clock.py --dummy, om_ass.py, stills.sh); sample stills `onemistake/style/popup_2026-12-24/`; example `projects/day01_sarajevo/`.
+- **VOICE LIMIT (owner rule 2026-12-24):** if the voice quota is used up, still build the scenes (om_clock.py --dummy) and save
+  them in `projects/dayNN_<slug>/`; the voice is added later. Commit after every step so nothing is lost with a session.
 - **10-DAY PLAN + QA AGENT (owner rule 2026-12-24, newest):** topics 2026-12-25 to 2027-01-03 are fixed in
   `onemistake/plan_10_days/SCRIPTS.md`: take the row for today's Pakistan date (or the next row not done), use its
   checked script, title, description, tags and "Never say" list; do NOT research another topic. Record with Puck (split the

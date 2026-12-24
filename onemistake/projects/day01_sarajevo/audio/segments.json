@@ -1,0 +1,53 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "A car that stopped to fix a wrong turn ended up starting a world war.",
+   "vo": "A car that stopped to fix a wrong turn ended up starting a world war.",
+   "gap_after": 0.35
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, on 28 June 1914, Austria-Hungary's heir, Franz Ferdinand, rode through Sarajevo past 6 waiting assassins.",
+   "vo": "You see, on the twenty-eighth of June, nineteen fourteen, Austria-Hungary's heir, Franz Ferdinand, rode through Sarajevo past six waiting assassins.",
+   "gap_after": 0.35
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "The first danger was dodged. A bomb bounced off his folded car roof and exploded under the next car. Then the normal fix: change the plan and drive straight to the wounded in hospital. But nobody told the drivers.",
+   "vo": "The first danger was dodged. A bomb bounced off his folded car roof and exploded under the next car. Then the normal fix: change the plan and drive straight to the wounded in hospital. But nobody told the drivers.",
+   "gap_after": 0.35
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "At the Latin Bridge, the Archduke's car turns right, onto the old route. The governor shouts: \"This is the wrong way!\" The driver brakes. The car stands still.",
+   "vo": "At the Latin Bridge, the Archduke's car turns right, onto the old route. The governor shouts: \"This is the wrong way!\" The driver brakes. The car stands still.",
+   "gap_after": 0.35
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "A few feet away: a 19-year-old with a pistol. Shots fired: 2. Hits: 2. By 11:30, the Archduke and his wife are dead.",
+   "vo": "A few feet away: a nineteen-year-old with a pistol. Shots fired: two. Hits: two. By eleven thirty, the Archduke and his wife are dead.",
+   "gap_after": 0.5
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "What if someone had just told the driver? You see, when plans change in a room full of important people, everyone assumes someone else passed it on. The police chief was asked to tell the drivers. He didn't.",
+   "vo": "What if someone had just told the driver? You see, when plans change in a room full of important people, everyone assumes someone else passed it on. The police chief was asked to tell the drivers. He didn't.",
+   "gap_after": 0.35
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "1 month later, Austria-Hungary declared war on Serbia. Within weeks, Europe's powers piled in. And the car sits in a Vienna museum, its plate reading A III 118, which fans read as \"Armistice 11-11-18.\"",
+   "vo": "One month later, Austria-Hungary declared war on Serbia. Within weeks, Europe's powers piled in. And the car sits in a Vienna museum, its plate reading A, three, one-one-eight, which fans read as \"Armistice, eleven, eleven, eighteen.\"",
+   "gap_after": 0.35
+  }
+ ]
+}

@@ -39,7 +39,7 @@ def city(c, t):
     if e < 1:
         for x0, y0, x1, y1, s, h in BL: c.drawRect(R4(x0, y0, x1, y1), P(Color=C(206, 172, 124)))
     text_on(c, "MILJACKA RIVER", 170, 160, 22, (70, 92, 104), -1); text_on(c, "LATIN BRIDGE", 6, 160, 15, rot=-90); text_on(c, "APPEL  QUAY", -190, 68, 21); text_on(c, "FRANZ JOSEPH ST.", -30, -330, 19, rot=-86)
-    if t_["fix"] - 0.3 < t < t_["latin"] or W0 < t < W1: dotted(c, NEW, ease((t - (t_["straight"] - 0.6 if t < W0 else W0)) / 1.4), (40, 120, 60), 9, 30)
+    if t_["fix"] - 0.12 < t < t_["latin"] or W0 < t < W1: dotted(c, NEW, ease((t - (t_["straight"] - 0.6 if t < W0 else W0)) / 1.4), (40, 120, 60), 9, 30)
     if t_["old"] - 0.4 < t < W0: arrow(c, OLD, ease((t - t_["old"] + 0.4) / 0.9), RED, 15)
     if t < t_["starting"]: arrow(c, OLD, ease((t - 0.5) / 0.8), RED, 15)
     c.restore(); c.restore()
@@ -55,7 +55,7 @@ def car_state(t):
     if t < t_["starting"]:                                       # hook: the wrong turn, then the stop
         u = (t - 0.05) / (t_["stopped"] + 0.05)
         return turn(u) if u < 1 else (STOPU, STOPV, -1, False, 0)
-    if t < t_["fix"] - 0.3: q = ease((t - t_["rode"] + 0.2) / (t_["l3"] + 1.0 - t_["rode"])) * 0.6 + 0.4 * clamp((t - t_["rode"]) / (t_["exploded"] + 0.5 - t_["rode"])); return lerp(-480, 70, q), 60, 1, True, 0
+    if t < t_["fix"] - 0.12: q = ease((t - t_["rode"] + 0.2) / (t_["l3"] + 1.0 - t_["rode"])) * 0.35 + 0.65 * clamp((t - t_["rode"] + 0.2) / (t_["exploded"] + 0.5 - t_["rode"])); return lerp(-480, 70, q), 60, 1, True, 0
     if t < t_["l4"] - 0.1: return 400, 60, -1, False, 0
     if t < W0: u = (t - t_["l4"] + 0.1) / (t_["brakes"] - t_["l4"] + 0.25); return turn(u) if u < 1 else (STOPU, STOPV, -1, False, 5 * math.exp(-(t - t_["brakes"]) * 5) * math.sin((t - t_["brakes"]) * 26) if t < t_["brakes"] + 2 else 0)
     if t < W1: q = ease((t - W0) / (W1 - W0)); return lerp(360, -440, q), 60, -1, True, 0
@@ -85,19 +85,19 @@ def props(t, pj):
         if cs: 
             u, v, fc, mv, rot = cs; p0 = 1.0 if t < t_["starting"] else up(t_["heir"] + 0.75)
             add(*cx(u, v), lambda c, x, y, sc: car(c, x, y, sz(sc, 62, 70, 190), fc, p0, t, mv, rot=rot, tag="A III 118"), 6)
-            if t_["rode"] - 0.3 < t < t_["fix"] - 0.3: 
+            if t_["rode"] - 0.3 < t < t_["fix"] - 0.12: 
                 hop = max(0, t - t_["exploded"]); add(*cx(u - 175 - 20 * ease(hop * 2), v), lambda c, x, y, sc: car(c, x, y - sz(sc, 30, 30, 90) * max(0, math.sin(min(math.pi, hop * 7))), sz(sc, 56, 64, 170), 1, 1.0, t, hop <= 0, (96, 70, 50), True, -10 * ease(hop * 5) if hop > 0 else 0), 6)
-        if t_["six"] - 0.5 < t < t_["fix"] - 0.3:
+        if t_["six"] - 0.5 < t < t_["fix"] - 0.12:
             for i, (u, v) in enumerate(SIX):
                 thrower = i == 3; aim = -60 if thrower and t_["bomb"] - 0.6 < t < t_["bomb"] + 0.3 else (20 if thrower and t < t_["exploded"] and t > t_["bomb"] else None)
                 add(*cx(u, v), lambda c, x, y, sc, i=i, aim=aim: person(c, x, y, sz(sc, 34, 44, 104), DARK[i % 3], up(t_["six"] - 0.4 + i * 0.13), 1 if i % 2 else -1, "bowler" if i % 2 else "cap", aim, t, i))
-        if t_["bomb"] - 0.15 < t < t_["exploded"] + 2.6:                            # the bomb: thrown, bounces off the folded roof, rolls under the next car
+        if t_["bomb"] - 0.15 < t < t_["fix"] - 0.12:                            # the bomb: thrown, bounces off the folded roof, rolls under the next car
             a, b_, e_ = t_["bomb"] - 0.1, t_["bounced"] + 0.15, t_["exploded"]; q1 = clamp((t - a) / (b_ - a)); q2 = clamp((t - b_) / max(0.3, e_ - b_)); u, v, *_ = car_state(t)
             if t < e_:
                 bu, bv, bh = (lerp(-70, u - 55, q1), lerp(100, v, q1), 60 + 70 * math.sin(q1 * math.pi)) if q1 < 1 else (lerp(u - 55, u - 175, q2), v + 6, (60 * (1 - q2) + 55 * abs(math.sin(q2 * math.pi * 1.5))))
                 add(*cx(bu, bv), lambda c, x, y, sc: bomb(c, x, y, sz(sc, 9, 13, 30), bh * sc * Z, t), 40)
-            else: add(*cx(u - 175, v), lambda c, x, y, sc: blast(c, x, y - sz(sc, 20, 20, 60), sz(sc, 70, 90, 210), t - e_), 60)
-        if t_["fix"] - 0.3 < t < t_["latin"] or W0 < t < W1:
+            else: add(*cx(u - 175, v), lambda c, x, y, sc: blast(c, x, y - sz(sc, 20, 20, 60), sz(sc, 95, 130, 290), t - e_), 60)
+        if t_["fix"] - 0.12 < t < t_["latin"] or W0 < t < W1:
             add(*cx(-430, 14), lambda c, x, y, sc: hospital(c, x, y, sz(sc, 70, 80, 200), up(t_["straight"] - 0.3) if t < W0 else 1.0))
             if t < W0: add(*cx(440, 14), lambda c, x, y, sc: cityhall(c, x, y, sz(sc, 70, 80, 200), up(t_["fix"])))
         if t_["nobody"] - 0.5 < t < t_["latin"]: add(*cx(300, 118), lambda c, x, y, sc: card(c, x, y, W * 0.4, ["GO STRAIGHT.", "DON'T TURN."], "TO: THE DRIVERS", "NEVER DELIVERED", t - t_["nobody"] - 0.35, -4, up(t_["nobody"] - 0.4), (60, 90, 60)), 30)
@@ -153,8 +153,8 @@ def hud(c, t):
         p = clamp(upop(t - t_["plate"] + 0.3), 0, 1.1); fl = t - t_["nums"] + 0.1; s = "A III 118" if fl < 0.12 else "11 - 11 - 18"; q = abs(math.cos(clamp(fl / 0.24) * math.pi)) if fl > 0 else 1; w = W * 0.62; h = W * 0.19
         c.save(); c.translate(W / 2, H * 0.29); c.scale(p, p * max(0.05, q)); r = RW(-w / 2, -h / 2, w, h); c.drawRoundRect(r.makeOffset(8 * Z, 12 * Z), 18 * Z, 18 * Z, P(Color=C(0, 0, 0, 100))); c.drawRoundRect(r, 18 * Z, 18 * Z, P(Color=C(248, 246, 238))); c.drawRoundRect(r, 18 * Z, 18 * Z, P(Color=C(20, 20, 24), Style=ST, StrokeWidth=9 * Z)); f = fit(s, h * 0.85, w * 0.86); c.drawString(s, -f.measureText(s) / 2, h * 0.3, f, P(Color=C(20, 20, 24) if fl < 0.12 else C(*RED))); c.restore()
 KEYS = [(0.0, *cx(40, -30), 1.75, -7, 0.26), (t_["wrong"] - 0.1, *cx(-10, -70), 2.7, 5, 0.28), (t_["starting"] + 0.25, *ll(48.5, 14), 0.5, -4, 0.2),
-        (t_["l2"] + 0.2, *ll(47.3, 17.6), 1.15, 5, 0.26), (t_["heir"] + 0.35, *ll(45.2, 18.4), 1.6, -5, 0.28), (t_["rode"], *cx(-190, 10), 1.7, 6, 0.28), (t_["six"] - 0.2, *cx(-100, 30), 1.75, -6, 0.3),
-        (t_["l3"] + 0.4, *cx(-40, 20), 2.3, 5, 0.28), (t_["bounced"] + 0.1, *cx(0, 10), 2.7, -4, 0.28), (t_["exploded"] - 0.1, *cx(-100, 0), 2.4, 6, 0.3),
+        (t_["l2"] + 0.2, *ll(47.3, 17.6), 1.15, 5, 0.26), (t_["heir"] + 0.35, *ll(45.2, 18.4), 1.6, -5, 0.28), (t_["rode"], *cx(-250, 10), 1.95, 6, 0.28), (t_["six"] - 0.2, *cx(-105, 34), 2.05, -6, 0.3),
+        (t_["l3"] + 0.4, *cx(-50, 20), 2.55, 5, 0.28), (t_["bounced"] + 0.1, *cx(0, 10), 2.7, -4, 0.28), (t_["exploded"] - 0.1, *cx(-70, 0), 2.7, 6, 0.3),
         (t_["fix"] + 0.1, *cx(300, -10), 1.9, -5, 0.28), (t_["straight"], *cx(0, 0), 1.0, 3, 0.24), (t_["hospital"] - 0.1, *cx(-370, -10), 2.0, 6, 0.28), (t_["nobody"] - 0.1, *cx(330, 20), 2.1, -6, 0.28),
         (t_["latin"] + 0.1, *cx(100, 0), 1.9, 5, 0.28), (t_["turns"] + 0.1, *cx(0, -40), 2.5, -6, 0.3), (t_["shouts"], *cx(-6, -120), 2.7, 5, 0.26), (t_["brakes"] + 0.1, *cx(-14, -80), 3.3, -5, 0.28),
         (t_["feet"], *cx(-52, -90), 3.1, 5, 0.28), (t_["pistol"] + 0.3, *cx(-60, -90), 3.6, -4, 0.26), (t_["eleven"], *cx(-30, -70), 2.2, 5, 0.3), (t_["dead"] - 0.2, *cx(-30, -20), 1.5, -4, 0.28),
@@ -163,7 +163,7 @@ KEYS = [(0.0, *cx(40, -30), 1.75, -7, 0.26), (t_["wrong"] - 0.1, *cx(-10, -70), 
 SHAKES = [(t_["stopped"] + 0.05, 0.008), (t_["exploded"], 0.02), (t_["brakes"] + 0.2, 0.012), (t_["declared"], 0.012)]
 WASH = (W0, W1)
 HUD = [("1 WRONG TURN", 0.0, t_["starting"] - 0.1, 0.14, 120, INK, GOLD), ("= A WORLD WAR", t_["starting"] - 0.1, t_["l2"], 0.14, 120, WH, RED), ("28 JUNE 1914", t_["l2"] + 0.1, t_["heir"] - 0.1, 0.14, 116, INK, GOLD), ("THE HEIR: FRANZ FERDINAND", t_["heir"] - 0.1, t_["six"] - 0.45, 0.14, 84, WH, RED),
-       ("A BOMB!", t_["l3"] + 0.3, t_["bounced"], 0.14, 130, WH, RED), ("IT BOUNCES OFF!", t_["bounced"], t_["exploded"] - 0.1, 0.14, 110, INK, GOLD), ("BOOM!", t_["exploded"] - 0.05, t_["fix"] - 0.3, 0.14, 140, WH, RED), ("NEW PLAN: GO STRAIGHT", t_["fix"] - 0.2, t_["nobody"] - 0.2, 0.14, 96, WH, (40, 120, 60)), ("NOBODY TOLD THE DRIVERS", t_["nobody"] - 0.2, t_["l4"], 0.14, 90, WH, RED),
+       ("A BOMB!", t_["l3"] + 0.3, t_["bounced"], 0.14, 130, WH, RED), ("IT BOUNCES OFF!", t_["bounced"], t_["exploded"] - 0.1, 0.14, 110, INK, GOLD), ("BOOM!", t_["exploded"] - 0.05, t_["fix"] - 0.12, 0.14, 140, WH, RED), ("NEW PLAN: GO STRAIGHT", t_["fix"] - 0.2, t_["nobody"] - 0.2, 0.14, 96, WH, (40, 120, 60)), ("NOBODY TOLD THE DRIVERS", t_["nobody"] - 0.2, t_["l4"], 0.14, 90, WH, RED),
        ("THE LATIN BRIDGE", t_["l4"], t_["turns"] - 0.1, 0.14, 104, INK, GOLD), ("THE OLD ROUTE", t_["turns"] - 0.1, t_["shouts"] - 0.1, 0.14, 116, WH, RED), ("THE CAR STOPS", t_["brakes"] - 0.05, t_["l5"], 0.14, 120, WH, RED), ("A FEW FEET AWAY", t_["l5"], t_["shots"] - 0.2, 0.14, 108, INK, GOLD),
        ("NEW PLAN? WHO TOLD THEM?", W1 + 0.1, t_["everyone"] - 0.1, 0.14, 88, INK, GOLD), ("\"SOMEONE ELSE DID IT\"", t_["everyone"] - 0.1, t_["police"] - 0.15, 0.14, 92, WH, RED), ("THE POLICE CHIEF", t_["police"] - 0.15, t_["didnt"] + 9 if False else t_["month"] - 0.15, 0.14, 108, INK, GOLD),
        ("EUROPE PILES IN", t_["weeks"] - 0.1, t_["museum"] - 0.2, 0.14, 112, WH, RED), ("THE CAR TODAY", t_["museum"] - 0.2, t_["nums"] + 0.4, 0.14, 108, INK, GOLD)]

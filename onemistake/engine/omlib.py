@@ -306,6 +306,7 @@ def cloud(c, x, y, s, a=1.0, col=(246, 244, 240)):
 def block3d(c, pj, x0, y0, x1, y1, h, roof=(206, 172, 124), wall=(176, 138, 92), win=True):
     """a paper building folded up from the map: world rectangle, h = height in world units; long shadow on the map to the right"""
     q = [pj(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]
+    if q[3][1] <= q[0][1] or q[2][1] <= q[1][1] or max(p[2] for p in q) > 9 or max(abs(p[1]) for p in q) > 3 * H or max(abs(p[0]) for p in q) > 5 * W: return      # behind the camera
     if max(p[0] for p in q) < -W * .1 or min(p[0] for p in q) > W * 1.1 or min(p[1] for p in q) > H * 1.25 or max(p[1] for p in q) < -H * .05: return
     b = [(p[0], p[1]) for p in q]; t_p = [(p[0], p[1] - h * p[2] * Z) for p in q]; sx = [(p[0] + h * p[2] * Z * .8, p[1] - h * p[2] * Z * .25) for p in q]
     c.drawPath(poly([b[3], b[2], sx[2], sx[1], sx[0], b[0]]), P(Color=C(38, 22, 8, 85), MaskFilter=blurp(3 * Z))); e = P(Color=C(*PAPER), Style=ST, StrokeWidth=max(1, 3.2 * Z), StrokeJoin=RJ)

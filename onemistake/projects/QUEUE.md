@@ -11,8 +11,8 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
 | d04_u2 | Blinded By Aurora | missing | done + sfx (dummy clock) | | |
 | d05_kal007 | One Wrong Setting | missing | done + sfx (dummy clock) | | |
-| d06_tonkin | Torpedoes Nobody Saw | missing | | | |
+| d06_tonkin | Torpedoes Nobody Saw | missing | done + sfx (dummy clock) | | |
 | moon_attacks_full | The Moon Attacks | done | done | done | APPROVED, published 2026-12-24 |
-| d08_kokura | Saved By Clouds | missing | | | |
+| d08_kokura | Saved By Clouds | missing | done + sfx (dummy clock) | | |
 | d09_norad | Missiles From Nowhere | missing | done + sfx (dummy clock) | | |
-| d10_ablearcher | The Pretend War | missing | done (dummy clock), sfx to write | | |
+| d10_ablearcher | The Pretend War | missing | done + sfx (dummy clock) | | |

@@ -1,0 +1,25 @@
+"""om_split.py <project> <take.wav> <start s> [tempo] : one long voice take -> audio/lines/segNN.wav (cut at the sentence pauses found by forced alignment, inner pauses shortened, tempo)."""
+import json, re, subprocess, sys, pathlib, numpy as np, soundfile as sf
+from pocketsphinx import Decoder
+p = pathlib.Path(sys.argv[1]).resolve(); a = p / "audio"; x, sr = sf.read(sys.argv[2]); x = x[int(float(sys.argv[3]) * sr):]; tempo = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
+seg = json.load(open(a / "segments.json"))["segments"]; PR = json.load(open(a / "pron.json")); W = [[w for w in re.sub(r"[^a-z' ]", " ", s["vo"].lower().replace("-", " ")).split() if w.strip("'")] for s in seg]
+sf.write("/tmp/_t.wav", x, sr, subtype="PCM_16"); pcm = subprocess.run("ffmpeg -v error -i /tmp/_t.wav -ar 16000 -ac 1 -f s16le -", shell=True, capture_output=True).stdout
+d = Decoder(samprate=16000, lm=None, loglevel="FATAL")
+for w, ph in PR.items():
+    if d.lookup_word(w) is None: d.add_word(w, ph, True)
+d.set_align_text(" ".join(w for q in W for w in q)); d.start_utt(); d.process_raw(pcm, full_utt=True); d.end_utt(); g = [(q.start_frame / 100, (q.end_frame + 1) / 100, q.word) for q in d.seg() if not q.word.startswith("<") and not q.word.startswith("[")]
+assert len(g) == sum(map(len, W)), (len(g), sum(map(len, W))); k = 0; n = int(sr * .01); env = np.array([np.abs(x[i:i + n]).max() for i in range(0, len(x) - n, n)])
+def quiet(t0, t1): i, j = int(t0 * 100), max(int(t0 * 100) + 1, int(t1 * 100)); return (i + int(np.argmin(np.convolve(env[i:j], np.ones(3) / 3, "same")))) / 100
+cuts = [0.0]
+for q in W[:-1]: k += len(q); cuts.append(quiet(g[k - 1][1] - .12, g[k][0] + .12))
+cuts.append(len(x) / sr)
+for i, s in enumerate(seg):
+    y = x[int(cuts[i] * sr):int(cuts[i + 1] * sr)]; e = np.array([np.abs(y[j:j + n]).max() for j in range(0, len(y) - n, n)]); q = e < 10 ** (-36 / 20); out = []; j = 0
+    while j < len(q):
+        m = j
+        while m < len(q) and q[m] == q[j]: m += 1
+        z = y[j * n:m * n]; edge = j == 0 or m == len(q); lim = .04 if edge else .17
+        if q[j] and (m - j) * .01 > lim: h = int(sr * lim / 2); z = np.concatenate([z[:h], z[-h:]])
+        out.append(z); j = m
+    y = np.concatenate(out); f = int(.01 * sr); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); sf.write("/tmp/_s.wav", y, sr, subtype="PCM_16"); o = a / f"lines/seg{s['id']:02d}.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "/tmp/_s.wav", "-af", f"atempo={tempo}", "-c:a", "pcm_s16le", str(o)], check=True); print(s["id"], round(cuts[i], 2), round(len(y) / sr / tempo, 2))

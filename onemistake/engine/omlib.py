@@ -75,9 +75,12 @@ def fill_flag(c, key, flag, a=1.0, bx=None):
     if a <= 0: return
     c.save(); c.clipPath(REG[key], doAntiAlias=True); c.saveLayer(None, P(BlendMode=skia.BlendMode.kMultiply, Color=C(0, 0, 0, 255 * min(1, a) * 0.82))); FL[flag](c, bx or BOX[key]); c.restore(); c.restore()
     c.drawPath(REG[key], P(Color=C(250, 240, 220, 200 * min(1, a)), Style=ST, StrokeWidth=5))
+_FI = {}
 def flag_rect(c, flag, r, pole=True, s=1.0):
     if pole: c.drawLine(r.left(), r.top() - s * 0.05, r.left(), r.bottom() + r.height() * 1.4, P(Color=C(70, 52, 36), Style=ST, StrokeWidth=max(1, r.height() * 0.1)))
-    c.save(); c.clipRect(r); FL[flag](c, (r.left(), r.top(), r.right(), r.bottom())); c.restore(); c.drawRect(r, P(Color=C(*PAPER), Style=ST, StrokeWidth=max(1, r.height() * 0.06)))
+    if flag not in _FI:                                      # painted once to an image: huge flag bands break in strong perspective
+        q = skia.Surface(420, 264); FL[flag](q.getCanvas(), (0, 0, 420, 264)); _FI[flag] = q.makeImageSnapshot().withDefaultMipmaps()
+    c.drawImageRect(_FI[flag], r, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), P()); c.drawRect(r, P(Color=C(*PAPER), Style=ST, StrokeWidth=max(1, r.height() * 0.06)))
 # ---------------------------------------------------------------- camera
 CAMK = []; SNAP = 0.5
 def cam(t):

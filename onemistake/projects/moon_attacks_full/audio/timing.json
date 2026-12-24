@@ -1,0 +1,71 @@
+{
+  "total_duration": 37.574,
+  "lead_in": 0.12,
+  "tail_out": 1.2,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "America's newest radar once spotted a massive Soviet attack. And the attacker was... the Moon!",
+      "vo": "America's newest radar once spotted a massive Soviet attack. And the attacker was... the Moon!",
+      "start": 0.12,
+      "end": 4.659,
+      "duration": 4.539
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "You see, in October 1960, a brand new radar in Greenland was watching the sky for Russian missiles.",
+      "vo": "You see, in October nineteen sixty, a brand new radar in Greenland was watching the sky for Russian missiles.",
+      "start": 4.879,
+      "end": 8.917,
+      "duration": 4.037
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "Suddenly, it screams. Missiles! The alert climbs. Level 3. Level 4. Level 5! The computer is 99.9% sure.",
+      "vo": "Suddenly, it screams. Missiles! The alert climbs. Level three. Level four. Level five! The computer is ninety nine point nine percent sure.",
+      "start": 9.137,
+      "end": 15.499,
+      "duration": 6.362
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "In Colorado, officers need an answer. Is this war? But Air Marshal Roy Slemon stays calm. He asks one question: where is the Soviet leader, Khrushchev?",
+      "vo": "In Colorado, officers need an answer. Is this war? But Air Marshal Roy Slemon stays calm. He asks one question: where is the Soviet leader, Khrushchev?",
+      "start": 15.719,
+      "end": 22.55,
+      "duration": 6.831
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "The answer? In New York! And nobody bombs their own boss. So what was it? The Moon, rising over Norway.",
+      "vo": "The answer? In New York! And nobody bombs their own boss. So what was it? The Moon, rising over Norway.",
+      "start": 22.77,
+      "end": 27.413,
+      "duration": 4.643
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "What if nobody had asked? You see, a scary number feels like proof. But one simple question beat the machine.",
+      "vo": "What if nobody had asked? You see, a scary number feels like proof. But one simple question beat the machine.",
+      "start": 27.713,
+      "end": 32.723,
+      "duration": 5.01
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "Weeks later, the radar learned to ignore the Moon. And the Moon? It still rises. Unarmed.",
+      "vo": "Weeks later, the radar learned to ignore the Moon. And the Moon? It still rises. Unarmed.",
+      "start": 32.943,
+      "end": 36.374,
+      "duration": 3.431
+    }
+  ]
+}

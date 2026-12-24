@@ -284,7 +284,15 @@ def runzoom(S):
         cam = Cam(mx, -my, tz / QZ, d, yaw, pit); M = cam.plane(v3(0, 0, 0), ex, ey); c.save(); c.concat(M); vis = lambda *q: front_of(M, *q, near=min(260.0, d * .12)); c.drawPath(vis(X0 - 9000, Y0 - 9000, X1 + 9000, Y1 + 9000), P(Shader=wsh)); c.drawPath(vis(X0 + 26, Y0 + 30, X1 + 34, Y1 + 40), P(Color=C(20, 10, 4, 130)))
         c.drawPath(vis(X0, Y0, X1, Y1), P(Shader=tsh)); c.drawPath(vis(X0, Y0, X1, Y1), P(Color=C(240, 226, 196), Style=ST, StrokeWidth=12)); high = ease((d - 330) / 500)
         if high > 0: c.clipPath(vis(X0, Y0, X1, Y1)); S["ROUTES"](c, t, high)
-        c.restore(); dl = d * QZ; near_ = 1 - ease((math.log(dl) - math.log(7000)) / (math.log(30000) - math.log(7000)))
+        c.restore()
+        if high > 0:                                         # cut-outs that stand on the big map (map units), flying things, country faces
+            pjm = lambda x, y: (lambda q, s_: (q[0], q[1], s_ / Z))(cam.pt(v3(x, -y, 0)), cam.scale(v3(x, -y, 0)))
+            for key, (anc, t0, t1, ks) in S.get("FACES", {}).items(): face(c, *PL[anc], t0, ks, t, pjm, t1, .15, .3)
+            its = sorted([q for q in (S["mapitems"](t) if "mapitems" in S else []) if q.f > .02], key=lambda q: -q.key)
+            for q in its: q.shade(c, cam, F0)
+            for q in its: q.draw(c, cam, F0)
+            if "overmap" in S: S["overmap"](c, t, cam, high)
+        dl = d * QZ; near_ = 1 - ease((math.log(dl) - math.log(7000)) / (math.log(30000) - math.log(7000)))
         j = min(range(len(ST_)), key=lambda i: math.hypot(ST_[i]["at"][0] - mx, ST_[i]["at"][1] - my)); stp = ST_[j]; ax, ay = stp["at"]; cl = Cam((mx - ax) * QZ, -(my - ay) * QZ + sh, tz, dl, yaw, pit)
         if near_ > 0:
             Ml = cl.plane(v3(0, 0, 0), ex, ey); c.save(); c.concat(Ml)
@@ -300,6 +308,10 @@ def runzoom(S):
                 its = [(fr, q) for fr, side in ((B0, "back"), (F0, "front")) for q in stp["items"](t, side) if q.f > .02]; its.sort(key=lambda z: -z[1].key)
                 for fr, q in its: q.shade(c, cl, fr)
                 for fr, q in its: q.draw(c, cl, fr)
+        if "WASHES" in S:
+            for w0, w1 in S["WASHES"]:
+                on = clamp((t - w0) / .2) * clamp((w1 - t) / .15)
+                if on > 0: c.drawRect(RW(0, 0, W, H), P(Color=C(150, 20, 10, 60 * on)))
         if "over" in S: S["over"](c, t, cl, j)
         rgb = surf.makeImageSnapshot().toarray(colorType=RT)[..., :3].astype(np.float32); c.clear(C(0, 0, 0)); hw, hh = W // 2, H // 2; small = cv2.resize(rgb, (hw, hh), interpolation=cv2.INTER_AREA)
         if abs(sp) > 2.2:                                    # zoom blur while diving

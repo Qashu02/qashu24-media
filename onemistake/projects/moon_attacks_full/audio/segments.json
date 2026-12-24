@@ -1,0 +1,53 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "America's newest radar once spotted a massive Soviet attack. And the attacker was... the Moon!",
+   "vo": "America's newest radar once spotted a massive Soviet attack. And the attacker was... the Moon!",
+   "gap_after": 0.22
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, in October 1960, a brand new radar in Greenland was watching the sky for Russian missiles.",
+   "vo": "You see, in October nineteen sixty, a brand new radar in Greenland was watching the sky for Russian missiles.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Suddenly, it screams. Missiles! The alert climbs. Level 3. Level 4. Level 5! The computer is 99.9% sure.",
+   "vo": "Suddenly, it screams. Missiles! The alert climbs. Level three. Level four. Level five! The computer is ninety nine point nine percent sure.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "In Colorado, officers need an answer. Is this war? But Air Marshal Roy Slemon stays calm. He asks one question: where is the Soviet leader, Khrushchev?",
+   "vo": "In Colorado, officers need an answer. Is this war? But Air Marshal Roy Slemon stays calm. He asks one question: where is the Soviet leader, Khrushchev?",
+   "gap_after": 0.22
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "The answer? In New York! And nobody bombs their own boss. So what was it? The Moon, rising over Norway.",
+   "vo": "The answer? In New York! And nobody bombs their own boss. So what was it? The Moon, rising over Norway.",
+   "gap_after": 0.3
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "What if nobody had asked? You see, a scary number feels like proof. But one simple question beat the machine.",
+   "vo": "What if nobody had asked? You see, a scary number feels like proof. But one simple question beat the machine.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Weeks later, the radar learned to ignore the Moon. And the Moon? It still rises. Unarmed.",
+   "vo": "Weeks later, the radar learned to ignore the Moon. And the Moon? It still rises. Unarmed.",
+   "gap_after": 0.2
+  }
+ ]
+}

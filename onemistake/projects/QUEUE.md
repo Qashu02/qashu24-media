@@ -7,15 +7,15 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | slug | title | voice | scene | render | QA agent |
 |---|---|---|---|---|---|
 | d01_sarajevo | One Wrong Turn | done | done, new look (day01_sarajevo_40s = old look, do not use) | done | APPROVED round 3 (waiting for the owner's yes to publish) |
-| d02_berlin | One Careless Answer | missing | done + sfx (built on the dummy clock) | | pictures: round 1 fixes applied, recheck after the voice |
+| d02_berlin | One Careless Answer | missing | done + sfx (built on the dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
 | d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
-| d04_u2 | Blinded By Aurora | missing | done + sfx (dummy clock) | | pictures: round 1 fixes applied, recheck after the voice |
-| d05_kal007 | One Wrong Setting | missing | done + sfx (dummy clock) | | pictures: round 1 fixes applied, recheck after the voice |
-| d06_tonkin | Torpedoes Nobody Saw | missing | done + sfx (dummy clock) | | pictures: round 1 fixes applied, recheck after the voice |
+| d04_u2 | Blinded By Aurora | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
+| d05_kal007 | One Wrong Setting | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
+| d06_tonkin | Torpedoes Nobody Saw | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
 | moon_attacks_full | The Moon Attacks | done | done | done | APPROVED, published 2026-12-24 |
-| d08_kokura | Saved By Clouds | missing | done + sfx (dummy clock) | | pictures: round 1 fixes applied, recheck after the voice |
-| d09_norad | Missiles From Nowhere | missing | done + sfx (dummy clock) | | pictures: round 1 fixes applied, recheck after the voice |
-| d10_ablearcher | The Pretend War | missing | done + sfx (dummy clock) | | pictures: round 1 fixes applied, recheck after the voice |
+| d08_kokura | Saved By Clouds | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
+| d09_norad | Missiles From Nowhere | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
+| d10_ablearcher | The Pretend War | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
 
 ## Next steps (written 2026-12-24 evening)
 All scenes and sound files are done and seen as stills. 7 videos only need the VOICE: d02, d04, d05, d06, d08, d09, d10.

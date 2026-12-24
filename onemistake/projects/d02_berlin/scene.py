@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, "/home/claude/qashu24-media/onemistake/engine")
 from omkit import *
 t_ = T; PR, WL = 1750, 0; BE = PL["Berlin"]
-V0 = (-1, t_["l2"] + .05); V2 = (t_["live"] - .1, t_["l4"] - .05); V3 = (t_["thousands"] + .35, t_["l5"] - .06); V4 = (t_["l5"] + .3, t_["l7"] - .08); V6 = (t_["hammers"] - .45, 999); WI = (t_["l5"] - .04, t_["l6"] - .02)
+V0 = (-1, t_["l2"] + .05); V2 = (t_["live"] - .1, t_["l4"] - .05); V3 = (t_["thousands"] + .35, t_["l5"] - .06); V4 = (t_["l5"] + .3, t_["l7"] - .08); V6 = (t_["hammers"] - .6, 999); WI = (t_["l5"] - .04, t_["l6"] - .02)
 at = lambda cy, y: -cy + y
 def ground(c):
     town(c, 6, 900, keep=[(-900, -520, 900, 760), (-800, PR - 620, 800, PR + 620)])
@@ -32,9 +32,9 @@ def wall(t, vis, mode):
             if go > 0: q = clamp((go - r * .1) / 1.15); x, y = lerp(x, -60 + (k - 2.5) * 34, min(1, q * 1.6)), lerp(y, 330 - r * 60, q)
             it.append(Cut(x, Y(y), 150, 215, civ(i, t, -58 + 22 * math.sin(t * 9 + i) if (i % 3 == 0 and t > t_["open"] - .2) or go > 0 else None, 1, .09), f=pop(t, t0, z)))
     if late:
-        for i, (x, y, fc) in enumerate(((-330, -40, -1), (300, -40, 1), (-600, -60, 1), (560, -70, 1))): it.append(Cut(x, Y(y), 170, 220, hammerman(t, CIV[i], i, fc), f=g(.2 + i * .07)))
+        for i, (x, y, fc) in enumerate(((-330, -40, -1), (300, -40, 1), (-440, -60, 1), (430, -70, 1))): it.append(Cut(x, Y(y), 170, 220, hammerman(t, CIV[i], i, fc), f=g(.2 + i * .07)))
         for i, (x, y) in enumerate(((-120, -150), (60, -230), (170, -120))): it.append(Cut(x, Y(y), 140, 100, lambda c, i=i: (c.scale(1.5, 1.5), woodpecker(t, i * 2)(c)), f=pop(t, t_["wood"] - .35 + i * .13)))
-        it += [Cut(x, Y(y), 150, 215, civ(i + 3, t, -55 + 20 * math.sin(t * 8 + i), fc, .08), f=g(.3 + i * .06)) for i, (x, y, fc) in enumerate(((-40, 160, 1), (70, 190, -1), (-440, -260, 1), (430, -270, -1)))]
+        it += [Cut(x, Y(y), 150, 215, civ(i + 3, t, -55 + 20 * math.sin(t * 8 + i), fc, .08), f=g(.3 + i * .06)) for i, (x, y, fc) in enumerate(((-40, 160, 1), (70, 190, -1), (-330, -300, 1), (330, -310, -1)))]
     return it
 def press(t):
     w = t > WI[0]; vis = V4 if w else V2; a, z = vis[0] - .3, vis[1] + .08; f = lambda d: pop(t, a + d, z); it = []; Y = lambda y: at(PR, y); know = t > t_["l6"]
@@ -64,9 +64,14 @@ FACES = {}
 M1 = (t_["l2"] + .3, t_["live"] - .35); M2 = (t_["l7"], t_["hammers"] - .3)
 BY = ll(48.75, 11.6); R1, R2 = route_path([PL["DDR"], PL["CZ"], BY], -.2), route_path([PL["DDR"], PL["CZ"], PL["HU"], ll(47.75, 14.6), BY], -.13)
 GDR = poly(IGB + [ll(50.15, 12.3), ll(50.2, 13.6), ll(50.7, 15.2), ll(52.0, 15.2), ll(53.0, 14.9), ll(54.95, 14.5), ll(54.95, 11.4), ll(54.3, 11.0)])
-def PRINT(c):
+_GI = []
+def gdr(c):
     c.save(); c.clipPath(GDR, doAntiAlias=True); a, b = ll(54.4, 10.0), ll(50.2, 15.1); fill_flag(c, "de", "de", 1.0, (a[0], a[1], b[0], b[1])); c.restore(); x, y = ll(52.35, 12.2); c.drawCircle(x, y + 26, 30, P(Color=C(214, 40, 40))); c.drawCircle(x, y + 26, 30, P(Color=C(240, 200, 70), Style=ST, StrokeWidth=8))
 def ROUTES(c, t, al):
+    if not _GI:                                                              # painted once to an image, fades with the inner border
+        x0, y0, x1, y1 = [int(v) for v in GDR.getBounds().makeOutset(20, 20)]; sf = skia.Surface((x1 - x0) * 2, (y1 - y0) * 2); q = sf.getCanvas(); q.scale(2, 2); q.translate(-x0, -y0); q.drawImage(tex, X0, Y0); q.save(); gdr(q); q.restore(); m = skia.Surface((x1 - x0) * 2, (y1 - y0) * 2); mc = m.getCanvas(); mc.scale(2, 2); mc.translate(-x0, -y0); mc.clipPath(GDR, doAntiAlias=True); mc.resetMatrix(); mc.drawImage(sf.makeImageSnapshot(), 0, 0); _GI.extend([m.makeImageSnapshot().withDefaultMipmaps(), R4(x0, y0, x1, y1)])
+    kg = 1 - (clamp((t - t_["country"] + .5) / .5) if t > t_["l7"] else 0)
+    if kg > 0: c.drawImageRect(_GI[0], _GI[1], skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), P(Alphaf=kg))
     g = clamp((t - t_["country"] + .5) / .5) if t > t_["l7"] else 0
     if g > 0: fill_flag(c, "de", "de", g)
     k = 1 - g; q = poly(IGB, False); c.drawPath(q, P(Color=C(*PAPER, 255 * k), Style=ST, StrokeWidth=15, StrokeJoin=RJ)); c.drawPath(q, P(Color=C(*RED, 255 * k), Style=ST, StrokeWidth=9, StrokeJoin=RJ, PathEffect=skia.DashPathEffect.Make([24, 10], 0)))
@@ -86,7 +91,7 @@ def over(c, t, cam, j):
     if t_["open"] - .1 < t < t_["officer"] + .1: x, y, _ = cam.pt(v3(-200, at(WL, -150), 225)); bubble(c, x, y, W * .5, ["OPEN THE GATE!"], clamp(upop(t - t_["open"] + .1), 0, 1.1), -1, shout=True)
     if t_["tomorrow"] - .15 < t < WI[1]: x, y, _ = cam.pt(v3(-50, at(PR, 330), 255)); bubble(c, x, y, W * .44, ["TOMORROW."], clamp(upop(t - t_["tomorrow"] + .15), 0, 1.1), -1)
 P_ = lambda cy, dx, dy, d, yaw, pit, z: pose(BE, dx, cy + dy, d, yaw, pit, z); GE = PL["DDR"]
-CAMZ = [(-.01, *P_(WL, 0, 20, 1980, -9, 36, 80)), (t_["opened"], *P_(WL, 0, 10, 1600, 4, 30, 110)), (V0[1], *P_(WL, 0, 10, 1500, 8, 28, 120)), (M1[0] + .45, GE[0] + 60, GE[1] + 110, 2000, -4, 56, 0), (M1[1], GE[0] + 60, GE[1] + 100, 1800, 5, 52, 0),
+CAMZ = [(-.01, *P_(WL, 0, 20, 1980, -9, 36, 80)), (t_["opened"], *P_(WL, 0, 10, 1600, 4, 30, 110)), (V0[1], *P_(WL, 0, 10, 1500, 8, 28, 120)), (M1[0] + .45, GE[0] + 60, GE[1] + 110, 1700, -4, 56, 0), (M1[1], GE[0] + 60, GE[1] + 100, 1550, 5, 52, 0),
         (V2[0] + .5, *P_(PR, 0, -130, 1900, -6, 37, 90)), (t_["journ"], *P_(PR, 0, -160, 1600, 6, 30, 130)), (t_["asfar"] + .3, *P_(PR, 0, -210, 1330, -6, 25, 170)), (V2[1], *P_(PR, 0, -210, 1220, -9, 24, 180)),
         (V3[0] + .2, *P_(WL, -30, 60, 1950, 6, 36, 80)), (t_["phones"], *P_(WL, 120, 60, 1400, -8, 28, 120)), (t_["raises"] - .2, *P_(WL, 0, 60, 1650, 5, 32, 110)), (V3[1], *P_(WL, 0, 0, 1900, 8, 36, 100)),
         (V4[0] + .12, *P_(PR, 0, -160, 1750, -5, 32, 130)), (t_["dontknow"], *P_(PR, 40, -190, 1450, 6, 27, 160)), (V4[1], *P_(PR, 90, -170, 1350, 9, 27, 160)), (t_["country"] - .3, GE[0] - 60, GE[1] + 20, 1750, 0, 60, 0), (t_["country"] + .5, GE[0] - 60, GE[1] + 10, 1650, 3, 58, 0),

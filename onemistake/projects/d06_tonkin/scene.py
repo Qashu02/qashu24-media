@@ -76,7 +76,7 @@ def bridge(t):
     return it
 def raid(t):
     a, z = V4[0] - .3, V4[1] + .08; f = lambda d: pop(t, a + d, z); it = []
-    it.append(Cut(0, 560, 1200, 330, mountains(1100, 250, [(96, 140, 96), (116, 158, 108), (84, 126, 92)], 5, cap=(150, 184, 130), n=6), f=f(0))); it += [Cut(x, y, 170, 210, palm, f=f(.05 + i * .04)) for i, (x, y) in enumerate(((-470, 240), (-420, 360), (-60, 380), (-520, 60), (-540, -100)))]
+    it.append(Cut(-360, 560, 700, 330, mountains(560, 230, [(96, 140, 96), (116, 158, 108), (84, 126, 92)], 5, cap=(150, 184, 130), n=6), f=f(0))); it += [Cut(x, y, 170, 210, palm, f=f(.05 + i * .04)) for i, (x, y) in enumerate(((-470, 240), (-420, 360), (-60, 380), (-520, 60), (-540, -100)))]
     def tank_(c): cut(c, [(rect(-62, -92, 62, -6), (214, 216, 210)), (oval(-62, -20, 62, 8), (214, 216, 210)), (oval(-62, -108, 62, -76), (236, 238, 232))], 9); c.drawRect(R4(-62, -56, 62, -44), P(Color=C(196, 70, 56)))
     def pboat(i): return lambda c: (c.rotate(3 * math.sin(t * 3 + i)), cut(c, [(poly([(-92, -30), (104, -38), (72, 0), (-80, 0)]), (96, 112, 104)), (rect(-34, -66, 26, -30, 4), (140, 152, 146)), (rect(-6, -104, 0, -64), (70, 76, 74))], 8), c.drawPath(star(-60, -16, 10), P(Color=C(250, 214, 60))))
     it += [Cut(x, y, 170, 140, tank_, f=f(.08 + i * .05)) for i, (x, y) in enumerate(((-330, 230), (-180, 270), (-250, 110), (-90, 130)))]; it += [Cut(x, y, 230, 130, pboat(i), f=f(.16 + i * .06)) for i, (x, y) in enumerate(((270, 230), (400, 110), (260, -10)))]; it.append(Cut(-20, 60, 200, 260, pole("vn", t), f=f(.12)))
@@ -85,12 +85,12 @@ def raid(t):
 def expect(t):
     a, z = V5[0] - .3, V5[1] + .08; f = lambda d: pop(t, a + d, z); it = []; en = t > t_["like"] - .15
     it.append(Cut(0, 380, 1100, 420, storm(t), f=f(0), shadow=.3)); it += [Cut(x, y, 230, 80, wave(t, i), f=f(.04 + i * .03), shadow=.2) for i, (x, y) in enumerate(((-480, 40), (480, 90), (-400, -190)))]
-    g = np.random.default_rng(8); pts = [(float(q[0]), float(q[1])) for q in g.uniform(-.62, .62, (7, 2))]
+    g = np.random.default_rng(8); pts = [(float(q[0]), float(q[1])) for q in g.uniform(-.62, .62, (5, 2))]
     def big(c):
         scope(t, [] if en else [(x, y, .06 + .02 * math.sin(t * 8 + i), 1) for i, (x, y) in enumerate(pts)], "ENEMY!" if en else "SOMETHING...", 220)(c)
         if en:
             e = clamp(upop(t - t_["like"] + .15), 0, 1.1)
-            for i, (x, y) in enumerate(pts): c.save(); c.translate(x * 200, -220 * 1.42 + y * 200); c.scale(e, e); (c.rotate((i * 53) % 360), torpedo(t, 40)(c)); c.restore()
+            for i, (x, y) in enumerate(pts): c.save(); c.translate(x * 200, -220 * 1.42 + y * 200); c.scale(e, e); (c.rotate((i * 53) % 360), torpedo(t, 26)(c)); c.restore()
     it.append(deck(30, -240, 780, 170, f(.04))); it.append(Cut(40, 60, 540, 620, big, f=f(.06))); it.append(Cut(-260, -150, 170, 230, sailor(1, t, -50 + 26 * math.sin(t * 13) if en else None), f=f(.16), z=44)); it.append(Cut(330, -160, 170, 230, sailor(2, t, -50 + 26 * math.sin(t * 13 + 1) if en else None, fc=-1), f=f(.22), z=44))
     return it
 def troops(t):
@@ -134,7 +134,7 @@ def PRINT(c):
     c.save(); c.clipRect(R4(-9000, -9000, 9000, XM)); fill_flag(c, "vn", "vn", .9, (VB[0][0], VB[0][1], VB[1][0], VB[1][1])); c.restore(); c.save(); c.clipRect(R4(-9000, XM, 9000, 9000)); fill_flag(c, "vn", "rvn", .9, (ll(17, 106.4)[0], XM, VB[2][0], VB[2][1])); c.restore()
 def ROUTES(c, t, al):
     q = poly(DMZ, False); c.drawPath(q, P(Color=C(*PAPER), Style=ST, StrokeWidth=24)); c.drawPath(q, P(Color=C(*RED), Style=ST, StrokeWidth=14))
-    for s_, la, lo_ in (("NORTH", 22.35, 104.9), ("VIETNAM", 21.95, 104.9), ("SOUTH", 13.4, 108.25), ("VIETNAM", 13.0, 108.2)): x, y = ll(la, lo_); serif(c, s_, x, y, 33)
+    for s_, la, lo_ in (("NORTH", 22.35, 104.9), ("VIETNAM", 21.95, 104.9), ("SOUTH", 13.4, 108.25), ("VIETNAM", 13.0, 108.2)): x, y = ll(la, lo_); serif(c, s_, x, y, 33, (255, 248, 220), 255)
 def mship(t, i): return lambda c: (c.rotate(3 * math.sin(t * 2.4 + i)), ship(c, 0, 0, 190, 1.0, 0, "us"))
 FLEET = lambda t, f_: [Cut(GU[0] - 70 + i * 230, -GU[1] - 120 - i * 170, 470, 270, mship(t, i), f=f_(i)) for i in range(2)]
 def mapitems(t):

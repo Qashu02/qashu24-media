@@ -1,7 +1,7 @@
 """One Mistake - Missiles From Nowhere (NORAD, 9 November 1979). Dive-into-the-map look."""
 import sys; sys.path.insert(0, "/home/claude/qashu24-media/onemistake/engine")
 from omkit import *
-t_ = T; CO, WA, MO = PL["Colorado"], PL["Washington"], PL["Moscow"]
+t_ = T; PL.update(USw=ll(40, -80), SUw=ll(55, 38)); CO, WA, MO = PL["Colorado"], PL["Washington"], PL["Moscow"]
 V1 = (t_["computers"] - .35, t_["l3"] - .06); V2 = (t_["rings"] - .15, t_["l5"] - .06); V4 = (t_["l6"] + .3, t_["l7"] - .06); V6 = (t_["seven"] + .45, 999); WI = (t_["l5"] - .04, t_["l6"] - .02)
 def g_co(c):
     town(c, 9, 900, keep=[(-740, -900, 740, 960)]); road(c, [(0, 3200), (0, 1500), (0, 780), (0, 600)], 110); road(c, [(-3400, 860), (-900, 860), (900, 860), (3400, 860)], 90); c.drawRect(R4(-600, -640, 616, 742), P(Color=C(60, 40, 20, 90))); c.save(); c.clipRect(R4(-600, -660, 600, 730)); floor(c, -800, 800); road(c, [(0, 800), (0, 380), (0, -30), (0, -330)], 130, (150, 48, 42))
@@ -40,7 +40,7 @@ def room(t, vis, mode):
     if mode == "check":
         it.append(Cut(-40, -260, 190, 250, officer((60, 84, 130), -50 if t > t_["asks"] - .2 else None, 1, t if t > t_["asks"] else 0, 0), f=f(.26)))
         def win(c): cut(c, [(rect(-120, -300, 120, 0, 8), (120, 84, 56)), (rect(-100, -280, 100, -70, 4), (150, 200, 230))], 10); c.drawCircle(50, -230, 24, P(Color=C(255, 226, 120))); cloud(c, -30, -150, 50); c.drawLine(0, -280, 0, -70, P(Color=C(120, 84, 56), Style=ST, StrokeWidth=8)); txt(c, "THE SKY: EMPTY", 0, -36, 40, (250, 240, 210), maxw=210)
-        it.append(Cut(330, -210, 300, 330, win, f=pop(t, t_["sky"] - 1.1, z)))
+        it.append(Cut(370, -230, 300, 330, win, f=pop(t, t_["sky"] - 1.1, z)))
     if mode == "chip":
         def chip(c): c.translate(0, -120); [cut(c, [(rect(sg * 150 - 26, -82 + i * 40, sg * 150 + 26, -66 + i * 40), (200, 200, 206))], 4) for sg in (-1, 1) for i in range(5)]; cut(c, [(rect(-140, -110, 140, 110, 12), (46, 48, 56))], 11); draw_face(c, 0, -10, 150, "sad", t, 0.0); c.drawPath(poly([(-60, -110), (-30, -70), (-52, -40), (-10, 0)], False), P(Color=C(255, 214, 90), Style=ST, StrokeWidth=8)); [c.drawCircle(70 + 8 * i, -120 - 60 * ((t * .8 + i / 3) % 1), 12 + 14 * ((t * .8 + i / 3) % 1), P(Color=C(120, 120, 124, 150 * (1 - (t * .8 + i / 3) % 1)))) for i in range(3)]
         it.append(Cut(-60, -150, 420, 330, chip, f=pop(t, t_["chip"] - .85))); it.append(Cut(330, -60, 210, 170, siren(t if t < t_["chip"] - .4 else 0), f=f(.2)))
@@ -87,7 +87,7 @@ def hud(c, t):
 QC = lambda dx, dy, d, yaw, pit, z: pose(CO, dx, dy, d, yaw, pit, z); QW = lambda dx, dy, d, yaw, pit, z: pose(WA, dx, dy, d, yaw, pit, z)
 CAMZ = [(-.01, 760, -1330, 2600, 7, 56, 0), (t_["n2200"] - .1, 330, -1330, 2700, 2, 56, 0), (t_["test"] - .3, -760, -1190, 2500, -5, 54, 0), (t_["l2"] + .15, -900, -1130, 2200, -3, 53, 0), (V1[0] + .4, *QC(0, 0, 2050, -5, 40, 80)), (t_["jets"], *QC(0, -40, 1780, 7, 34, 120)), (V1[1], *QC(0, -60, 1750, -8, 33, 140)), hop(CO, WA, V1[1], V2[0] + .3, 1500),
         (V2[0] + .5, *QW(0, -20, 1950, -5, 37, 90)), (t_["n250"], *QW(-20, 60, 1500, 6, 30, 120)), (t_["b2200"], *QW(-40, 80, 1330, -7, 27, 130)), (t_["waits"], *QW(60, 70, 1300, 7, 27, 130)), (t_["wife"], *QW(20, 10, 1500, -8, 30, 110)), (t_["fed"], *QW(0, 60, 1450, 7, 29, 120)), (V2[1], *QW(-20, 70, 1330, 9, 28, 130)),
-        (WI[0] + .5, -400, -1200, 4700, 3, 62, 0), (WI[1] - .1, -400, -1200, 4400, -3, 60, 0), (V4[0] + .25, *QC(20, 30, 1900, -5, 37, 100)), (t_["asks"], *QC(60, 70, 1550, 7, 31, 120)), (V4[1], *QC(30, 0, 1500, 10, 30, 150)), ((V4[1] + V6[0]) / 2 + .1, *QC(0, 200, 5200, 0, 52, 0)), (V6[0] + .25, *QC(0, 60, 1850, -6, 36, 90)), (t_["price"], *QC(40, 110, 1300, 6, 28, 110)), (99, *QC(50, 120, 1160, 9, 27, 110))]
+        (WI[0] + .5, 130, -1200, 5000, 2, 62, 0), (WI[1] - .1, 130, -1200, 4750, -2, 61, 0), (V4[0] + .25, *QC(20, 30, 1900, -5, 37, 100)), (t_["asks"], *QC(60, 70, 1550, 7, 31, 120)), (V4[1], *QC(30, 0, 1500, 10, 30, 150)), ((V4[1] + V6[0]) / 2 + .1, *QC(0, 200, 5200, 0, 52, 0)), (V6[0] + .25, *QC(0, 60, 1850, -6, 36, 90)), (t_["price"], *QC(40, 110, 1300, 6, 28, 110)), (99, *QC(50, 120, 1160, 9, 27, 110))]
 WASHES = [WI]
 HUD = [("IT WAS ONLY A TEST", t_["test"] - .1, t_["l2"] - .02, .13, 108, WH, (40, 120, 60)), ("NOVEMBER 1979", t_["l2"] + .05, t_["attack"] - .4, .13, 116, INK, GOLD), ("NUCLEAR ATTACK?!", t_["attack"] - .4, t_["jets"] - .1, .13, 116, WH, RED), ("FIGHTER JETS TAKE OFF", t_["jets"] - .1, t_["command"] - .5, .13, 100, INK, GOLD), ("THE PRESIDENT'S COMMAND PLANE", t_["command"] - .5, t_["l3"], .13, 80, INK, GOLD),
        ("ZBIGNIEW BRZEZINSKI", t_["name"] - .3, t_["n250"] - .1, .13, 100, INK, GOLD), ("250 MISSILES!", t_["n250"] - .1, t_["again"] - .2, .13, 124, WH, RED), ("IT RINGS AGAIN", t_["again"] - .2, t_["b2200"] - .1, .13, 116, INK, GOLD), ("2,200 MISSILES!", t_["b2200"] - .1, t_["minutes"] - 1.1, .13, 124, WH, RED), ("HE WAITS FOR PROOF", t_["waits"] - .3, t_["wake"] - .3, .13, 104, INK, GOLD), ("HE LETS HIS WIFE SLEEP", t_["wake"] - .3, t_["third"] - .3, .13, 94, INK, GOLD), ("A THIRD CALL", t_["third"] - .3, t_["fed"] - .5, .13, 120, WH, (40, 120, 60)), ("IT WAS A TEST ATTACK", t_["fed"] - .5, V2[1] + .05, .13, 98, WH, (40, 120, 60)),

@@ -50,7 +50,7 @@ def intercept(t):
         m = t - t_["missiles"] + .1
         if m > 0 and t < en:
             for i in range(2): u = clamp((m - i * .1) / max(.3, en - t_["missiles"])); u > 0 and it.append(Fly(lerp(jx - 60, x + 210, u), lerp(jy + 30 - i * 60, 20, u) + (i * 2 - 1) * 30 * math.sin(math.pi * u), 300, 60, lambda c: missile(c, 0, 0, 34, 0, 1.0, t=t), f=1.0, ang=lerp(200, 160, u)))
-    if t > en: it += [Cut(-420 + (i % 7) * 140 + 40 * ((i // 7) % 2) + 8 * math.sin(t * .8 + i), 260 - (i // 7) * 150, 120, 120, lantern(t, i), f=pop(t, en + .4 + i * .03, V2[1] + .08), shadow=.3) for i in range(28)]
+    if t > en: it += [Cut(-375 + (i % 7) * 120 + 30 * ((i // 7) % 2) + 8 * math.sin(t * .8 + i), 260 - (i // 7) * 150, 120, 120, lantern(t, i), f=pop(t, en + .4 + i * .03, V2[1] + .08), shadow=.3) for i in range(28)]
     return it
 def machine(t):
     a, z = V5[0] - .3, V5[1] + .08; f = lambda d: pop(t, a + d, z); it = []; NOWT[0] = t; n = int(lerp(1, 100, ease((t - t_["machine"]) / max(.4, t_["hundred"] + .25 - t_["machine"])))) if t > t_["machine"] else 1; st = ease((t - t_["stop"] + .1) / .35)
@@ -84,7 +84,7 @@ def city(t):
     it += [Fly(lerp(-330, 330, i / 2), 60 - 120 * (i % 2), 560 + 14 * math.sin(t * 1.5 + i), 170, sat(t), f=pop(t, t_["gps"] - .15 + i * .1), ang=-14 + 14 * i) for i in (0, 2)]
     if t > t_["today"]: u = (t - t_["today"]) / 3.2; it.append(Fly(lerp(-800, 700, u), -40, 400, 130, jetliner(t, 120), f=clamp((t - t_["today"]) / .2), ang=-4))
     if t > t_["ships"] - .5: it.append(Cut(-330, -220, 260, 170, lambda c: (c.scale(1.4, 1.4), boat(t)(c)), f=pop(t, t_["ships"] - .3)))
-    if t > t_["you"] - .5: it.append(Cut(300, -230, 200, 260, civ(1, t, -50, -1, .04, 100), f=pop(t, t_["you"] - .25)))
+    if t > t_["you"] - .5: it.append(Cut(300, -375, 200, 260, civ(1, t, -50, -1, .04, 92), f=pop(t, t_["you"] - .25)))
     return it
 B_ = lambda vis, fn: (lambda t, side: fn(t) if side == "back" and vis[0] - .4 < t < vis[1] + .1 else [])
 STOPS = [dict(at=BE, ground=g_be, items=lambda t, s: B_(V1, cockpit)(t, s) + B_(V5, machine)(t, s), haze=(178, 196, 208)), dict(at=SK, ground=g_sk, items=B_(V2, intercept), haze=(70, 90, 126)), dict(at=SE, ground=g_se, items=B_((V6[0], 1e9), city), haze=(226, 212, 180))]
@@ -111,7 +111,7 @@ def mapitems(t):
         p, u = REAL, prog(t); x, y = pos_on(p, u); it.append(Fly(x, -y, 110, 150, jumbo(t, 92), f=pop(t, t_["l2"] + .3), ang=heading(p, u)))
     elif t < V6[0] and t > V5[1]:
         it += [Fly(BE[0] + dx, -BE[1] + dy, 420, 190, sat(t), f=pop(t, t_["civil"] - .3 + i * .12), ang=-12 + 12 * i) for i, (dx, dy) in enumerate(((-420, -60), (0, 160), (420, -60)))]
-    if t_["l7"] < t < t_["civil"]: it.append(Cut(BE[0], -BE[1] - 260, 420, 460, lambda c: calendar(c, 0, 0, 330, "SEPTEMBER", "16" if t > t_["white"] - .35 else "1", 1.0, 0, t - t_["white"] + .35), f=pop(t, t_["l7"] + .1, t_["civil"] - .25)))
+    if t_["l7"] < t < t_["civil"]: it.append(Cut(BE[0], -BE[1] - 260, 420, 460, lambda c: calendar(c, 0, 0, 330, "SEPTEMBER", "16" if t > t_["white"] - .1 else "1", 1.0, 0, t - t_["white"] + .1), f=pop(t, t_["l7"] + .58, t_["civil"] - .25)))
     if WI[0] - .1 < t < WI[1] + .2: u = ease((t - WI[0]) / 1.5); x, y = pos_on(PLAN, u); it.append(Fly(x, -y, 110, 150, jumbo(t, 92), f=pop(t, WI[0] - .05, WI[1] + .1), ang=heading(PLAN, min(.99, max(.01, u)))))
     return it
 def overmap(c, t, cam, al):
@@ -125,7 +125,7 @@ def hud(c, t):
             if t >= t_[k] - .08: v, a0 = n, t_[k]
         board(c, [("KM OFF COURSE", f"{v}", True, t - a0 + .08)], .13, 122, (240, 80, 60) if v > 100 else GOLD)
 Q = lambda st: (lambda dx, dy, d, yaw, pit, z: pose(st, dx, dy, d, yaw, pit, z)); QB, QS, QC = Q(BE), Q(SK), Q(SE)
-CAMZ = [(-.01, MID[0] + 60, MID[1] + 70, 2100, -6, 56, 0), (t_["free"], MID[0] - 20, MID[1] + 30, 1850, 5, 51, 0), (t_["l2"] + .1, MID[0] + 20, MID[1] + 20, 1750, 6, 50, 0), (t_["korean"], AN[0] - 260, AN[1] + 160, 1700, 0, 57, 0), (t_["seoul"], -350, MID[1] + 120, 3100, 0, 60, 0),
+CAMZ = [(-.01, MID[0] + 60, MID[1] + 70, 2100, -6, 56, 0), (t_["free"], MID[0] - 20, MID[1] + 30, 1850, 5, 51, 0), (t_["l2"] + .1, MID[0] + 20, MID[1] + 20, 1750, 6, 50, 0), (t_["date"] + .1, AN[0] - 260, AN[1] + 160, 1700, 0, 57, 0), (t_["seoul"], -350, MID[1] + 120, 3100, 0, 60, 0),
         (V1[0] + .55, *QB(0, 0, 2000, -5, 38, 90)), (t_["wrong"], *QB(0, 60, 1500, 6, 30, 140)), (V1[1], *QB(0, 70, 1300, 8, 28, 150)), (t_["n11"] + .75, BE[0] + 40, BE[1] - 60, 1800, 0, 58, 0), (t_["n110"] + .4, 0, BE[1] + 60, 1900, 4, 57, 0), (t_["soviet"], -330, -1330, 1700, -4, 56, 0),
         (V2[0] + .45, *QS(40, 0, 2050, -6, 44, 160)), (t_["warning"], *QS(150, -40, 1500, 7, 38, 210)), (t_["all"], *QS(60, -20, 1450, -5, 37, 200)), (V2[1], *QS(0, 20, 1650, 0, 33, 60)), (WI[0] + .5, -330, -1270, 3000, 0, 61, 0), (WI[1] - .1, -520, -1170, 2700, -4, 58, 0),
         (V5[0] + .2, *QB(0, 20, 1950, 5, 36, 110)), (V5[1] - .32, *QB(0, 60, 1450, -7, 29, 160)), (t_["white"], BE[0], BE[1] + 60, 2100, 0, 56, 90), (t_["gps"] - .75, BE[0], BE[1] + 40, 1950, 4, 53, 100), (V6[0] + .45, *QC(0, -20, 2050, -5, 36, 160)), (t_["ships"], *QC(0, 40, 1650, 6, 29, 200)), (99, *QC(0, 60, 1550, 8, 28, 200))]

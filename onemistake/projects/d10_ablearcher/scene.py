@@ -48,8 +48,7 @@ def office(t):
     it.append(Cut(0, -90, 210, 270, perro(t, -40 if w else None, binoc if w else None), f=pop(t, t_["leonard"] - .35, z)))
     if t > t_["boss"] - .3 and t < t_["day1"]: it.append(Cut(-330, -110, 210, 270, lambda c: person(c, 0, 0, 108, (84, 104, 146), 1.0, 1, "cap", -34 + 8 * math.sin(t * 9), t, 0, legs=(60, 76, 112), hatc=(52, 66, 100)), f=pop(t, t_["boss"] - .25, t_["day1"] - .05)))
     if t_["should"] - .2 < t < t_["watches"]: it += [Cut(-330 + (k - 1) * 70, -110, 90, 130, lambda c, k=k: (c.rotate(-12 + 12 * k), txt(c, "?", 0, -60, 130, (214, 50, 40))), f=pop(t, t_["should"] - .15 + k * .1, t_["watches"] - .1), z=250 + 14 * math.sin(t * 4 + k), shadow=0, thick=0) for k in range(3)]
-    if t > t_["day1"] - .3: n = sum(t > t_[f"day{i}"] - .05 for i in range(1, 6)); it.append(Cut(-205, -90, 420, 220, dayboard(n), f=pop(t, t_["day1"] - .28, z)))
-    if t > t_["ends"] - .2: it.append(Cut(150, -260, 330, 220, sign(["IT ENDS."], (40, 120, 60), 280), f=pop(t, t_["ends"] - .2, z)))
+    if t > t_["day1"] - .3: n = sum(t > t_[f"day{i}"] - .05 for i in range(1, 6)); it.append(Cut(-245, -130, 420, 220, lambda c: (c.scale(.84, .84), dayboard(n)(c)), f=pop(t, t_["day1"] - .28, z)))
     return it
 def fear(t):
     a, z = V5[0] - .3, V5[1] + .08; f = lambda d: pop(t, a + d, z); it = []; n = t > t_["contag"] - .5; n2 = t > t_["nervous"] - .1; m = t > t_["muscles"] - .4
@@ -57,6 +56,7 @@ def fear(t):
     it.append(Cut(-300, 200, 220, 240, pole("su", t), f=f(.08))); it.append(Cut(300, 200, 220, 240, pole("us", t), f=f(.1)))
     it.append(Cut(-300 + (5 * math.sin(t * 50) if n else 0), -40, 230, 300, lambda c: (sol(0, t, "su", -60 if n else None, 1, 0, 112)(c), n and [c.drawPath(poly([(60 + i * 18, -230 - 20 * ((t * 2 + i / 2) % 1)), (68 + i * 18, -212 - 20 * ((t * 2 + i / 2) % 1)), (54 + i * 18, -212 - 20 * ((t * 2 + i / 2) % 1))]), P(Color=C(90, 170, 220))) for i in range(2)]), f=f(.14)))
     it.append(Cut(300 + (5 * math.sin(t * 47) if n2 and not m else 0), -40, 230, 300, sol(1, t if m else 0, "us", -70 + 20 * math.sin(t * 8) if m else None, -1, 0, 112), f=f(.18)))
+    if n2 and not m: it += [Cut(250 + k * 100, -41, 60, 60, lambda c: c.drawPath(poly([(0, -26), (13, 0), (-13, 0)]), P(Color=C(90, 170, 220))), f=1.0, z=232 + 34 * ((t * 2 + k / 2) % 1), shadow=0, thick=0) for k in range(2)]
     if m: it += [Cut(sg * 330, -230, 280, 120, tank(t, ((112, 122, 90), (150, 134, 90))[i], -sg, ((250, 250, 246), (204, 30, 24))[i]), f=pop(t, t_["muscles"] - .4 + i * .15, z)) for i, sg in enumerate((1, -1))]; it += [Cut(sg * 170, -360, 280, 120, tank(t, ((112, 122, 90), (150, 134, 90))[i], -sg, ((250, 250, 246), (204, 30, 24))[i]), f=pop(t, t_["muscles"] - .1 + i * .15, z)) for i, sg in enumerate((1, -1))]
     if t > t_["proven"] - .3: it.append(Cut(0, -120, 330, 230, sign(["\"SEE?", "I WAS RIGHT!\""], (190, 66, 52), 290), f=pop(t, t_["proven"] - .25, z)))
     return it

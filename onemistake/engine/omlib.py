@@ -9,7 +9,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--t0", type=float, default=0); 
 ap.add_argument("--size", default="1080x1920"); ap.add_argument("--nohud", action="store_true"); ap.add_argument("--stills", default=None); ap.add_argument("--subs", action="store_true")
 A = ap.parse_args(); W, H = [int(v) for v in A.size.split("x")]; Z = W / 1080; FPS = 30
 PRJ = os.path.dirname(os.path.abspath(sys.argv[0]))
-T = json.load(open(f"{PRJ}/audio/T.json")); TM = json.load(open(f"{PRJ}/audio/timing.json"))["segments"]; DUR = TM[-1]["end"] + 2.2
+T = json.load(open(f"{PRJ}/audio/T.json")); TM = json.load(open(f"{PRJ}/audio/timing.json"))["segments"]; DUR = TM[-1]["end"] + json.load(open(f"{PRJ}/conf.json")).get("tail", 2.2)
 tj = json.load(open(f"{PRJ}/assets/prep/tex.json")); X0, Y0, X1, Y1 = tj["rect"]; PL = tj["places"]; K = tj["K"]; LON0 = tj["lon0"]
 tex = skia.Image.open(f"{PRJ}/assets/prep/tex.png").withDefaultMipmaps()
 CONDF = skia.Typeface.MakeFromFile("/home/claude/football/fonts/cond.ttf"); SERIF = skia.Typeface.MakeFromFile("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf")

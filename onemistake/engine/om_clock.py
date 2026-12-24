@@ -13,6 +13,8 @@ if "--dummy" in sys.argv:
     for s in out:
         tk = s["caption"].split(); w = [len(re.sub(r"[^A-Za-z]", "", SP.get(k, k))) + 2 + (3 if k[-1] in ".,?!:" else 0) for k in tk]
         WT[s["id"]] = (tk, [s["start"] + (s["end"] - s["start"]) * sum(w[:i]) / sum(w) for i in range(len(tk) + 1)])
+elif (a / "words.json").exists():
+    WT = {int(i): ([w[0] for w in v], [w[1] for w in v] + [v[-1][2]]) for i, v in json.load(open(a / "words.json")).items()}
 else:
     from word_times import word_times
     WT = word_times(p, SP)

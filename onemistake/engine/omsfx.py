@@ -4,7 +4,7 @@ import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 PRJ, OUT = os.path.dirname(os.path.abspath(sys.argv[0])), sys.argv[1]
 T = json.load(open(f"{PRJ}/audio/T.json"))
-DUR = json.load(open(f"{PRJ}/audio/timing.json"))["segments"][-1]["end"] + 2.2
+DUR = json.load(open(f"{PRJ}/audio/timing.json"))["segments"][-1]["end"] + json.load(open(f"{PRJ}/conf.json")).get("tail", 2.2)
 SR = 48000; n = int(DUR * SR); L = np.zeros(n); R = np.zeros(n); rng = np.random.default_rng(17)
 lp = lambda x, f: sosfilt(butter(4, f, "low", fs=SR, output="sos"), x)
 hp = lambda x, f: sosfilt(butter(2, f, "high", fs=SR, output="sos"), x)

@@ -45,10 +45,13 @@ def rings_of(g):
         if p.geom_type != "Polygon" or p.area < 6: continue
         out.append([list(q) for q in p.exterior.coords]); out += [[list(q) for q in i.coords] for i in p.interiors if i.length > 12]
     return out
+def mainbox(g):                                       # box of the mainland only (France without its overseas parts)
+    gs = [p for p in (g.geoms if hasattr(g, "geoms") else [g]) if p.intersects(box(X0, Y0, X1, Y1))] or [g]; m = max(p.area for p in gs)
+    return unary_union([p for p in gs if p.area > 0.08 * m]).bounds
 G = {k: merge([md["regions"][n] for n in v if n in md["regions"]]) for k, v in cf["groups"].items()}
 grouped = {n for v in cf["groups"].values() for n in v}
 others = {n: merge([r]) for n, r in md["regions"].items() if n not in grouped and polys(r)}
-json.dump({"rect": [X0, Y0, X1, Y1], "K": K, "lon0": L0, "places": pts, "groups": {k: rings_of(g) for k, g in G.items()}, "bbox": {k: g.bounds for k, g in G.items()}},
+json.dump({"rect": [X0, Y0, X1, Y1], "K": K, "lon0": L0, "places": pts, "groups": {k: rings_of(g) for k, g in G.items()}, "bbox": {k: mainbox(g) for k, g in G.items()}},
           open(f"{PRJ}/assets/prep/tex.json", "w"))
 def spath(rings):
     p = skia.Path(); p.setFillType(skia.PathFillType.kEvenOdd)

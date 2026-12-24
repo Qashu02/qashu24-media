@@ -7,7 +7,11 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
-- **DIVE INTO THE MAP (owner feedback 2026-12-24, newest, replaces both opening versions below; waiting for his OK):** nothing opens
+- **SOUND (owner feedback 2026-12-24):** fun cartoon effects, no music. Every pop-up = a round "plop" (groups climb a scale), big things =
+  "boing", diving in / out = slide whistle + soft landing, plus gags (aooga horn, sheep, taxi, sad horn, ta-da). Kit: `engine/omsfx.py`;
+  end sfx.py with `duck(.24)` so the effects step back under the voice. Reference full Short: `projects/moon_attacks_full/`.
+  Build order: om_prep -> voice (one long take + om_split.py) -> build_narration -> om_align -> om_clock -> stills.sh -> om_build.sh -> QA agent.
+- **DIVE INTO THE MAP (owner feedback 2026-12-24, newest, replaces both opening versions below; he then asked for the full video in it):** nothing opens
   like a door or a book. The camera flies down INTO the paper map; the print gets finer until the streets, coast and town blocks of
   the place are there (same paper look), and people / houses / vehicles fold up out of that ground with true shadows. They fold flat,
   the camera rises, follows the dotted red route over the map and dives in at the next place.

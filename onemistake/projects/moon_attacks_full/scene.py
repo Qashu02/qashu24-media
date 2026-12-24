@@ -109,7 +109,7 @@ def bigscreen(t, t0=0):
             b = {"us": (-1900, -1500, -520, -700), "su": (300, -2500, 2000, -950)}[key]; c.save(); c.translate(x, y); c.scale(k, k); c.translate(-(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2); c.clipRect(R4(b[0] - 300, b[1] - 300, b[2] + 300, b[3] + 300)); c.drawPath(REG[key], P(Color=C(*col, 90))); c.drawPath(REG[key], P(Color=C(*col), Style=ST, StrokeWidth=9)); c.restore()
         blob("us", -270, -170, .19, (110, 255, 160)); blob("su", 240, -300, .19, (255, 110, 90))
         for i in range(6):
-            e = clamp((t - t0 - .55 - i * .1) / 1.5); x0, y0 = 130 + i * 40, -280 - (i % 3) * 34; x1, y1 = -340 + i * 34, -150 - (i % 2) * 36; q = skia.Path(); q.moveTo(x0, y0); q.quadTo((x0 + x1) / 2, -470 + i * 12, x1, y1)
+            e = clamp((t - t0 - .55 - i * .1) / 1.5); x0, y0 = 130 + i * 40, -280 - (i % 3) * 34; x1, y1 = -215 + i * 26, -225 - (i % 2) * 30; q = skia.Path(); q.moveTo(x0, y0); q.quadTo((x0 + x1) / 2, -470 + i * 12, x1, y1)
             if e > 0: pm = skia.PathMeasure(q, False); s = skia.Path(); pm.getSegment(0, pm.getLength() * e, s, True); c.drawPath(s, P(Color=C(255, 80, 60), Style=ST, StrokeWidth=6)); h, _ = pm.getPosTan(pm.getLength() * e); c.drawCircle(h.x(), h.y(), 11, P(Color=C(255, 210, 90)))
         c.restore()
     return fn
@@ -200,7 +200,7 @@ def items_thule(t, side):
             for i, (x, y, fc, col) in enumerate(((110, -165, -1, (196, 120, 50)), (215, -215, -1, (74, 106, 140)), (-200, -450, 1, (190, 66, 52)), (-40, -420, 1, (96, 120, 84)))): run = 26 * math.sin(t * 5 + i * 2) if alarm else 0; it.append(Cut(x + run, y, 150, 200, parka(col, (-48 + 22 * math.sin(t * 14 + i)) if alarm else None, fc, t if alarm else 0, i), f=f(.55 + i * .07)))
         else:
             it.append(Cut(-60, -330, 300, 220, sign(["IGNORE", "THE MOON"], (40, 120, 60), 270), f=pop(t, t_["ignore"] - .25))); it += [Cut(x, y, 150, 200, parka(col, arm, fc, 0, i), f=f(.55 + i * .07)) for i, (x, y, fc, col, arm) in enumerate(((-255, -300, 1, (190, 66, 52), -20), (130, -260, -1, (74, 106, 140), None)))]
-        it.append(Cut(270, -440, 230, 130, bear(t), f=f(.8)))
+        it.append(Cut(290, -430, 230, 130, bear(t), f=f(.8)))
     return it
 # ------------------------------------------------ the war room, twice
 def slemon(t):
@@ -265,12 +265,12 @@ def arc_missile(c, cam, a, b, u, hgt, s, back=False):
     x, y = pts[-1]; x0, y0 = pts[-3]; missile(c, x, y, s * Z, math.degrees(math.atan2(y - y0, x - x0)), 1.0, t=u * 9)
 def overmap(c, t, cam, al):
     if .3 < t < t_["moon1"] - .05:
-        for i, (dx, dy, tx, ty) in enumerate(((0, 0, -1350, -1050), (160, 150, -1050, -900), (-120, -170, -1600, -1150), (260, 40, -800, -960), (40, 270, -1250, -800))): u = clamp((t - .35 - i * .22) / 4.4) ** .9 * .86; u > .01 and arc_missile(c, cam, (MO[0] + dx, MO[1] + dy), (tx, ty), u, 520, 46)
+        for i, (dx, dy, tx, ty) in enumerate(((0, 0, -1350, -1050), (160, 150, -1050, -900), (-120, -170, -1600, -1150), (260, 40, -800, -960), (40, 270, -1250, -800))): u = clamp((t - .35 - i * .22) / 4.4) ** .9 * .86; u > .01 and arc_missile(c, cam, (MO[0] + dx - 60, MO[1] + dy + 170), (tx, ty), u, 520, 46)
     if WI[0] - .1 < t < WI[1] + .5:
         for i, (a, b) in enumerate((((-1250, -1100), (1300, -1300)), ((1250, -1250), (-1300, -950)), ((-1000, -950), (1000, -1150)), ((1500, -1400), (-950, -1050)), ((-1500, -1000), (1650, -1200)), ((1100, -1100), (-1550, -1100)))): u = clamp((t - WI[0] - i * .1) / 2.1); u > .01 and arc_missile(c, cam, a, b, u * .96, 460 + i * 30, 50)
 def ROUTES(c, t, al):
     for p, a, b in RT_:
-        if a < t < b + .3: u = ease((t - a) / (b - a)); dotted(c, p, u, (214, 40, 34), 15, 52, al); x, y = pos_on(p, u); rings(c, x, y, .5 + t % 1, .9, (214, 40, 34))
+        if a < t < b + .3: u = ease((t - a) / (b - a)); dotted(c, p, u, (214, 40, 34), 15, 52, al)
 RT_ = [(route_path([TH, CO], .12), V1[1] + .1, V2[0]), (route_path([CO, NY], -.2), V2[1] + .1, V3[0]), (route_path([NY, NO], .16), V3[1] + .1, V4[0])]
 def over(c, t, cam, j):
     if j == 0 and (V1[0] + .7 < t < V1[1] - .1):
@@ -279,9 +279,8 @@ def over(c, t, cam, j):
             sx, sy, _ = cam.pt(v3(x, 330, 250))
             for k in range(3): q = ((t * (1.5 if al else .8) + k / 3 + i * .13) % 1); r = (40 + 190 * q) * Z; pth = skia.Path(); pth.addArc(R4(sx - r, sy - r * .8, sx + r, sy + r * .8), 215, 110); c.drawPath(pth, P(Color=C(*((235, 60, 44) if al else (60, 130, 190)), 230 * (1 - q)), Style=ST, StrokeWidth=9 * Z, StrokeCap=RC))
     if j == 1 and t_["question"] - .1 < t < V2[1]:
-        x, y, _ = cam.pt(v3(40, -330, 262)); bubble(c, x, y, W * .5, ["WHERE IS", "KHRUSHCHEV?"], clamp(upop(t - t_["question"] + .1), 0, 1.1), -1)
+        x, y, _ = cam.pt(v3(40, -330, 262)); bubble(c, x, y, W * .26, ["?"], clamp(upop(t - t_["question"] + .1), 0, 1.1), -1)
     if j == 1 and 0 < t - t_["beat"] < 2.2 and V5[0] < t < V5[1]: x, y, _ = cam.pt(v3(60, -150, 60)); blast(c, x, y, 120 * Z, t - t_["beat"], .8)
-    if j == 3 and t_["nobody"] - .1 < t < V3[1]: x, y, _ = cam.pt(v3(170, -170, 262)); bubble(c, x, y, W * .4, ["HELLO!"], clamp(upop(t - t_["nobody"] + .1), 0, 1.1), 1)
 def hud(c, t):
     lv = 5 if t > t_["lv5"] - .05 else 4 if t > t_["lv4"] - .05 else 3
     if V2[0] - .1 < t < t_["computer"] - .05: e = t - t_[f"lv{lv}"] + .05; board(c, [("ALERT LEVEL", lv, True, e)], .13, 130, (240, 80, 60) if lv == 5 else (255, 160, 40) if lv == 4 else GOLD)
@@ -298,8 +297,8 @@ CAMZ = [hk(-.01, 760, 3150, -7, 60), hk(t_["attack"], 640, 2900, 4, 56), hk(t_["
         (V6[0] + .12, *pose(TH, 0, 0, 2000, -5, 40, 60)), (t_["and7"], *pose(TH, 20, -40, 1820, 6, 33, 130)), (DUR - .2, *pose(TH, 70, -120, 1620, 9, 29, 210)), (99, *pose(TH, 70, -120, 1600, 9, 29, 210))]
 WASHES = [WI]
 HUD = [("SOVIET ATTACK?!", .15, t_["attacker"] - .2, .13, 122, WH, RED), ("OCTOBER 1960", t_["l2"] + .05, V1[0] - .1, .13, 116, INK, GOLD), ("THULE, GREENLAND", V1[0] - .1, t_["screams"] - .1, .13, 104, INK, GOLD), ("MISSILES!", t_["screams"] - .1, V1[1] + .15, .13, 140, WH, RED),
-       ("IS THIS WAR?", t_["war"] - .35, t_["air"] - .1, .13, 128, WH, RED), ("NORAD, COLORADO", t_["l4"] + .1, t_["war"] - .35, .13, 104, INK, GOLD), ("AIR MARSHAL ROY SLEMON", t_["air"] - .1, V2[1] + .1, .13, 88, INK, GOLD),
-       ("NEW YORK, AT THE U.N.", V3[0] - .3, t_["nobody"] - .1, .13, 100, INK, GOLD), ("NOBODY BOMBS THEIR BOSS", t_["nobody"] - .1, V3[1] + .15, .13, 88, WH, RED), ("SO WHAT WAS IT?", V3[1] + .15, t_["moon5"] - .05, .13, 116, INK, GOLD),
+       ("IS THIS WAR?", t_["war"] - .35, t_["air"] - .1, .13, 128, WH, RED), ("NORAD, COLORADO", t_["l4"] + .1, t_["war"] - .35, .13, 104, INK, GOLD), ("ONE QUESTION: WHERE IS HE?", t_["question"] - .1, V2[1] + .1, .13, 92, WH, (40, 120, 60)), ("AIR MARSHAL ROY SLEMON", t_["air"] - .1, t_["question"] - .1, .13, 88, INK, GOLD),
+       ("NEW YORK, AT THE U.N.", V3[0] - .3, t_["nobody"] - .1, .13, 100, INK, GOLD), ("NOBODY BOMBS THEIR BOSS", t_["nobody"] - .1, t_["so"] - .25, .13, 88, WH, RED), ("SO WHAT WAS IT?", t_["so"] - .25, t_["moon5"] - .05, .13, 116, INK, GOLD),
        ("A SCARY NUMBER", t_["anger"] + .1, t_["but"] - .05, .13, 116, WH, RED), ("ONE SIMPLE QUESTION", t_["but"] - .05, t_["beat"] - .02, .13, 104, WH, (40, 120, 60)), ("THE RADAR LEARNS", V5[1] + .2, t_["and7"] - .1, .13, 108, INK, GOLD), ("STILL RISING...", t_["and7"] - .1, t_["unarmed"] - .06, .13, 112, INK, GOLD)]
 STAMPS = [("IT'S THE MOON!", t_["moon1"] - .1, t_["l2"] - .02, .12, 140, GOLD, -5), ("THE MOON!", t_["moon5"] - .05, V4[1] + .1, .105, 150, GOLD, -5), ("WHAT IF?", WI[0], WI[1], .13, 160, WH, -6), ("QUESTION WINS!", t_["beat"] - .02, V5[1] + .1, .12, 130, GOLD, 4), ("UNARMED", t_["unarmed"] - .06, 999, .11, 150, GOLD, -4)]
 runzoom(globals())

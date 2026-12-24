@@ -1,4 +1,5 @@
 #!/bin/bash
+# (SFXDB: effects level)
 # om_build.sh <project dir> <slug> : render (2 parts in parallel) + sfx + mix + one-word subtitles -> <project>/out/<slug>.mp4, then the frame check
 set -e; P=$(realpath $1); E=$(dirname $(realpath $0)); export PYTHONPATH=$E; . /home/claude/env.sh; cd $P; mkdir -p out
 D=$(python3 -c "import json;print(json.load(open('audio/timing.json'))['segments'][-1]['end']+json.load(open('conf.json')).get('tail',2.2))"); M=$(python3 -c "print(round($D/2*30)/30)")

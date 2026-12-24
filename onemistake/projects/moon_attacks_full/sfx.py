@@ -22,7 +22,7 @@ stamp(t["pct"] + .8, .25)
 for a in (t["lv5"] + .45, t["colorado"] - .1, t["answer4"] - .3): ring(a, .55, .075)
 crowd(V2[0] + .5, t["air"] - .1, .035); boots(t["computer"], t["air"] - .2, .06, .16); scratch(t["air"] - .2, .16); plop(t["air"] - .06, 7, .5); sip(t["calm"] + .15, .16); crickets(t["air"] + .2, t["question"] - .1, .035); plop(t["question"] - .08, 9, .45); flat(V2[1])
 # 3 New York
-up(V2[1] - .02, .32); down((V2[1] + V3[0]) / 2, V3[0]); scene(V3[0], 15, .05, 1); beepbeep(V3[0] + .45, .13, 370, -.5); beepbeep(V3[0] + 1.25, .11, 330, .5); engine_(V3[0] + .2, V3[1], .03); plop(t["nobody"] - .08, 10, .45); flat(V3[1])
+up(V2[1] - .02, .32); down((V2[1] + V3[0]) / 2, V3[0]); scene(V3[0], 15, .05, 1); beepbeep(V3[0] + .45, .13, 370, -.5); beepbeep(V3[0] + 1.25, .11, 330, .5); engine_(V3[0] + .2, V3[1], .03); flat(V3[1])
 # 4 Norway
 up(V3[1] - .02, .32); down((V3[1] + V4[0]) / 2, V4[0]); scene(V4[0], 13, .045, 3); slide(V4[0] + .1, 1.0, 330, 990, .07); twinkle(t["norway"] - .05, .07); baa(V4[0] + .75, 430, .12, pan=-.4); baa(t["norway"] + .1, 520, .10, pan=.1)
 # what if
@@ -31,4 +31,5 @@ boom(W0, .32, 1.5, 48); up(W0, .4); missl(W0 + .2, W1 + .3, .06); missl(W0 + .4,
 down(W1 - .1, V5[0]); scene(V5[0], 10, .055); buzz(t["scary"] + .35, 0, .09, .5); plop(t["but"] + .12, 8, .5); [boing(t["q6"] + i * .15, .10, 260, .14) for i in range(3)]; splat(t["beat"], .6); boing(t["beat"] + .02, .34, 105, .7); debris(t["beat"] + .05, 9); sadhorn(t["beat"] + .28, .055); flat(V5[1])
 # 6 Thule again, the moon with a white flag
 up(V5[1] - .02, .34); down((V5[1] + V6[0]) / 2, V6[0]); scene(V6[0], 12, .05, 2); splat(t["ignore"] - .1, .35); slide(t["ignore"] + .2, 1.1, 330, 1100, .06); plop(t["unarmed"] - .06, 11, .5); tada(t["unarmed"] + .55, .15); bark(t["unarmed"] + .1, .12)
+duck(.24)
 save()

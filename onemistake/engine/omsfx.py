@@ -109,5 +109,11 @@ def crickets(a, b, g=0.05):
         for j in range(3): tt = Tt(0.028); put(np.sin(2 * np.pi * 4300 * tt) * np.sin(np.pi * tt / 0.028) * g, k + j * 0.042, 0.4)
         k += 0.42
 def run_up(t, n, step=0.06, g=0.42, k0=0): [plop(t + i * step, k0 + i, g, -0.55 + 1.1 * ((i * 7) % n) / n) for i in range(n)]
+def duck(depth=0.30):
+    """effects step back while the narrator speaks, and come up in the gaps"""
+    import subprocess
+    v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{PRJ}/audio/narration.m4a", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32); v = np.pad(v, (0, max(0, n - len(v))))[:n]
+    h = SR // 100; m = n // h; e = np.sqrt((v[:m * h].reshape(m, h) ** 2).mean(1)); on = (e > 0.012).astype(float); on = np.array([on[max(0, i - 9):i + 6].max() for i in range(m)]); g = np.convolve(1 - (1 - depth) * on, np.ones(7) / 7, "same"); g[:3] = g[3]; g[-3:] = 1
+    k = np.interp(np.arange(n), np.arange(m) * h + h / 2, g); L[:] *= k; R[:] *= k
 def save():
     mix = np.stack([L, R], 1); peak = np.abs(mix).max(); mix = mix * (0.98 / peak if peak > 0.98 else 1); sf.write(OUT, mix.astype(np.float32), SR); print("wrote", OUT, round(float(peak), 3))

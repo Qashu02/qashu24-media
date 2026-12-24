@@ -11,8 +11,7 @@ computer/device/browser tools, never Google Drive sharing.
   `onemistake/plan_10_days/SCRIPTS.md`: take the row for today's Pakistan date (or the next row not done), use its
   checked script, title, description, tags and "Never say" list; do NOT research another topic. Record with Puck (split the
   script into 7-8 TTS segments; fallback model see NOTE 2026-12-24). Schedule at 18:17 PKT on YouTube (private + publish_at
-  13:17 UTC) and Instagram + TikTok via Publer, exactly like the PUBLISH section of the old READY.md (kept in
-  `projects/maine_project.tar.gz` history: Buffer upload_asset -> Publer upload_media -> ONE create_post). Mark the row
+  13:17 UTC) and Instagram + TikTok via Publer, as in "Scheduled publish (YouTube + Instagram + TikTok)" at the end of this file. Mark the row
   "done + link" in SCRIPTS.md. Every video passes the SEPARATE QA AGENT gate in `onemistake/qa/QA_CHECKLIST.md`
   ("APPROVED FOR RENDER" before the full render, "APPROVED FOR UPLOAD" before any upload).
 - **PREPARED VIDEO FIRST (2026-12-22):** if `onemistake/next/READY.md` exists, today's video is that prepared
@@ -167,3 +166,16 @@ mkdir -p ~/.fonts && cp football/fonts/cond.ttf ~/.fonts/BebasNeue.ttf && fc-cac
 3. "Update Video Thumbnail" (upload_video_thumbnail) with the video id + thumbnail URL; repeat until the result shows
    `shortsAspectRatio`.
 4. Append `date | topic | title | link` to `_published.md`, commit, push.
+
+## Scheduled publish (YouTube + Instagram + TikTok), used by the 10-day plan
+1. YouTube Upload Video (connection above): privacy_status private, publish_at = today 13:17:00Z (18:17 PKT), category 27,
+   made_for_kids false, en/en, notify_subscribers true; then Update Video Thumbnail until `shortsAspectRatio` (max 3).
+2. Publer (selected_api App232404CLIAPI, connection 02905969-beea-84ba-bd54-46b0305b1b7b, workspace 6b2a6d60b8ba8e9cad6ec5b0;
+   Instagram 6b2a7434b8ba8e9cad6ed3f6, TikTok 6b2a7608b8ba8e9cad6ed799). Publer cannot fetch raw.githubusercontent.com:
+   Buffer upload_asset (org 6b0b10be9ea3ef62a35111a1) with the raw mp4 URL -> Publer upload_media with that S3 "source"
+   (upload the VIDEO ALONE: photos and videos cannot be mixed) -> ONE create_post with both account_ids, media_ids = the
+   video id, state scheduled, scheduled_at today 13:17:00Z. Never call create_post twice; check with find_post first.
+   Caption: hook line + emoji, 2 sentences of the true story, "WHAT IF ...? ⚠️", "Country characters are illustrations.
+   Voice: AI.", 5 hashtags (#OneMistake #WhatIf #History + 2 story ones).
+3. Log line: "date | topic | title | https://youtube.com/shorts/<id> (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)".
+

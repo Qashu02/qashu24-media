@@ -16,3 +16,11 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | d08_kokura | Saved By Clouds | missing | done + sfx (dummy clock) | | |
 | d09_norad | Missiles From Nowhere | missing | done + sfx (dummy clock) | | |
 | d10_ablearcher | The Pretend War | missing | done + sfx (dummy clock) | | |
+
+## Next steps (written 2026-12-24 evening)
+All scenes and sound files are done and seen as stills. 7 videos only need the VOICE: d02, d04, d05, d06, d08, d09, d10.
+The TTS free cap is 10 requests a day and resets about 13:00 PKT; one request per video. Then for each project (symlink /home/claude/dNN):
+1. curl the returned URL to audio/raw/F.wav, copy to audio/take_F.wav (goes into git), find where the spoken style prompt ends (~4.1-4.7 s)
+2. om_prep.py (only if assets/prep is missing), om_split.py <p> <take> <start> 1.13, build_narration.py --lead 0.12 --tail 0.9, om_align.py, om_clock.py (no --dummy)
+3. stills.sh <p> 0.9 and look at them: the real clock moves everything; then SFXDB=-1 om_build.sh <p> <slug> (one at a time, 2 CPU cores)
+4. QA agent (qa/QA_CHECKLIST.md), thumbnail from a --nohud still, copy both to videos/, commit, send to the owner. No upload without his yes.

@@ -184,7 +184,7 @@ def aurora(t, w=900, h=430, a=1.0):
     """curtains of northern lights standing behind a scene"""
     def fn(c):
         for j, (col, y0) in enumerate((((90, 255, 170), 0), ((110, 200, 255), -50), ((220, 130, 255), -100))):
-            for i in range(46): x = -w / 2 + i * w / 45; y = y0 - 40 + 36 * math.sin(i * .28 + t * 1.3 + j * 2) + 18 * math.sin(i * .61 - t * .9); l = h * (.5 + .3 * math.sin(i * .43 + t * 1.7 + j)); c.drawRect(R4(x, y - l, x + w / 45 + 1, y), P(Shader=skia.GradientShader.MakeLinear([skia.Point(0, y), skia.Point(0, y - l)], [C(*col, 150 * a), C(*col, 0)])))
+            for i_ in range(181): i = i_ / 4; x = -w / 2 + i * w / 45; y = y0 - 40 + 36 * math.sin(i * .28 + t * 1.3 + j * 2) + 18 * math.sin(i * .61 - t * .9); l = h * (.5 + .3 * math.sin(i * .43 + t * 1.7 + j)); c.drawRect(R4(x, y - l, x + w / 180 + .6, y), P(Shader=skia.GradientShader.MakeLinear([skia.Point(0, y), skia.Point(0, y - l)], [C(*col, 150 * a), C(*col, 0)])))
     return fn
 def jet3(s=95, kind="jet", col=(196, 200, 206), flag="us", t=0.0): return lambda c: plane(c, 0, 0, s, 0, 1.0, col, kind, flag, 0.0, t)
 def gauge(v, lab="FUEL", r=110, col=RED):

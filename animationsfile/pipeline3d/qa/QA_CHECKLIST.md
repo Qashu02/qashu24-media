@@ -1,0 +1,34 @@
+# QA AGENT CHECKLIST (user, 2026-12-24: "keep a QA agent that checks my earlier complaints; when an image/scene is made it checks everything, and approves only if it is right")
+
+The QA agent is a SEPARATE agent (Agent tool, general-purpose). It did not make the video. It looks at every picture and decides APPROVE or REJECT per shot. Nothing is rendered in full, and nothing is uploaded, before every shot is APPROVED.
+
+## What it must check in EVERY shot (all taken from the user's own complaints)
+A. BODIES
+ 1. No half characters: nobody cut by the frame edge so that the face or most of the body is missing (a deliberate person at the edge or a crop below the knees is OK; a face cut in two is not).
+ 2. The main character's face is visible (not hidden behind a prop, wing, bird, caption, dial, another person).
+ 3. Hands complete: fingers and thumb there, no hand cut off or sunk into something, no hand raised in shot after shot.
+ 4. Nobody bald/half-haired by mistake, eyes normal, mouth closed when not speaking.
+B. CONTACT
+ 5. NOTHING FLOATS: sitting = on a seat or on the ground with the hips touching; standing = feet on the ground; objects rest on tables/ground with a shadow. (Flying, falling, jumping and parachuting things are allowed when the story says so.)
+ 6. No clipping: nobody comes out of a table, wall, vehicle or another person.
+C. SETS
+ 7. Doors/windows/openings show a real 3D outside, never a wall or a flat picture behind them.
+ 8. The background is full and makes sense: no empty wall, no half wall, no big empty plane, no weird colours, blobs or stretched/melted textures, no edge of the world.
+ 9. Vehicles, animals, water, clouds and trees look like the real thing.
+D. FRAME
+ 10. Not too zoomed in: the action is readable at once, signs/boards fully inside the frame, the subject is not a tiny dot either.
+ 11. The caption (one word) does not cover a face or a mouth and is readable.
+ 12. The picture shows what the narrator is saying at that moment.
+ 13. No flicker/flash, no blue freeze tint, no black outlines, no blown-out white areas.
+E. FLOW (whole video)
+ 14. No shot longer than about 2 s, a clearly different angle each time, at least 3 places with one outdoors, a twist every 6-8 s, the ending gag is visible and funny with the sound off.
+ 15. Fast: voice gaps short, nothing drags.
+F. TRUTH: names, numbers and places match the script's fact list.
+
+## How a run uses it
+1. Build all shots, then render stills of the FIRST, MIDDLE and LAST frame of every shot (360 px wide) with qa/stills.sh and make sheets (4 shots per sheet, frame numbers printed).
+2. Start the QA agent with: this file, the sheet paths, the shot list with the narration line of each shot. Do not tell it what you think is fine.
+3. It answers per shot: APPROVE, or REJECT + frame + what is wrong + how to fix. BLOCKER (must fix) or MINOR.
+4. Fix every BLOCKER (and cheap MINORs), render only those shots again, send them back to the SAME agent (SendMessage) until all are APPROVED. Maximum 4 rounds; if something still fails, change the shot to a simpler one.
+5. Full render only after the approval. Afterwards the agent checks a contact sheet of the finished video (every 15th frame) once more; upload only after its final "APPROVED FOR UPLOAD".
+6. Put the QA result (rounds, what was fixed) in the report to the user. Every new complaint of the user is added to this list the same day.

@@ -478,6 +478,14 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * The scripts already use the jet-train recipe (absurd hook, chain of twists, counter, ironic last gag). Keep them; only fix a line if a source contradicts it.
   * "Dead people only" is relaxed ONLY for day 5 (Barry Marshall) and day 7 (Gary Foust), because the user chose them: documented facts only, friendly tone, no invented lines in their mouths.
 
+- 2026-12-24 (2, live, user in Roman Urdu: "keep a QA agent too, that checks my earlier mistakes I highlighted, like the character not being complete, sitting in the air; as soon as an image/scene is made the QA checks everything, and
+  approves it if it is right"). STANDING RULE, every video:
+  * A SEPARATE QA AGENT (Agent tool, general-purpose, not the maker) checks stills of every shot against qa/QA_CHECKLIST.md BEFORE the full render, and the finished video before the upload. Steps, message format and the approval gate are in that file;
+    qa/stills.sh makes the sheets. No full render without "APPROVED FOR RENDER", no upload without "APPROVED FOR UPLOAD". Plan about 25 minutes for 2-3 rounds: start the run's modelling right away.
+  * Add every new complaint of the user to QA_CHECKLIST.md the same day.
+  * What it caught on day 1 (do not repeat): hangar with an open gap between roof and doors (sky visible through the building), arms going through the hatch wall (use DR's rim pose), parachutists without hands, hands inside fuel cans, hands-on-head pose hiding
+    the face, wings lowered with no rope, people sliced by the frame edge.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.
@@ -554,3 +562,4 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   barbed wire, low angle up at the ridge, shell bursts with shake, cannon barrel into the lens, over-the-hands note, note insert, basket push-in, rifle profile, aerial glide, 4 person-to-person pans, low museum
   push-ins, result-card slam. Alternating small Dutch tilts, no orbit, no whip pans, no eye-dive, no time stop.
 - 2026-12-23 chimp_raised_as_daughter (three.js, examples/chimp_daughter_3d_threejs_2026-12-23): 41 shots in 55 s, one 1931 house set; low front single on Gua in the high chair, person-to-person pans (Kellogg->Gua, Gua->Donald, Luella->Kellogg, the silent 'who barked?' pan), snap reaction close-ups, top-down notebook insert, floor-level shoe tilt-up, night nursery push, blackboard scoreboard with ticks, floor-level crawl tracking, clipboard-drop gag + smug wave ending. No whip pans, no eye-dive, no time stop.
+- 2026-12-24 flying_tank_a40 (three.js, examples/flying_tank_3d_threejs_2026-12-24): 50 shots in 43 s, 3 sets (countryside/sky, airfield, design office); 3/4 front and rear fly-alongs, low under the bomber, parachute drop, fast person-to-person cuts, props thrown at the lens (gun, ammo, headlights), high wide of the tow, dial insert, rope snap with shake, track close-up, touchdown shake, propeller falls off as the last gag. No whip pans, no eye-dive, no time stop.

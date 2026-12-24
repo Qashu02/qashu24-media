@@ -89,7 +89,7 @@ def backfire():t=T(.4);return fade(np.tanh((S.lp(nz(.4),700)*np.exp(-t*20)*3+np.
 def tuba(n,L=.3):t=T(L);f=S.hz(n);o=sum(np.sin(2*np.pi*f*k*t)/k**1.2 for k in range(1,9));return fade(S.lp(o,900)*.5*np.minimum(1,t*30),.02,.08)
 CUT=[47,118,190,242,278,317,347,435,482,556,608,661,700,740,796,831,900,939,990,1042,1098,1144,1207,1243,1303,1339,1374,1425,1470,1500,1533,1570,1606,1643,1692]
 for i,c in enumerate(CUT):
-    if c not in(242,1144):put(S.whoosh(.36),c-6,.42+.08*(i%2))
+    pass  # no whoosh on transitions (user, 2026-12-10)
 # air beds
 for a,b in((0,190),(317,347),(1042,1425)):put(wind(P(a,b),1.3),a,.9)
 for a,b in((190,236),(262,317),(347,482),(661,939),(1470,1692)):

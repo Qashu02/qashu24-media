@@ -492,13 +492,15 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   "So now it's a tank... that can't SHOOT?!", "But it can FLY!", "You're too HEAVY! Bye bye!", "Bye bye?! BYE BYE?!", a real scream, "I'm ALIVE!", "Need a ride?"). Imagined lines: say so in the description; never in the mouth of a living person.
 - ONE RUNNING GAG through the whole video (tank v2: a small bird stares at the pilot, watches him fall, lands on his head and stays there).
 - TWISTS IN THE STORY: the hook promises trouble ("any second now it's going to FALL out of the sky!"), a new turn every 6-8 s, the villain's line comes back as the last joke.
-- SOUND FOR EVERY ACTION: whatever is seen is heard. Falling = falling whistle, then a big CRASH with debris; metal = CLANG; glass, wood creak, rope snap, engine, backfire, tracks, horn, cheering, birds, wind; a soft whoosh on every transition.
+- SOUND FOR EVERY ACTION: whatever is seen is heard. Falling = falling whistle, then a big CRASH with debris; metal = CLANG; glass, wood creak, rope snap, engine, backfire, tracks, horn, cheering, birds, wind. NO whoosh on the transitions (user, 2026-12-10).
   Leave a silent gap in the voice for the big ones. Events are a separate bus at about -19.5 LUFS (ducked only 35%), beds -26, music -28, voice -15 (a/mix5.py).
 - CAMERA: a new angle about every 2 s and the camera never stands still: it CIRCLES around a person (60-120 degrees) or TRAVELS from one person to the next inside the shot. This cancels "no orbit" and the 0.8-1.5 s cuts.
 - TRANSITIONS: scene to scene with a camera whip + motion smear (5 frames out, 4 frames in; left/right/up/down/zoom, trans3.js), never a bare hard cut.
 - NO SCREEN FLICKER. Causes found in v1: 50 cuts in 43 s, flames/smoke/wind sprites with random values per frame, propellers turning > 0.5 rad per frame, tracks moving > half a link per frame, shadow stripes on flipped faces,
   fine ribbed/bumpy textures seen from far away, caption words popping for 3 frames. Rules: 35-37 shots per minute at most, only smooth (sin/phase) sprite motion, propeller 0.42 rad/frame and no see-through disc, track/wheel phase max 0.055 m per frame,
   bump scale faded out when the camera is high (HB in trans3.js), captions stay at least 9 frames and touch each other (asm.py merges short words).
+- SCRIPTS for days 2-10 in this style: plan_10_days/SCRIPTS_V2.md (use them instead of the texts in SCRIPTS.md).
+- MOTION BLUR: always on (trans3.js); it makes fast camera moves smooth instead of strobing.
 - LENGTH: up to about 60 s is OK when it is full of jokes and events (tank v2 = 58.8 s).
 
 ## Camera log (moves used per video; vary from the last 3)

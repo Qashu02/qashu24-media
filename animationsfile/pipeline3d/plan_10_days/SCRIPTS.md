@@ -19,7 +19,7 @@ Re-check each fact against the sources on the day. If today's date already has a
 
 **HOW TO USE THE SCRIPTS BELOW (user feedback 2026-12-24, RULES.md "2026-12-24 (2)")**: they hold the checked facts and the story line, but they are written in the OLD style. Before recording, rewrite the day's script in the tank v2 style:
 hook that promises trouble, 5-6 short character lines by 3-4 voices with jokes, one running gag, a sound gag (silent gap + big sound) for every big event, a new turn every 6-8 s, a last joke that calls back to an earlier line. Keep every fact and every "never say" note. Length up to about 60 s.
-Gag ideas: Day 2 the officer writes "soldier" on the bear's papers and the bear salutes / everyone carries one shell, the bear carries a crate; Day 3 the lawyer asks the pig questions, "Oink" is written down as an answer; Day 4 one soldier trips and the "tank" goes pfffft;
+**The rewritten texts for days 2-10 are ready in SCRIPTS_V2.md: use those.** Gag ideas: Day 2 the officer writes "soldier" on the bear's papers and the bear salutes / everyone carries one shell, the bear carries a crate; Day 3 the lawyer asks the pig questions, "Oink" is written down as an answer; Day 4 one soldier trips and the "tank" goes pfffft;
 Day 5 only documented facts, stomach-rumble sounds, no invented lines for living people; Day 6 the pigeon wants a pay rise in corn; Day 7 empty jet lands, the engine is still running, a cow stares (no invented lines for living people); Day 8 the sea answers every whip with a splash in his face;
 Day 9 the dog hears it first, everyone laughs, then the whistle; Day 10 every shot shakes the whole island and somebody's soup.
 

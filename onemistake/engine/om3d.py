@@ -247,3 +247,80 @@ def runmap(S):
     t1 = A.t1 if A.t1 is not None else DUR; ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", A.out], stdin=subprocess.PIPE)
     for i in range(int(round(A.t0 * FPS)), int(math.ceil(t1 * FPS - 1e-6))): ff.stdin.write(frame(i / FPS).tobytes())
     ff.stdin.close(); ff.wait(); print("wrote", A.out)
+# ================ diving INTO the map (owner rule 2026-12-24, third round): nothing opens; the camera flies down into the paper map, the
+# print gets finer (streets, blocks, coast), and people / houses fold up out of the ground; then up again and down at the next place
+QZ = 16.0                                                    # 1 map unit = 16 street units
+def zoomcam(keys, t):
+    """keys (t, map x, map y, dist in map units, yaw, pitch, z in street units); distance runs logarithmically and the target follows it, so a dive goes straight to its goal"""
+    for a, b in zip(keys, keys[1:]):
+        if t < b[0]:
+            u = (t - a[0]) / (b[0] - a[0]); e = u * u * u * (u * (6 * u - 15) + 10); e = .1 * u + .9 * e; d = math.exp(lerp(math.log(a[3]), math.log(b[3]), e)); w = e
+            if max(a[3], b[3]) / min(a[3], b[3]) > 1.6: w = (d - a[3]) / (b[3] - a[3])
+            sp = abs(math.log(b[3] / a[3])) * (30 * u * u * (1 - u) ** 2) / (b[0] - a[0]); return [lerp(a[1], b[1], w), lerp(a[2], b[2], w), d, lerp(a[4], b[4], e), lerp(a[5], b[5], e), lerp(a[6], b[6], e)], sp * (1 if b[3] < a[3] else -1)
+    return list(keys[-1][1:]), 0.0
+def runzoom(S):
+    """S: STOPS [dict(at, land(first t), leave(last t), ground(c), items(t, side), haze=(r,g,b))], CAMZ keys, ROUTES(c, t, a)"""
+    surf = skia.Surface(W, H); ST_ = S["STOPS"]; json.dump([k[0] for k in S["CAMZ"]], open(f"{PRJ}/audio/camkeys.json", "w")); SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CU = skia.SamplingOptions(skia.CubicResampler.Mitchell())
+    rg = np.random.default_rng(3); RT = skia.ColorType.kRGBA_8888_ColorType
+    def tile(n, f): a = f(n); return skia.Image.fromarray(np.dstack([np.clip(a, 0, 255).astype(np.uint8), np.full((n, n), 255, np.uint8)]), colorType=RT).withDefaultMipmaps()
+    def wood(n): w = np.full((n, n, 3), (92, 62, 42), np.float32); return w + cv2.GaussianBlur(rg.standard_normal((n, n)).astype(np.float32), (0, 0), 1.2)[..., None] * 9 + cv2.resize(cv2.GaussianBlur(rg.standard_normal((n, 6)).astype(np.float32), (0, 0), 1), (n, n))[..., None] * 12
+    def grain(n):
+        def wrap(sig): z = rg.standard_normal((n, n)).astype(np.float32); z = cv2.GaussianBlur(np.tile(z, (3, 3)), (0, 0), sig)[n:2 * n, n:2 * n]; return z / z.std()
+        z = 240 + wrap(1.0) * 5 + wrap(26) * 5; z -= (cv2.GaussianBlur((rg.random((n, n)) > .9992).astype(np.float32), (0, 0), 1.2) * 260); return np.repeat(z[..., None], 3, 2) * np.array([1, .985, .95], np.float32)
+    wsh = tile(512, wood).makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, SO, skia.Matrix.Scale(3, 3)); gsh = tile(1024, grain).makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, SO, skia.Matrix.Scale(1.4, 1.4))
+    bs = skia.Surface(X1 - X0, Y1 - Y0); bc = bs.getCanvas(); bc.translate(-X0, -Y0); bc.drawImage(tex, X0, Y0)
+    for key, fl, a0, a1, *bx in S["FLAGS"]: fill_flag(bc, key, fl, 1.0, bx[0] if bx else None)
+    mimg = bs.makeImageSnapshot().withDefaultMipmaps(); tsh = mimg.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, SO, skia.Matrix.Translate(X0, Y0)); F0, B0 = Frame3(0, True), Frame3(180, False); ey = v3(0, -1, 0); ex = v3(1, 0, 0); RR = S.get("R", 5200)
+    LV = []                                                  # street-level print baked to two images per stop (far: coarse + feathered into the map, near: sharp)
+    for stp in ST_:
+        lv = []
+        for R_, px, f0 in ((RR, .4, .60), (1700.0, 1.25, .80)):
+            n = int(2 * R_ * px); sf_ = skia.Surface(n, n); rc = sf_.getCanvas(); rc.scale(px, px); rc.translate(R_, R_); stp["ground"](rc); rc.drawRect(R4(-R_, -R_, R_, R_), P(Shader=gsh, BlendMode=skia.BlendMode.kMultiply))
+            rc.drawRect(R4(-R_, -R_, R_, R_), P(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial(skia.Point(0, 0), R_, [C(0, 0, 0, 255), C(0, 0, 0, 255), C(0, 0, 0, 0)], [0, f0, 1])))
+            m = skia.Matrix.Scale(1 / px, 1 / px); m.postTranslate(-R_, -R_); lv.append((R_, sf_.makeImageSnapshot().withDefaultMipmaps().makeShader(skia.TileMode.kDecal, skia.TileMode.kDecal, SO, m)))
+        LV.append(lv)
+    def frame(t):
+        c = surf.getCanvas(); c.clear(C(60, 40, 28)); (mx, my, d, yaw, pit, tz), sp = zoomcam(S["CAMZ"], t); sh = sum(math.sin((t - a) * 70) * b * (1 - (t - a) / .4) for a, b in S.get("SHAKES", []) if 0 <= t - a < .4)
+        cam = Cam(mx, -my, tz / QZ, d, yaw, pit); M = cam.plane(v3(0, 0, 0), ex, ey); c.save(); c.concat(M); vis = lambda *q: front_of(M, *q, near=min(260.0, d * .12)); c.drawPath(vis(X0 - 9000, Y0 - 9000, X1 + 9000, Y1 + 9000), P(Shader=wsh)); c.drawPath(vis(X0 + 26, Y0 + 30, X1 + 34, Y1 + 40), P(Color=C(20, 10, 4, 130)))
+        c.drawPath(vis(X0, Y0, X1, Y1), P(Shader=tsh)); c.drawPath(vis(X0, Y0, X1, Y1), P(Color=C(240, 226, 196), Style=ST, StrokeWidth=12)); high = ease((d - 330) / 500)
+        if high > 0: c.clipPath(vis(X0, Y0, X1, Y1)); S["ROUTES"](c, t, high)
+        c.restore(); dl = d * QZ; near_ = 1 - ease((math.log(dl) - math.log(7000)) / (math.log(30000) - math.log(7000)))
+        j = min(range(len(ST_)), key=lambda i: math.hypot(ST_[i]["at"][0] - mx, ST_[i]["at"][1] - my)); stp = ST_[j]; ax, ay = stp["at"]; cl = Cam((mx - ax) * QZ, -(my - ay) * QZ + sh, tz, dl, yaw, pit)
+        if near_ > 0:
+            Ml = cl.plane(v3(0, 0, 0), ex, ey); c.save(); c.concat(Ml)
+            for R_, shd in LV[j]: c.drawPath(front_of(Ml, -R_, -R_, R_, R_, near=220.0), P(Shader=shd, Alphaf=near_))
+            c.restore()
+            hz = near_ * (1 - ease((dl - 2600) / 6000)); hc = stp.get("haze", (226, 212, 180))
+            if hz > 0:                                       # soft distance haze over the far paper
+                n = 12; cs = []; ps = []
+                for i in range(n + 1):
+                    yy_ = i / n * .62; an = math.radians(pit) + math.atan((yy_ * H - H * .46) / (1.6 * W)); far = cl.pos[2] / math.tan(an) if an > .02 else 1e6; cs.append(C(*hc, 235 * hz * ease((far - 2300) / 5200))); ps.append(yy_)
+                c.drawRect(RW(0, 0, W, H), P(Shader=skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)], cs, ps)))
+            if dl < 14000:
+                its = [(fr, q) for fr, side in ((B0, "back"), (F0, "front")) for q in stp["items"](t, side) if q.f > .02]; its.sort(key=lambda z: -z[1].key)
+                for fr, q in its: q.shade(c, cl, fr)
+                for fr, q in its: q.draw(c, cl, fr)
+        if "over" in S: S["over"](c, t, cl, j)
+        rgb = surf.makeImageSnapshot().toarray(colorType=RT)[..., :3].astype(np.float32); c.clear(C(0, 0, 0)); hw, hh = W // 2, H // 2; small = cv2.resize(rgb, (hw, hh), interpolation=cv2.INTER_AREA)
+        if abs(sp) > 2.2:                                    # zoom blur while diving
+            k = min(.10, (abs(sp) - 2.2) * .014); acc = small.copy(); n = 7
+            for i in range(1, n): z = 1 + k * i / n; m = np.array([[z, 0, hw * .5 * (1 - z)], [0, z, hh * .46 * (1 - z)]], np.float32); acc += cv2.warpAffine(small, m, (hw, hh), borderMode=cv2.BORDER_REPLICATE)
+            rr = np.sqrt(((np.arange(W) - W / 2) / W)[None, :] ** 2 + ((np.arange(H) - H * .46) / H)[:, None] ** 2); wgt = np.clip((rr - .06) / .22, 0, 1)[..., None].astype(np.float32) * min(1, (abs(sp) - 2.2) / 1.5); rgb = rgb * (1 - wgt) + cv2.resize(acc / n, (W, H), interpolation=cv2.INTER_LINEAR) * wgt
+        sm = cv2.resize(cv2.GaussianBlur(small, (0, 0), 1.8 * Z), (W, H), interpolation=cv2.INTER_LINEAR); rgb = (rgb * (1 - DOF * .8) + sm * DOF * .8) * VIG
+        c.drawImage(skia.Image.fromarray(np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), np.full((H, W), 255, np.uint8)]), colorType=RT), 0, 0)
+        if not A.nohud:
+            for text, a, b, fy, size, fg, bar in S["HUD"]:
+                if a <= t < b: title(c, text, fy, size, fg, bar, t - a, min(1, (t - a) * 8, (b - t) * 8))
+            if "hud" in S: S["hud"](c, t)
+            for text, a, b, fy, size, rgb_, rot in S["STAMPS"]:
+                if a <= t < b: stampt(c, text, fy, size, rgb_, t - a, rot)
+            if A.subs: subword(c, t)
+        if t > DUR - 0.12: c.drawRect(RW(0, 0, W, H), P(Color=C(0, 0, 0, 255 * clamp((t - DUR + 0.12) / 0.12))))
+        return surf.makeImageSnapshot().toarray(colorType=RT)
+    if A.stills:
+        os.makedirs(A.out, exist_ok=True)
+        for v in A.stills.split(","): t = float(v); cv2.imwrite(f"{A.out}/s{t:06.2f}.png", cv2.cvtColor(frame(t), cv2.COLOR_RGBA2BGR))
+        return
+    t1 = A.t1 if A.t1 is not None else DUR; ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", A.out], stdin=subprocess.PIPE)
+    for i in range(int(round(A.t0 * FPS)), int(math.ceil(t1 * FPS - 1e-6))): ff.stdin.write(frame(i / FPS).tobytes())
+    ff.stdin.close(); ff.wait(); print("wrote", A.out)

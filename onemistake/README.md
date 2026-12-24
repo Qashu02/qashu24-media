@@ -7,7 +7,12 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
-- **THE MAP ITSELF OPENS (owner feedback 2026-12-24, newest, replaces the separate book below):** no book that opens downwards. The
+- **DIVE INTO THE MAP (owner feedback 2026-12-24, newest, replaces both opening versions below; waiting for his OK):** nothing opens
+  like a door or a book. The camera flies down INTO the paper map; the print gets finer until the streets, coast and town blocks of
+  the place are there (same paper look), and people / houses / vehicles fold up out of that ground with true shadows. They fold flat,
+  the camera rises, follows the dotted red route over the map and dives in at the next place.
+  Engine `om3d.runzoom`, sample `projects/moon_attacks_zoom_10s/` + `style/popup_2026-12-24/the_moon_attacks_zoom_10s.mp4`.
+- (older, rejected) **THE MAP ITSELF OPENS (2026-12-24):** no book that opens downwards. The
   paper map splits at the place of the story and its two halves fold open left and right; streets are printed inside, buildings /
   characters fold up with true shadows; they fold flat, the map closes, the camera flies over the map (dotted red route) to the next
   place and the map opens there. Loud, real paper sounds on every opening / closing (`omsfx.mapopen / mapclose / rustle`).

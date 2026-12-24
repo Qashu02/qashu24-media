@@ -471,6 +471,13 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
   * Before scripting, write the twist chain as 5 one-line beats and check each against sources; if the story cannot give that many real surprises, pick another story.
   * (That video's narrator was Google Charon on flash-lite, lively, pitch lowered 6%; the current narrator rule is Orus at T=1.22.)
 
+- 2026-12-24 (user: "make the 10 days reels and use the Orus, this is the content plan" + YouTube Studio's 10-day plan). STANDING RULES:
+  * TOPIC QUEUE 2026-12-24 to 2027-01-02 = plan_10_days/SCRIPTS.md. Take the row for today's Pakistan date: the script, title, facts and sources are ready there. Do NOT search for another story. If a day was missed, do the
+    oldest unfinished row. This queue comes before every older queue (monks, turkey, shoemaker, Caesar, Emu War...), which continue after 2027-01-02.
+  * NARRATOR = ORUS, confirmed by the user (not Charon), at the fast 2026-12-23 pace (T=1.22, gaps x0.6). This also overrides the ZipVoice/Kokoro step in the daily task text.
+  * The scripts already use the jet-train recipe (absurd hook, chain of twists, counter, ironic last gag). Keep them; only fix a line if a source contradicts it.
+  * "Dead people only" is relaxed ONLY for day 5 (Barry Marshall) and day 7 (Gary Foust), because the user chose them: documented facts only, friendly tone, no invented lines in their mouths.
+
 ## Camera log (moves used per video; vary from the last 3)
 - 2026-12-07 lazarus_dogs_seesaw: push-ins, orbits, dutch angles, aerial crane-downs, whip pans, seesaw
   ride-along POV, top-down insert, newspaper spin-in, eye-dive flashback, iris wipes.

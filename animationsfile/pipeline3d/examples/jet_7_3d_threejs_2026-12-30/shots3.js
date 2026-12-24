@@ -31,7 +31,7 @@ const SH=[
 // (ding!)   level
 [623,(f,u)=>{const Y=56;SKYH(f,[0,Y,0],10,.05);const t=(f-587+2)/68,a=9.5*(1-Math.pow(1-clamp(t),2.4)),d=642;const g=JET('jt0',0,Y+.2*Math.sin(f*.2)+.5*Math.exp(-Math.max(0,f-d)*.15)*Math.sin(Math.max(0,f-d)*.5),0,-9.5+a,.03+.10*seg(f,d-6,d)*(1-seg(f,d,d+8)),0);g.C.visible=g.seat.visible=false;if(f>=d)for(let i=0;i<10;i++){const q=(f-d)/26,b=i*.63;spr(4.6+Math.cos(b)*2.4*q,Y+.6+Math.sin(b)*2.4*q,.4,.22*(1-q),[2,1.8,.9],1-q,0)}OR([.6,Y+.2,0],[16,.55,1.6],[13,.95,1.0],io(u),48,.02)},'l'],
 // ...OH! THAT'S BETTER!   a happy roll
-[652,(f,u)=>{const Y=62;SKYH(f,[0,Y,0],10,.4);WND(f,0,Y,0,12);const g=JET('jt0',lerp(-2.2,1.0,u),Y+1.2*Math.sin(u*PI),0,0,.25*Math.cos(u*PI),io(seg(f,659,687))*PI*2);g.C.visible=g.seat.visible=false;OR([0,Y+.4,0],[20,.55,1.8],[18,.0,2.4],io(u),52,lerp(-.05,.05,u))},'z'],
+[652,(f,u)=>{const Y=62;SKYH(f,[0,Y,0],10,.4);WND(f,0,Y,0,12);const g=JET('jt0',lerp(-2.2,1.0,u),Y+1.2*Math.sin(u*PI),0,0,.25*Math.cos(u*PI),io(seg(f,659,687))*PI*2);g.C.visible=g.seat.visible=false;OR([0,Y+.4,0],[24,.55,2.1],[22.5,.0,2.8],io(u),52,lerp(-.05,.05,u))},'z'],
 // AND FLIES AWAY!
 [691,(f,u)=>{const Y=62;SKYH(f,[-20,Y,-30],30,.2);const e=u*u*.5+u*.5;const g=JET('jt0',lerp(2,-46,e),Y+lerp(-1,7,e),lerp(-1,-60,e),PI-.9,.10,.28*Math.sin(f*.42));g.C.visible=g.seat.visible=false;C([lerp(6,3,u),Y+2.2,lerp(12,11,u)],[lerp(1,-16,io(u)),Y+lerp(.4,2.6,u),lerp(0,-20,io(u))],52,lerp(-.04,.03,u))},'l'],
 // GARY'S HANGING FROM A PARACHUTE...   circle
@@ -59,7 +59,7 @@ const SH=[
 // THE SHERIFF WALKS UP!
 [1190,(f,u)=>{FLDW([-1,0,1],11);const g=PARK();g.C.visible=g.seat.visible=false;EXH(f);const t=seg(f,1188,1236);SHF(f,lerp(-6.4,-1.2,t),lerp(2.6,1.4,t),lerp(PI/2+.1,PI/2-.25,t),{walk:t<1?f*.36:null,open:.9,brow:.4,turn:-.55,l:'hip',r:t<1?'down':'chin',mouth:0});COW(-6.75,-1.9,PI/2-.9,{f,turn:.3,open:.5});const k=io(u);C([lerp(-8.5,-3.4,k),lerp(2.2,2.4,k),lerp(10.6,9.4,k)],[lerp(-5.6,-1.1,k),1.3,-.4],54,lerp(-.03,.03,k))},'d'],
 // AND THE ENGINE IS STILL RUNNING!   the tail, the melting snow
-[1238,(f,u)=>{FLDW([5,0,-1.5],11);const g=PARK();g.C.visible=g.seat.visible=false;g.position.y=.50+.012*Math.sin(f*2.3);EXH(f,1.6);SHF(f,5.3,1.7,-.45,{open:1,brow:1,frown:1,mouth:.5,turn:-.35,l:'down',r:[.36,1.98,.02],tilt:-.10+.04*Math.sin(f*1.1),nod:.05});OR([4.9,1.25,0],[8.6,.4,.6],[7.4,-.25,.4],io(u),52,lerp(.04,-.03,u))},'l'],
+[1238,(f,u)=>{FLDW([5,0,-1.5],11);const g=PARK();g.C.visible=g.seat.visible=false;g.position.y=.50+.012*Math.sin(f*2.3);EXH(f,1.6);SHF(f,4.0,.9,.95,{open:1,brow:1,frown:1,mouth:.5,turn:-.35,l:'down',r:[.36,1.98,.02],tilt:-.10+.04*Math.sin(f*1.1),nod:.05});OR([5.3,1.25,-.6],[10.2,.30,.6],[9.6,-.10,.4],io(u),56,lerp(.04,-.03,u))},'l'],
 // HOW DO I TURN THIS THING OFF?!   head in the cockpit
 [1288,(f,u)=>{FLDW([-2,0,-1],8);const g=PARK();g.C.visible=g.seat.visible=false;const m=talk('H',f);SHF(f,-1.9,-2.98,.12,{open:1,brow:.8,frown:1,mouth:m,nod:.10-.08*m,gy:-.3,tilt:.10*Math.sin(f*.2),l:[-.42+.1*Math.sin(f*.9),1.02,.5],r:[.45,1.6+.12*Math.sin(f*.7),.35]},.42);const k=io(u);C([lerp(-4.6,-1.4,k),lerp(2.5,2.3,k),lerp(4.6,3.4,k)],[lerp(-2.1,-1.9,k),1.85,-2.6],48,lerp(.04,-.03,k))},'r'],
 // AND THE AIR BASE SAYS...   feet on the table
@@ -69,7 +69,7 @@ const SH=[
 // AND FORTY FIVE MINUTES!
 [1459,(f,u)=>{FLDW([-2,0,1],10);WAIT(f,.55+.45*seg(f,1459,1492));OR([-2.3,1.5,.9],[7.6,-.35,.3],[6.6,.3,.35],io(u),52,lerp(-.03,.03,u))},'r'],
 // (the engine coughs... and stops)
-[1494,(f,u)=>{FLDW([4,0,-1],10);const g=PARK();g.C.visible=g.seat.visible=false;const T=[1497,1503,1509];T.forEach((t,i)=>{const q=(f-t)/18;if(q>0&&q<1){for(let j=0;j<9;j++)spr(5.0+2.4*q+(h1(j,i)-.5)*q,.7+1.0*q+(h1(j,i+3)-.5)*q,-2+(h1(j,i+6)-.5)*q,.3+.9*q,i===2?[.5,.48,.46]:[1.1,1.08,1.05],.75*(1-q),j)}g.position.x+=.05*Math.exp(-Math.abs(f-t)*.6)});SHF(f,3.3,1.5,.75,{open:f>1510?1:.6,brow:f>1510?1:0,turn:-.35,l:'hip',r:'chin',mouth:f>1510?.35:0});OR([3.85,1.2,-.6],[9.8,.42,.5],[9.4,.08,.4],io(u),50,.03,add([4.3,1.2,-1],sh(f,T[2],.05)))},'l'],
+[1494,(f,u)=>{FLDW([4,0,-1],10);const g=PARK();g.C.visible=g.seat.visible=false;const T=[1497,1503,1509];T.forEach((t,i)=>{const q=(f-t)/18;if(q>0&&q<1){for(let j=0;j<9;j++)spr(5.5+2.8*q+(h1(j,i)-.5)*1.8*q,.7+1.2*q+(h1(j,i+3)-.5)*1.6*q,-2+(h1(j,i+6)-.5)*1.6*q,(.7+1.7*q)*(i===2?1.35:1),i===2?[.22,.20,.20]:[1.1,1.08,1.05],.75*(1-q),j)}g.position.x+=.05*Math.exp(-Math.abs(f-t)*.6)});SHF(f,3.3,1.5,.75,{open:f>1510?1:.6,brow:f>1510?1:0,turn:-.35,l:'hip',r:'chin',mouth:f>1510?.35:0});OR([3.85,1.2,-.6],[9.8,.42,.5],[9.4,.08,.4],io(u),50,.03,add([4.3,1.2,-1],sh(f,T[2],.05)))},'l'],
 // ONE SCRAPED BELLY!   under the jet
 [1518,(f,u)=>{REP([0,1,0],11);const g=JET('jt0',0,2.05,-1.2,PI,0,0);obj('jck',0,0,-1.2,[0,0,0],1.05);obj('bnd',-.9,1.86,-.54,[PI/2-.35,.15,0],.85);const h=1535;put('m1',-2.5,0,.6,PI/2-.2,{f:9,open:1,brow:.6,turn:-.4,nod:-.05,l:'hip',r:'chin'});put('m2',.95,0,.6,-PI/2+.2,{f:20,open:.9,brow:.4,turn:.4,l:'hip',r:[.36,1.5,.45]});const k=io(u);C([lerp(-3.6,.6,k),lerp(1.2,1.6,k),lerp(9.0,8.4,k)],[lerp(-1.1,-.75,k),1.6,-.6],52,lerp(-.04,.04,k))},'d'],
 // THEY FIX IT!   bang bang

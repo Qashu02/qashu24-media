@@ -46,8 +46,8 @@ const CHK=(t,x,y,z,s=2.6)=>{if(t<0||t>1.6)return;deb.forEach((m,i)=>{const a=i*2
 // the long slide: heading -x, round the rocks, stops at x=0
 const SL0=@14e+2,SL1=@15e-4,SLX=t=>50*Math.pow(1-t,2.1),SLZ=x=>-2-5.6*Math.exp(-Math.pow((x-8.8)/5.2,2));
 const SLIDE=(f)=>{const t=clamp((f-SL0)/(SL1-SL0)),x=SLX(t),z=SLZ(x),dz=(SLZ(x+.2)-SLZ(x))/.2,k=1-t;const g=JET('jt0',x,.50+.05*Math.sin(f*1.7)*k,z,PI+Math.atan(-dz)*-1*-1,0,.05*Math.sin(f*.9)*k);if(t<1&&t>0)SPR(f,x+3.4,.1,z,1,Math.min(1,k*2.2),.7+.6*k);return[x,z,t,g]};
-const PARK=()=>JET('jt0',0,.50,-2,PI,0,0);
-const EXH=(f,k=1)=>{for(let i=0;i<12;i++){const q=((i/12+f*.05)%1);spr(5.2+5.5*q,.62+.25*Math.sin(i*2+f*.2)*q+.5*q*q,-2+.4*Math.cos(i*1.7)*q,.25+1.0*q,[.50,.45,.42],.50*(1-q)*k*clamp(q*8),i)}for(let i=0;i<5;i++){const q=((i/5+f*.09)%1);spr(4.7+.9*q,.56,-2,.45*(1-.6*q),[2.4,1.3,.5],.6*(1-q),i)}};
+const PARK=()=>{ST.fld.near.visible=false;ST.fld.far.visible=true;return JET('jt0',0,.50,-2,PI,0,0)};
+const EXH=(f,k=1)=>{for(let i=0;i<20;i++){const q=((i/20+f*.055)%1);spr(5.9+7.5*q,.70+.35*Math.sin(i*2+f*.2)*q+.9*q*q,-2+.7*Math.cos(i*1.7)*q,.45+1.7*q,L3([.42,.38,.36],[.80,.80,.82],q),.62*(1-q)*Math.min(1.3,k)*clamp(q*9),i)}for(let i=0;i<9;i++){const q=((i/9+f*.13)%1);spr(5.25+1.9*q,.62,-1.95,.78*(1-.62*q),q<.4?[3.0,1.5,.35]:[2.6,.75,.12],.95*(1-q*.8),i+f)}for(let i=0;i<14;i++){const q=((i/14+f*.07)%1);spr(5.6+6*q,.06+.55*Math.sin(q*PI)*h1(i,3),-2+(h1(i,2)-.5)*2.6*q,.10+.30*q,[1.35,1.38,1.42],.8*(1-q)*clamp(q*8),i)}};
 const WNDU=(f,x,y,z)=>{for(let i=0;i<18;i++){const q=((h1(i,1)+f*.06*(1+h1(i,2)))%1);spr(x+(h1(i,3)-.5)*14,y-9+20*q,z+(h1(i,4)-.5)*8,.16+.25*h1(i,5),[1.4,1.4,1.4],.5*Math.sin(q*PI),0)}};
 // Gary under the parachute
 const GCH=(f,Y,p,ry=0)=>{const s=.10*Math.sin(f*.07);const g=obj('cht',0,Y+1.62,0,[.04*Math.sin(f*.09),ry,s],1);put('gar',.0-1.5*s*0,Y,0,ry,{f:9,l:[-.44,2.0,.05],r:[.44,2.0,.05],...p});ch.gar.rotation.set(0,ry,s*.6);ch.gar.children[2].rotation.x=-.25+.15*Math.sin(f*.12);ch.gar.children[3].rotation.x=-.1+.15*Math.sin(f*.12+1);ch.gar.updateMatrixWorld()};

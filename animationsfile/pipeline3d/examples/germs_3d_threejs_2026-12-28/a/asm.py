@@ -1,0 +1,38 @@
+import sys;sys.path.insert(0,'/home/claude/work/common')
+from asmlib import build
+T=1.3;n=lambda c,gap=.08,g=1.03:('N','n',None,None,T,gap,c,g)
+L=[
+n('THIS DOCTOR... IS ABOUT TO DRINK A CUP OF GERMS!',.02),#0
+n('ON PURPOSE!',.05),#1
+n('AND HIS WIFE... HAS NO IDEA!',.08),#2
+n('FOR YEARS EVERYBODY SAYS ULCERS COME FROM STRESS!',.75),#3
+n('RELAX!',.06),#4
+n('CALM DOWN!',.05),#5
+n('BUT A YOUNG AUSTRALIAN DOCTOR, BARRY MARSHALL, SAYS...',.12),#6
+n('NOPE!',.05),#7
+n("IT'S A GERM!",.06),#8
+('E','e',None,None,1,.2,'HAHAHAHA! A GERM?!',1.1),#9
+n('THE EXPERTS LAUGH!',.12),#10
+n("HE NEEDS PROOF... AND HE CAN'T GET IT!",.1),#11
+n('SO IN 1984 HE PICKS A TEST PATIENT!',.15),#12
+n('HIMSELF!',.1),#13
+n('HE STIRS THE GERMS INTO A CLOUDY SOUP...',.3),#14
+n('AND DOWN IT GOES!',.06),#15
+('M','m',None,None,1,1.35,'WOOHOO! NEW HOUSE!',1.1),#16
+n('DAY ONE! FINE!',.45),#17
+n('DAY THREE! FINE!',.12),#18
+n('DAY FIVE...',.15),#19
+n('NOT FINE!',1.05),#20
+n('DAY TEN! THEY LOOK INSIDE!',.3),#21
+n('AND THE GERMS ARE EVERYWHERE!',.1),#22
+n('EXACTLY THE PROOF HE NEEDED!',.1),#23
+n("THERE'S ONE TINY PROBLEM!",.25),#24
+n('NOW HE HAS TO TELL HIS WIFE!',.08),#25
+n('AND SHE GIVES HIM... TILL THE WEEKEND!',1.0),#26
+n('SO HE TAKES THE PILLS!',.25),#27
+('M','m',None,None,1,.25,'UH OH...',1.1),#28
+n('AND HE WAS RIGHT!',.9),#29
+n('TODAY PILLS CAN CURE MOST OF THOSE ULCERS!',.08),#30
+n('AND IN 2005... THE MAN THEY LAUGHED AT WINS THE NOBEL PRIZE!',.12),#31
+('E','e',None,None,1,1.5,'...NO, THANK YOU!',1.1)]#32
+build(L,{'n':.98,'e':1,'m':1.35},1.1,('1984','2005...'))

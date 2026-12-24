@@ -16,8 +16,8 @@ def ground(c):
     c.drawPath(bay, P(Color=C(236, 214, 170), Style=ST, StrokeWidth=28)); c.drawPath(bay, P(Color=C(136, 176, 194)))
     for _ in range(60): x, y = float(g.uniform(-600, 640)), float(g.uniform(1560, 2080)); c.drawLine(x, y, x + 50, y, P(Color=C(226, 238, 240, 170), Style=ST, StrokeWidth=5, StrokeCap=RC))
     c.restore(); road(c, [(-60, OP + 420), (60, OP + 700), (-40, -500), (0, -260), (0, 260), (60, 700), (0, 1300)], 92); road(c, [(-1500, OP + 330), (-600, OP + 300), (500, OP + 300), (1250, OP + 420)], 74); road(c, [(-1600, HQ + 330), (-500, HQ + 300), (600, HQ + 300), (2300, HQ + 420)], 88); road(c, [(-1300, 1290), (0, 1300), (1300, 1330)], 80)
-    lane(c, [(700, 300), (760, -300)]); lane(c, [(-800, 300), (-760, 900)]); blocks(c, 4, 110, (-1300, 380, 1500, 1200), [(196, 120, 84), (214, 178, 128), (190, 170, 140)], [(-160, 0, 160, 1300), (-560, 240, 560, 420)])
-    serif(c, "OPANA HILL", -330, OP + 440, 40); serif(c, "FORT SHAFTER", -330, HQ + 430, 36); serif(c, "PEARL HARBOR", 0, 2230, 62, (60, 86, 104)); serif(c, "PACIFIC OCEAN", 300, -3150, 130, (70, 92, 104)); serif(c, "OAHU", -1100, -900, 130)
+    blocks(c, 4, 110, (-1300, 380, 1500, 1200), [(196, 120, 84), (214, 178, 128), (190, 170, 140)], [(-160, 0, 160, 1300), (-560, 240, 560, 420)])
+    serif(c, "FORT SHAFTER", -330, HQ + 430, 36); serif(c, "PEARL HARBOR", 0, 2230, 62, (60, 86, 104)); serif(c, "PACIFIC OCEAN", 300, -3150, 130, (70, 92, 104)); serif(c, "OAHU", -1100, -900, 130)
 at = lambda cy, y: -cy + y
 SOL = [((150, 140, 96), (112, 104, 70)), ((132, 126, 88), (98, 92, 64))]
 def gi(i, arm=None, fc=1, t=0, hat="cap", bob=.0, extra=None): a, b = SOL[i % 2]; return lambda c: person(c, 0, 0, 88, a, 1.0, fc, hat, arm, t, i, legs=b, hatc=(92, 88, 60), bob=bob, extra=extra)
@@ -25,11 +25,14 @@ def hut(col, sign=None, win=2): return front_face(col, sign, win)
 def opana(t):
     a, z = V1[0] - .3, V1[1] + .1; f = lambda d: pop(t, a + d, z); hot = .5 + .5 * math.sin(t * 15) if t > t_["biggest"] - .1 else 0; big = t > t_["biggest"] - .1; it = []; Y = lambda y: at(OP, y); g = ease((t - t_["biggest"] + .1) / .5)
     it += [Cut(x, Y(y), 170, 210, palm, f=f(.05 + i * .05)) for i, (x, y) in enumerate(((-460, 330), (430, 380), (-250, 420), (520, 40)))]
-    it.append(Cut(-190, Y(170), 240, 380, mast(t, hot), f=f(0))); it.append(Box(-430, Y(20), 180, 100, 80, hut((112, 124, 90), None, 2), (150, 160, 124), (84, 94, 66), f(.12))); it.append(Cut(-420, Y(-330), 220, 110, truck(t), f=f(.4)))
+    it.append(Cut(-190, Y(170), 240, 380, mast(t, hot), f=f(0))); it.append(Box(-430, Y(20), 180, 100, 80, hut((112, 124, 90), None, 2), (150, 160, 124), (84, 94, 66), f(.12))); it.append(Cut(lerp(-760, 760, clamp((t - V1[0]) / 6)), Y(-330), 220, 110, truck(t), f=f(.4)))
     it.append(Cut(210, Y(40), 340, 420, scope(t, [(.3, -.42, .06 + .13 * g, 1)] + ([(.16, -.5, .1 * g, 1), (.44, -.36, .1 * g, 1)] if big else []), "7:02" if t > t_["at702"] - .05 else "RADAR", 140), f=f(.18), key=Y(41)))
     for i, x in enumerate((20, 420)): it.append(Cut(x, Y(-110 - i * 50), 160, 210, gi(i, (-50 + 26 * math.sin(t * 13 + i)) if big else (-15 if i == 0 else None), 1 if i == 0 else -1, t if big else 0, bob=.08 if big else 0), f=f(.26 + i * .08)))
     return it
-def cup(c, s): cut(c, [(rect(s * .72, -s * 1.42, s * .98, -s * 1.12, s * .04), (250, 248, 240))], s * .08)
+def cup(c, s):
+    cut(c, [(rect(s * .72, -s * 1.44, s * .98, -s * 1.14, s * .05), (190, 66, 52))], s * .07); c.drawArc(R4(s * .92, -s * 1.4, s * 1.1, -s * 1.2), -90, 180, False, P(Color=C(190, 66, 52), Style=ST, StrokeWidth=s * .05))
+    for i in range(3): q = (T_[0] * .8 + i / 3) % 1; c.drawCircle(s * (.78 + i * .06), -s * (1.5 + .35 * q), s * (.05 + .05 * q), P(Color=C(255, 255, 255, 170 * (1 - q))))
+T_ = [0]
 def center(t, wi=False):
     a, z = (V4[0] - .2, V4[1] + .1) if wi else (V2[0] - .3, V2[1] + .1); f = lambda d: pop(t, a + d, z); it = []; Y = lambda y: at(HQ, y)
     it += [Cut(x, Y(y), 170, 210, palm, f=f(.04 + i * .05)) for i, (x, y) in enumerate(((-560, 200), (560, 240), (520, -160)))]
@@ -37,7 +40,11 @@ def center(t, wi=False):
     for i, x in enumerate((-400, -180)): it.append(Box(x, Y(0), 170, 70, 70, desk, (190, 160, 116), (120, 96, 66), f(.1 + i * .05)))
     if not wi:
         if t > t_["staff"] - .3: it.append(Cut(-290, Y(-140), 330, 200, sign(["GONE TO", "BREAKFAST"], (190, 66, 52), 290), f=pop(t, t_["breakfast"] - .25, z)))
-        it.append(Box(230, Y(-30), 230, 80, 90, desk, (190, 160, 116), (120, 96, 66), f(.2))); it.append(Cut(290, Y(-10), 190, 170, lambda c: (c.translate(0, -80), phone(c, 0, 0, 60, t - t_["call"], 1.0, ringing=t < t_["dont"] - .2)), f=f(.26), shadow=.4, key=Y(-31)))
+        it.append(Box(230, Y(-30), 230, 80, 90, desk, (190, 160, 116), (120, 96, 66), f(.2))); it.append(Cut(290, Y(-10), 190, 170, lambda c: (c.translate(0, -80), phone(c, 0, 0, 60, t - t_["call"], 1.0, ringing=t < t_["call"] + .35)), f=f(.26), shadow=.4, key=Y(-31)))
+        for k_, (key, tag, dx) in enumerate((("tyler", "NEW", 250), ("untr", "UNTRAINED", 285))):
+            t0 = t_["tyler"] + .05 + k_ * .5; it.append(Cut(dx, Y(-215 - k_ * 105), 260, 130, label(tag, ((60, 110, 160), (190, 66, 52))[k_]), f=pop(t, t0, t_["dont"] - .1)))
+        if t > t_["bombers"] - 1.3:
+            for i in range(3): u = clamp((t - t_["bombers"] + 1.3) / 2.6); it.append(Fly(560 - u * 900 + i * 130, Y(60 - i * 70), 300 + 12 * math.sin(t * 4 + i), 200, topplane(120, "bomber", (150, 160, 140), "us", t), f=clamp((t - t_["bombers"] + 1.3) / .2) * (1 - ease((t - t_["dont"] - .1) / .2)), ang=180))
         it.append(Cut(70, Y(-170), 200, 250, lambda c: person(c, 0, 0, 100, (150, 140, 96), 1.0, 1, "cap", 0 if t > t_["dont"] - .2 else None, t, 0, legs=(112, 104, 70), hatc=(92, 88, 60), extra=cup if t > t_["dont"] - .2 else None), f=pop(t, t_["call"] + .1, z)))
     else:
         it.append(Cut(230, Y(-60), 210, 170, siren(t), f=f(.1))); it += [Cut(x + 30 * math.sin(t * 6 + i * 2), Y(y), 170, 230, gi(i, -50 + 30 * math.sin(t * 15 + i), 1 if i % 2 else -1, t, ("cap", "none")[i % 2], .12), f=f(.12 + i * .06)) for i, (x, y) in enumerate(((-420, -150), (-230, -260), (20, -160), (380, -230), (-60, -420)))]
@@ -53,7 +60,7 @@ def expect(t):
     a, z = V5[0] - .3, V5[1] + .1; f = lambda d: pop(t, a + d, z); it = []; Y = lambda y: at(OP, y); g = t > t_["good"] - .3; fz = pop(t, V5[0] - .1, z)
     it += [Cut(x, Y(y), 170, 210, palm, f=f(.03 + i * .04)) for i, (x, y) in enumerate(((-470, 330), (450, 380), (-250, 430)))]; it.append(Cut(-370, Y(190), 240, 380, mast(t, 0), f=f(0)))
     def big(c):
-        scope(t, [] if g or t > t_["giant"] - .1 else [(.25, -.35, .06, 1)], "GOOD NEWS?" if g else "WHAT IS IT?", 210)(c)
+        scope(t, [] if g or t > t_["giant"] - .1 else [(.25 + .1 * math.sin(t * 2), -.35 + .12 * math.sin(t * 3), .06 + .02 * math.sin(t * 9), 1)], "GOOD NEWS?" if g else "WHAT IS IT?", 210)(c)
         e = clamp(upop(t - t_["giant"] + .1), 0, 1.12)
         if e > 0: c.save(); c.translate(0, -300); c.scale(e, e); c.drawCircle(0, 0, 118, P(Color=C(90, 255, 140, 120), MaskFilter=blurp(20))); c.drawCircle(0, 0, 100, P(Color=C(206, 255, 214))); draw_face(c, 0, 0, 120, "happy" if g else "smug", t, 0.0); c.restore()
     it.append(Cut(90, Y(60), 520, 600, big, f=f(.08))); it.append(Cut(-190, Y(-230), 170, 230, gi(0, -30 if g else None, 1, t if g else 0, bob=.06), f=f(.2))); it.append(Cut(370, Y(-250), 170, 230, gi(1, -30 if g else None, -1, t if g else 0, bob=.06), f=f(.26)))
@@ -63,11 +70,12 @@ def resort(t):
     it += [Cut(x, Y(y), 170, 210, palm, f=f(.03 + i * .04)) for i, (x, y) in enumerate(((-520, 300), (500, 330), (-230, 420), (280, 440), (-450, -260)))]
     it.append(Box(-150, Y(210), 480, 260, 120, glass((240, 226, 204), 9, 4, (150, 214, 226)), (222, 120, 90), (214, 196, 170), f(0))); it.append(Cut(-150, Y(215), 420, 460, lambda c: (c.translate(0, -250), label("BEACH RESORT", (40, 130, 150))(c)), f=f(.14), shadow=0, key=Y(209)))
     it.append(Box(350, Y(120), 240, 130, 110, front_face((176, 170, 160), "LOADING DOCK", 3), (200, 196, 188), (136, 130, 122), f(.12))); it += [Cut(x, Y(y), 100, 80, box_(), f=pop(t, t_["dock"] - .5 + i * .1)) for i, (x, y) in enumerate(((250, 60), (330, 50), (440, 40)))]
-    it.append(Cut(130, Y(-150), 330, 230, sign(["1941 RADAR", "STOOD HERE"], (134, 104, 52), 300), f=pop(t, t_["plaque"] - .1)))
+    it.append(Cut(130, Y(-150), 330, 230, sign(["1941 RADAR", "PLAQUE"], (134, 104, 52), 300), f=pop(t, t_["plaque"] - .1)))
     def lounger(c): cut(c, [(rect(-4, -190, 4, 0), (230, 226, 214)), (poly([(-96, -160), (0, -226), (96, -160)]), (222, 74, 62))], 8); cut(c, [(poly([(-34, -170), (0, -224), (34, -170)]), (250, 246, 236))], 0.1)
     it.append(Cut(-330, Y(-110), 230, 240, lounger, f=f(.24))); it.append(Cut(-240, Y(-190), 170, 220, lambda c: person(c, 0, 0, 84, (240, 170, 70), 1.0, 1, "lady", -20, t, 0, legs=(240, 200, 160), bob=.03), f=f(.3)))
     return it
 def items(t, side):
+    T_[0] = t
     if side != "back": return []
     if t < V1[1] + .4: return opana(t)
     if t < V2[1] + .4: return center(t)
@@ -85,14 +93,14 @@ def mapitems(t):
     if t < HK[1]:
         u = clamp((t + .1) / 5.6)
         for i in range(7): r = (i + 1) // 2; sg = -1 if i % 2 else 1; it.append(Fly(HI[0] - 20 + sg * r * 116, -HI[1] + 700 - u * 520 + r * 80, 90, 100, topplane(74, t=t), f=clamp((t + .3 - r * .1) / .2), ang=90))
-        it.append(Cut(HI[0] + 190, -HI[1] - 120, 300, 330, lambda c: (c.translate(0, -150), clockface(c, 0, 0, 120, 7, 2 + 53 * 0, 1.0)), f=pop(t, t_["n53"] - .15, HK[1] - .3)))
+        it.append(Cut(HI[0] + 250, -HI[1] - 60, 300, 330, lambda c: (c.translate(0, -150), clockface(c, 0, 0, 120, 7, 2 + 53 * ease((t - t_["n53"] + .1) / 1.6), 1.0)), f=pop(t, t_["n53"] - .15, HK[1] - .3)))
     return it
 def ROUTES(c, t, al): pass
 def over(c, t, cam, j):
     if V2[0] < t < V2[1] and t > t_["dont"] - .1: x, y, _ = cam.pt(v3(90, at(HQ, -170), 262)); bubble(c, x, y, W * .5, ["DON'T WORRY", "ABOUT IT."], clamp(upop(t - t_["dont"] + .1), 0, 1.1), 1)
 def hud(c, t):
     if t_["l4"] - .05 < t < t_["planes"] - .1:
-        ks = [(t_["c53"], 53), (t_["c40"], 40), (t_["c20"], 20), (t_["planes"] - .16, 0)]; v = 53; e = 1
+        ks = [(t_["c53"], 53), (t_["c40"], 40), (t_["c20"], 20), (t_["planes"] + 99, 0)]; v = 53; e = 1
         for a, n in ks:
             if t >= a - .05: v, e = n, t - a + .05
         board(c, [("MINUTES LEFT", v, True, e)], .13, 132, (240, 80, 60) if v < 40 else GOLD)
@@ -106,6 +114,6 @@ CAMZ = [(-.01, HI[0] - 40, HI[1] - 330, 2150, -6, 58, 0), (t_["told"], HI[0] + 4
 WASHES = [WI]
 HUD = [("53 MINUTES EARLY", t_["n53"] - .1, t_["told"] - .15, .13, 118, INK, GOLD), ("PEARL HARBOR, 1941", .15, t_["n53"] - .1, .13, 108, WH, RED), ("\"DON'T WORRY\"", t_["told"] - .15, t_["l2"] - .02, .13, 126, WH, RED), ("7 DECEMBER 1941", t_["l2"] + .1, t_["at702"] - .15, .13, 112, INK, GOLD), ("7:02 AM: A BIG BLIP", t_["at702"] - .15, V1[1] + .1, .13, 122, WH, RED),
        ("CALLING HEADQUARTERS", t_["l3"] + .15, t_["breakfast"] - .2, .13, 96, INK, GOLD), ("AT BREAKFAST!", t_["breakfast"] - .2, t_["call"] - .05, .13, 124, WH, RED), ("LIEUTENANT KERMIT TYLER", t_["call"] - .05, t_["dont"] - .1, .13, 86, INK, GOLD), ("THE IGNORED BLIP", t_["dont"] - .1, t_["l4"] - .05, .13, 112, WH, RED),
-       ("183 PLANES", t_["planes"] - .1, V3[1], .13, 140, WH, RED), ("WE SEE WHAT WE EXPECT", t_["l6"] + .1, t_["good"] - .1, .13, 92, INK, GOLD), ("\"GOOD NEWS!\"", t_["good"] - .1, V5[1] + .1, .13, 124, WH, (40, 120, 60)), ("AMERICA AT WAR", t_["l7"] + .1, t_["plaque"] - .4, .13, 116, WH, RED), ("THE RADAR TODAY", t_["plaque"] - .35, t_["dock"] - .1, .13, 108, INK, GOLD)]
+       ("183 PLANES", t_["planes"] - .1, V3[1], .13, 140, WH, RED), ("WE SEE WHAT WE EXPECT", t_["l6"] + .1, t_["good"] - .1, .13, 92, INK, GOLD), ("\"GOOD NEWS!\"", t_["good"] - .1, V5[1] + .1, .13, 124, WH, (40, 120, 60)), ("AMERICA AT WAR", t_["l7"] + .1, t_["plaque"] - .4, .13, 116, WH, RED), ("THE PLAQUE TODAY", t_["plaque"] - .35, t_["dock"] - .1, .13, 108, INK, GOLD)]
 STAMPS = [("WHAT IF?", WI[0], WI[1], .13, 160, WH, -6), ("ONE MISTAKE", t_["dock"] - .1, 999, .12, 130, GOLD, 4)]
 runzoom(globals())

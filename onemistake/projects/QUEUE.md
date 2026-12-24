@@ -14,5 +14,5 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | d06_tonkin | Torpedoes Nobody Saw | missing | | | |
 | moon_attacks_full | The Moon Attacks | done | done | done | APPROVED, published 2026-12-24 |
 | d08_kokura | Saved By Clouds | missing | | | |
-| d09_norad | Missiles From Nowhere | missing | | | |
-| d10_ablearcher | The Pretend War | missing | | | |
+| d09_norad | Missiles From Nowhere | missing | done + sfx (dummy clock) | | |
+| d10_ablearcher | The Pretend War | missing | done (dummy clock), sfx to write | | |

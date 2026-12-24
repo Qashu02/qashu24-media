@@ -205,3 +205,19 @@ def bigguy(t, arm=None, fc=1, s=128, col=(150, 110, 70)):
     def fn(c):
         person(c, 0, 0, s, col, 1.0, fc, "none", arm, t, 0, legs=(74, 66, 58), bob=.02); c.save(); c.scale(fc, 1); y = -s * 1.7; h = skia.Path(); h.addArc(R4(-s * .37, y - s * .38, s * .37, y + s * .4), 95, 265); c.drawPath(h, P(Color=C(120, 86, 54), Style=ST, StrokeWidth=s * .17)); c.drawPath(h, P(Color=C(240, 228, 204), Style=ST, StrokeWidth=s * .07)); c.drawPath(poly([(-s * .16, y + s * .06), (s * .3, y + s * .04), (s * .24, y + s * .4), (s * .04, y + s * .5), (-s * .12, y + s * .3)]), P(Color=C(96, 60, 36))); c.restore()
     return fn
+
+def tank(t, col=(112, 122, 90), fc=1, mark=None):
+    def fn(c): c.scale(fc, 1); cut(c, [(rect(-100, -36, 100, 0, 18), (70, 76, 60)), (poly([(-110, -62), (96, -62), (112, -34), (-104, -34)]), col), (poly([(-52, -100), (34, -100), (52, -62), (-62, -62)]), tuple(v * .9 for v in col)), (rect(40, -88, 150, -77, 4), tuple(v * .8 for v in col))], 9); [c.drawCircle(-78 + i * 39, -18, 14, P(Color=C(46, 50, 42))) for i in range(5)]; mark and c.drawPath(star(-10, -80, 13), P(Color=C(*mark)))
+    return fn
+def tent(col=(150, 146, 104), sign_=None): 
+    def fn(c): cut(c, [(poly([(-150, 0), (0, -170), (150, 0)]), col), (poly([(-40, 0), (0, -110), (40, 0)]), (70, 66, 48))], 11); sign_ and txt(c, sign_, 0, -128, 26, (250, 246, 226))
+    return fn
+def parkedjet(col=(170, 176, 184), mark="su", fc=1):
+    """fighter-bomber seen from the side on its wheels"""
+    def fn(c): c.scale(fc, 1); cut(c, [(poly([(-150, -58), (-176, -132), (-140, -132), (-96, -66)]), tuple(v * .85 for v in col)), (poly([(-156, -62), (90, -72), (176, -44), (90, -30), (-150, -36)]), col), (poly([(30, -70), (56, -96), (92, -92), (108, -62)]), (150, 196, 214)), (poly([(-60, -44), (30, -44), (-30, -26), (-96, -26)]), tuple(v * .8 for v in col)), (circ(110, -12, 12), (40, 40, 44)), (circ(-70, -12, 12), (40, 40, 44)), (oval(-50, -28, 40, -12), (230, 226, 214))], 9); roundel(c, -118, -104, 13, mark)
+    return fn
+def dayboard(n, tot=5):
+    def fn(c):
+        cut(c, [(rect(-120, -60, -108, 0), (110, 80, 56)), (rect(108, -60, 120, 0), (110, 80, 56)), (rect(-190, -180, 190, -50, 10), (246, 238, 214))], 10); txt(c, "DAY", 0, -156, 34, (120, 50, 40))
+        for i in range(tot): x = -140 + i * 70; c.drawRoundRect(R4(x - 28, -132, x + 28, -66), 8, 8, P(Color=C(*((70, 160, 96) if i < n else (214, 204, 178))))); txt(c, str(i + 1), x, -100, 46, (255, 255, 255) if i < n else (150, 140, 116))
+    return fn

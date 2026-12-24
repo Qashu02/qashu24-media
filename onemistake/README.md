@@ -7,6 +7,14 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **10-DAY PLAN + QA AGENT (owner rule 2026-12-24, newest):** topics 2026-12-25 to 2027-01-03 are fixed in
+  `onemistake/plan_10_days/SCRIPTS.md`: take the row for today's Pakistan date (or the next row not done), use its
+  checked script, title, description, tags and "Never say" list; do NOT research another topic. Record with Puck (split the
+  script into 7-8 TTS segments; fallback model see NOTE 2026-12-24). Schedule at 18:17 PKT on YouTube (private + publish_at
+  13:17 UTC) and Instagram + TikTok via Publer, exactly like the PUBLISH section of the old READY.md (kept in
+  `projects/maine_project.tar.gz` history: Buffer upload_asset -> Publer upload_media -> ONE create_post). Mark the row
+  "done + link" in SCRIPTS.md. Every video passes the SEPARATE QA AGENT gate in `onemistake/qa/QA_CHECKLIST.md`
+  ("APPROVED FOR RENDER" before the full render, "APPROVED FOR UPLOAD" before any upload).
 - **PREPARED VIDEO FIRST (2026-12-22):** if `onemistake/next/READY.md` exists, today's video is that prepared
   project: follow READY.md instead of researching a new topic, publish it, then `git rm -r onemistake/next` in the
   same commit as the log line.

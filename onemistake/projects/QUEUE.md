@@ -7,9 +7,9 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | slug | title | voice | scene | render | QA agent |
 |---|---|---|---|---|---|
 | day01_sarajevo_40s | One Wrong Turn | done | done, OLD look (owner found it long) | done | not re-approved; rebuild in the new look last |
-| d02_berlin | One Careless Answer | missing | | | |
-| d03_pearl | The Ignored Blip | done | done | running | |
-| d04_u2 | Blinded By Aurora | missing | | | |
+| d02_berlin | One Careless Answer | missing | done + sfx (built on the dummy clock) | | |
+| d03_pearl | The Ignored Blip | done | done | done | in review |
+| d04_u2 | Blinded By Aurora | missing | done + sfx (dummy clock) | | |
 | d05_kal007 | One Wrong Setting | missing | | | |
 | d06_tonkin | Torpedoes Nobody Saw | missing | | | |
 | moon_attacks_full | The Moon Attacks | done | done | done | APPROVED, published 2026-12-24 |

@@ -143,3 +143,65 @@ def mast(t, hot=0):
     return fn
 def warship(t, s=110, flag="us", ph=0): return lambda c: (c.rotate(2 * math.sin(t * 2 + ph)), ship(c, 0, 0, s, 1.0, 0, flag))
 def box_(col=(190, 146, 96)): return lambda c: (cut(c, [(rect(-34, -56, 34, 0, 3), col)], 7), c.drawLine(-34, -28, 34, -28, P(Color=C(130, 96, 60), Style=ST, StrokeWidth=4)))
+
+def tvset(draw=None, w=230, col=(134, 92, 60)):
+    """old TV on legs; draw(c, w, h) paints the screen around its centre"""
+    h = w * .72
+    def fn(c):
+        cut(c, [(poly([(-w * .32, 0), (-w * .24, 0), (-w * .2, -w * .2), (-w * .3, -w * .2)]), (70, 54, 44)), (poly([(w * .24, 0), (w * .32, 0), (w * .3, -w * .2), (w * .2, -w * .2)]), (70, 54, 44)), (rect(-w / 2, -w * .16 - h, w / 2, -w * .16, 14), col)], 10); r = R4(-w * .43, -w * .16 - h * .9, w * .26, -w * .16 - h * .1); c.drawRoundRect(r, 14, 14, P(Color=C(206, 226, 230)))
+        for i in range(3): c.drawCircle(w * .38, -w * .16 - h * (.75 - i * .22), w * .035, P(Color=C(240, 220, 170)))
+        if draw: c.save(); c.clipRect(r); c.translate(r.centerX(), r.centerY()); draw(c, r.width(), r.height()); c.restore()
+    return fn
+def tvcam(fc=1):
+    def fn(c): c.scale(fc, 1); cut(c, [(poly([(-5, -90), (5, -90), (40, 0), (30, 0)]), (60, 62, 68)), (poly([(-5, -90), (5, -90), (-30, 0), (-40, 0)]), (60, 62, 68)), (rect(-46, -150, 34, -88, 6), (76, 82, 92)), (poly([(34, -134), (66, -146), (66, -92), (34, -104)]), (50, 54, 62))], 8); c.drawCircle(-28, -138, 6, P(Color=C(255, 60, 50)))
+    return fn
+def mics(c): [cut(c, [(rect(x - 3, -54, x + 3, 0), (70, 72, 78)), (oval(x - 9, -82, x + 9, -50), col)], 6) for x, col in ((-26, (40, 42, 48)), (0, (190, 60, 50)), (26, (50, 90, 140)))]
+def wallseg(w=150, h=150, graffiti=0):
+    """concrete border wall panel"""
+    def fn(c):
+        cut(c, [(rect(-w / 2, -h, w / 2, 0), (206, 204, 196)), (rect(-w / 2 - 4, -h - 14, w / 2 + 4, -h + 8, 8), (184, 182, 174))], 7); [c.drawLine(-w / 2 + i * w / 2, -h, -w / 2 + i * w / 2, 0, P(Color=C(150, 148, 140), Style=ST, StrokeWidth=3)) for i in (0, 1, 2)]
+        if graffiti: g = np.random.default_rng(graffiti); [c.drawCircle(float(g.uniform(-w * .38, w * .38)), float(g.uniform(-h * .85, -h * .2)), float(g.uniform(8, 24)), P(Color=C(*[(230, 80, 70), (60, 140, 190), (250, 200, 60), (90, 170, 100)][int(g.integers(4))]), Style=ST, StrokeWidth=7)) for _ in range(6)]
+    return fn
+def tower(c): cut(c, [(rect(-26, -230, 26, 0), (196, 194, 186)), (rect(-52, -310, 52, -226, 4), (214, 212, 204)), (rect(-60, -326, 60, -306, 3), (120, 118, 112))], 9); c.drawRect(R4(-44, -294, 44, -256), P(Color=C(70, 90, 110)))
+def barrier(u, w=300):
+    """red-white pole, u = 0 closed .. 1 up"""
+    def fn(c):
+        cut(c, [(rect(-w / 2 - 22, -84, -w / 2 + 14, 0, 4), (90, 94, 102))], 8); c.save(); c.translate(-w / 2, -66); c.rotate(-78 * u); cut(c, [(rect(0, -9, w, 9, 6), (250, 250, 246))], 8); [c.drawRect(R4(16 + i * 48, -9, 40 + i * 48, 9), P(Color=C(*RED))) for i in range(int((w - 20) / 48))]; c.restore()
+    return fn
+def hammerman(t, col, ph=0, fc=1): return lambda c: person(c, 0, 0, 86, col, 1.0, fc, "hair", -30 + 42 * math.sin(t * 9 + ph), t, ph, extra=lambda c, s: (c.save(), c.translate(s * .78, -s * 1.27 + s * .42 * math.sin(math.radians(-30 + 42 * math.sin(t * 9 + ph)))), cut(c, [(rect(-3, -s * .34, 3, s * .05), (150, 110, 70)), (rect(-s * .15, -s * .44, s * .15, -s * .28, 3), (80, 84, 92))], s * .06), c.restore()))
+def woodpecker(t, ph=0):
+    def fn(c): c.save(); c.translate(0, -8); c.rotate(14 * max(0, math.sin(t * 22 + ph))); cut(c, [(poly([(-46, -14), (-14, -34), (-10, -16)]), (40, 40, 44)), (oval(-26, -52, 22, -8), (46, 48, 54)), (circ(18, -58, 17), (240, 236, 226)), (poly([(4, -70), (18, -84), (34, -66)]), (214, 50, 40)), (poly([(32, -60), (64, -54), (32, -50)]), (120, 110, 90))], 7); c.drawCircle(22, -60, 3.6, P(Color=C(20, 20, 20))); [c.drawCircle(-10 + i * 9, -28, 3, P(Color=C(240, 240, 236))) for i in range(3)]; c.restore()
+    return fn
+CIV = [(190, 70, 60), (70, 106, 150), (96, 126, 86), (214, 150, 60), (120, 90, 140), (70, 120, 126), (150, 100, 70), (200, 120, 130)]
+def civ(i, t, arm=None, fc=1, bob=.05, s=84): return lambda c: person(c, 0, 0, s, CIV[i % 8], 1.0, fc, ("hair", "bowler", "none", "lady", "hair", "cap")[i % 6], arm, t, i * 1.3, hatc=((96, 66, 44), (50, 46, 44), (0, 0, 0), (0, 0, 0), (220, 180, 90), (60, 70, 90))[i % 6], bob=bob)
+def town(c, seed=5, n=700, name=None, step=430, col=(226, 206, 164), cols=None, keep=()):
+    """paper town: base, streets, blocks"""
+    c.drawRect(R4(-5200, -5200, 5200, 5200), P(Color=C(*col))); grid(c)
+    for k in range(-9, 10): lane(c, [(k * step + step / 2, -3900), (k * step + step / 2, 3900)], 38); lane(c, [(-3900, k * step + step / 2), (3900, k * step + step / 2)], 38)
+    e = 28; blocks(c, seed, n, (-3500, -3500, 3500, 3300), cols or [(206, 150, 106), (190, 170, 140), (214, 178, 128), (200, 120, 90)], list(keep) + [(k * step + step / 2 - e, -4000, k * step + step / 2 + e, 4000) for k in range(-9, 10)] + [(-4000, k * step + step / 2 - e, 4000, k * step + step / 2 + e) for k in range(-9, 10)])
+
+def aurora(t, w=900, h=430, a=1.0):
+    """curtains of northern lights standing behind a scene"""
+    def fn(c):
+        for j, (col, y0) in enumerate((((90, 255, 170), 0), ((110, 200, 255), -50), ((220, 130, 255), -100))):
+            for i in range(46): x = -w / 2 + i * w / 45; y = y0 - 40 + 36 * math.sin(i * .28 + t * 1.3 + j * 2) + 18 * math.sin(i * .61 - t * .9); l = h * (.5 + .3 * math.sin(i * .43 + t * 1.7 + j)); c.drawRect(R4(x, y - l, x + w / 45 + 1, y), P(Shader=skia.GradientShader.MakeLinear([skia.Point(0, y), skia.Point(0, y - l)], [C(*col, 150 * a), C(*col, 0)])))
+    return fn
+def jet3(s=95, kind="jet", col=(196, 200, 206), flag="us", t=0.0): return lambda c: plane(c, 0, 0, s, 0, 1.0, col, kind, flag, 0.0, t)
+def gauge(v, lab="FUEL", r=110, col=RED):
+    """round gauge on a stand, v 0..1"""
+    def fn(c):
+        cut(c, [(rect(-r * .3, -r * .3, r * .3, 0, 6), (80, 84, 92)), (circ(0, -r * 1.35, r), (250, 246, 232))], 11); c.save(); c.translate(0, -r * 1.35); c.drawArc(R4(-r * .75, -r * .75, r * .75, r * .75), 160, 220, False, P(Color=C(60, 66, 74), Style=ST, StrokeWidth=r * .1)); c.drawArc(R4(-r * .75, -r * .75, r * .75, r * .75), 160, 50, False, P(Color=C(*RED), Style=ST, StrokeWidth=r * .1)); txt(c, lab, 0, r * .48, r * .36, INK)
+        an = math.radians(160 + 220 * v); c.drawLine(0, 0, math.cos(an) * r * .68, math.sin(an) * r * .68, P(Color=C(*col), Style=ST, StrokeWidth=r * .08, StrokeCap=RC)); c.drawCircle(0, 0, r * .1, P(Color=C(40, 40, 44))); c.restore()
+    return fn
+def compass_(t, r=120):
+    def fn(c):
+        cut(c, [(rect(-r * .3, -r * .3, r * .3, 0, 6), (120, 84, 56)), (circ(0, -r * 1.35, r), (232, 200, 120)), (circ(0, -r * 1.35, r * .84), (250, 246, 232))], 11); c.save(); c.translate(0, -r * 1.35); [txt(c, q, x * r * .64, y * r * .64, r * .3, INK) for q, x, y in (("N", 0, -1), ("S", 0, 1), ("E", 1, 0), ("W", -1, 0))]
+        c.rotate(t * 520 + 60 * math.sin(t * 7)); c.drawPath(poly([(-r * .1, 0), (0, -r * .6), (r * .1, 0)]), P(Color=C(*RED))); c.drawPath(poly([(-r * .1, 0), (0, r * .6), (r * .1, 0)]), P(Color=C(60, 70, 84))); c.restore()
+    return fn
+def snowfield(c, col=(232, 236, 232)):
+    c.drawRect(R4(-5200, -5200, 5200, 5200), P(Color=C(*col))); g = np.random.default_rng(4); [c.drawCircle(float(g.uniform(-4500, 4500)), float(g.uniform(-4500, 4500)), float(g.uniform(40, 190)), P(Color=C(204, 217, 224, 80))) for _ in range(260)]; grid(c)
+def bigguy(t, arm=None, fc=1, s=128, col=(150, 110, 70)):
+    """giant in a fur-trimmed parka with a beard"""
+    def fn(c):
+        person(c, 0, 0, s, col, 1.0, fc, "none", arm, t, 0, legs=(74, 66, 58), bob=.02); c.save(); c.scale(fc, 1); y = -s * 1.7; h = skia.Path(); h.addArc(R4(-s * .37, y - s * .38, s * .37, y + s * .4), 95, 265); c.drawPath(h, P(Color=C(120, 86, 54), Style=ST, StrokeWidth=s * .17)); c.drawPath(h, P(Color=C(240, 228, 204), Style=ST, StrokeWidth=s * .07)); c.drawPath(poly([(-s * .16, y + s * .06), (s * .3, y + s * .04), (s * .24, y + s * .4), (s * .04, y + s * .5), (-s * .12, y + s * .3)]), P(Color=C(96, 60, 36))); c.restore()
+    return fn

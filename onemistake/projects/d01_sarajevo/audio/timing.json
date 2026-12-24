@@ -1,0 +1,71 @@
+{
+  "total_duration": 39.898,
+  "lead_in": 0.12,
+  "tail_out": 0.9,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "A car that stopped to fix a wrong turn ended up starting a world war.",
+      "vo": "A car that stopped to fix a wrong turn ended up starting a world war.",
+      "start": 0.12,
+      "end": 3.464,
+      "duration": 3.344
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "You see, on 28 June 1914, Archduke Franz Ferdinand rode through Sarajevo, past 6 waiting assassins.",
+      "vo": "You see, on the twenty-eighth of June, nineteen fourteen, Archduke Franz Ferdinand rode through Sarajevo, past six waiting assassins.",
+      "start": 3.714,
+      "end": 9.921,
+      "duration": 6.206
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "A bomb bounced off his car, and exploded under the next one. So the plan changed: go straight to the hospital. But nobody told the drivers.",
+      "vo": "A bomb bounced off his car, and exploded under the next one. So the plan changed: go straight to the hospital. But nobody told the drivers.",
+      "start": 10.171,
+      "end": 16.47,
+      "duration": 6.299
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "The Archduke's car turns right, onto the old route. The governor shouts: \"This is the wrong way!\" The driver brakes. The car stands still.",
+      "vo": "The Archduke's car turns right, onto the old route. The governor shouts: \"This is the wrong way!\" The driver brakes. The car stands still.",
+      "start": 16.72,
+      "end": 22.655,
+      "duration": 5.936
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "A few feet away: a 19-year-old with a pistol. Shots fired: 2. Hits: 2.",
+      "vo": "A few feet away: a nineteen-year-old with a pistol. Shots fired: two. Hits: two.",
+      "start": 22.905,
+      "end": 27.209,
+      "duration": 4.304
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "What if someone had just told the driver? You see, in a crisis, everyone assumes someone else passed it on.",
+      "vo": "What if someone had just told the driver? You see, in a crisis, everyone assumes someone else passed it on.",
+      "start": 27.609,
+      "end": 32.374,
+      "duration": 4.765
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "1 month later, Austria-Hungary declared war on Serbia. Within weeks, Europe piled in. And the car? It still sits in a Vienna museum.",
+      "vo": "One month later, Austria-Hungary declared war on Serbia. Within weeks, Europe piled in. And the car? It still sits in a Vienna museum.",
+      "start": 32.624,
+      "end": 38.998,
+      "duration": 6.374
+    }
+  ]
+}

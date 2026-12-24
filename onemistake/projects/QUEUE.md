@@ -6,7 +6,7 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 
 | slug | title | voice | scene | render | QA agent |
 |---|---|---|---|---|---|
-| day01_sarajevo_40s | One Wrong Turn | done | done, OLD look (owner found it long) | done | not re-approved; rebuild in the new look last |
+| d01_sarajevo | One Wrong Turn | done | done, new look (day01_sarajevo_40s = old look, do not use) | rendering | round 1 pending |
 | d02_berlin | One Careless Answer | missing | done + sfx (built on the dummy clock) | | |
 | d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
 | d04_u2 | Blinded By Aurora | missing | done + sfx (dummy clock) | | |

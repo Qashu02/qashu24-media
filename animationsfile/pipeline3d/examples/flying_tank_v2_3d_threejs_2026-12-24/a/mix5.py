@@ -103,7 +103,7 @@ ev(whistle(.75,1700,500),101,.75);ev(tweet(3,2700),108,.6)
 put(eng(P(118,192),46),118,1.0)
 for f in(137,142,147):ev(flapc(.45),f,1.1)
 # the tank falls ... CRASH
-ev(whistle(P(197,237)),197,1.0);ev(crash(),236,1.45);ev(S.thud(),236,1.4);ev(clang(520,.6,.4),252,.35);ev(clang(700,.5,.3),262,.25)
+ev(whistle(P(190,227)),190,1.0);ev(crash(),226,1.45);ev(S.thud(),226,1.4);ev(clang(520,.6,.4),240,.4);ev(clang(700,.5,.3),256,.25)
 for k in range(8):ev(clang(420+20*(k%3),.18,.4),279+k*3.2,.22)
 ev(clang(380,.9),312,.6);ev(clang(430,.4,.5),317,.3)
 # parachutes, landing, crew

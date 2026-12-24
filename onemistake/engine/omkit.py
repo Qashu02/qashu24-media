@@ -221,3 +221,20 @@ def dayboard(n, tot=5):
         cut(c, [(rect(-120, -60, -108, 0), (110, 80, 56)), (rect(108, -60, 120, 0), (110, 80, 56)), (rect(-190, -180, 190, -50, 10), (246, 238, 214))], 10); txt(c, "DAY", 0, -156, 34, (120, 50, 40))
         for i in range(tot): x = -140 + i * 70; c.drawRoundRect(R4(x - 28, -132, x + 28, -66), 8, 8, P(Color=C(*((70, 160, 96) if i < n else (214, 204, 178))))); txt(c, str(i + 1), x, -100, 46, (255, 255, 255) if i < n else (150, 140, 116))
     return fn
+
+def ghost(fn, a): return lambda c: (c.saveLayerAlpha(None, int(255 * max(0, min(1, a)))), fn(c), c.restore())      # fades instead of shrinking
+def jetliner(t=0.0, s=130, stripe=(70, 110, 170)):
+    """civil jumbo from above: round nose, upper-deck hump, window rows, four engines, no roundels"""
+    def fn(c):
+        w = (238, 240, 242); g = (206, 210, 216)
+        cut(c, [(poly([(s * .14, 0), (-s * .46, -s * .92), (-s * .66, -s * .92), (-s * .26, 0), (-s * .66, s * .92), (-s * .46, s * .92)]), g), (poly([(-s * .78, 0), (-s * 1.02, -s * .36), (-s * 1.14, -s * .36), (-s * 1.0, 0), (-s * 1.14, s * .36), (-s * 1.02, s * .36)]), g)] + [(rect(-s * .22 - k * .2 * s, sg * s * (.36 + .24 * k) - s * .055, s * .08 - k * .2 * s, sg * s * (.36 + .24 * k) + s * .055, s * .05), (150, 154, 162)) for k in (0, 1) for sg in (-1, 1)] + [(rect(-s * 1.05, -s * .125, s * 1.05, s * .125, s * .125), w)], s * .09, False)
+        c.drawRoundRect(R4(s * .42, -s * .085, s * .93, s * .085), s * .085, s * .085, P(Color=C(222, 226, 232))); c.drawRoundRect(R4(s * .84, -s * .06, s * .93, s * .06), s * .02, s * .02, P(Color=C(60, 90, 120))); c.drawRect(R4(-s * .98, -s * .012, s * .4, s * .012), P(Color=C(*stripe)))
+        for i in range(22):
+            for sg in (-1, 1): c.drawCircle(-s * .86 + i * s * .075, sg * s * .078, s * .014, P(Color=C(90, 110, 134)))
+    return fn
+def torpedo(t, s=60):
+    """seen from above in the water: grey body, white wake behind it (heading 0 = right)"""
+    def fn(c):
+        for i in range(7): u = i / 7; c.drawCircle(-s * (1.1 + 2.2 * u), math.sin(t * 9 + i * 2) * s * .1, s * (.14 + .12 * u), P(Color=C(236, 244, 248, 210 * (1 - u))))
+        cut(c, [(rect(-s, -s * .16, s * .78, s * .16, s * .14), (92, 100, 112)), (poly([(-s * .95, -s * .16), (-s * 1.2, -s * .34), (-s * 1.2, s * .34), (-s * .95, s * .16)]), (70, 76, 88)), (rect(s * .5, -s * .16, s, s * .16, s * .16), (190, 60, 50))], s * .12, False)
+    return fn

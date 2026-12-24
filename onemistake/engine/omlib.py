@@ -70,6 +70,7 @@ def f_cu(c, b):
 FL = {"us": f_us, "gb": f_gb, "su": f_su, "jp": f_jp, "cu": f_cu, "vn": f_star((218, 37, 29), (255, 255, 0)), "dk": f_cross((200, 16, 46), (255, 255, 255)), "no": f_cross((186, 12, 47), (255, 255, 255), (0, 32, 91)),
       "ah": lambda c, b: bands(c, b, [(58, 52, 48), (255, 205, 0)]), "rs14": lambda c, b: bands(c, b, [(198, 40, 52), (30, 60, 130), (250, 250, 250)]), "de14": lambda c, b: bands(c, b, [(58, 52, 48), (250, 250, 250), (200, 30, 40)]),
       "ru14": lambda c, b: bands(c, b, [(250, 250, 250), (0, 57, 166), (213, 43, 30)]), "fr": lambda c, b: bands(c, b, [(0, 45, 130), (250, 250, 250), (220, 40, 50)], vert=True), "de": lambda c, b: bands(c, b, [(50, 46, 44), (210, 0, 0), (255, 206, 0)]),
+      "rvn": lambda c, b: (bands(c, b, [(255, 214, 30)]), [c.drawRect(R4(b[0] - 9000, (b[1] + b[3]) / 2 + (b[3] - b[1]) * k * .11 - (b[3] - b[1]) * .035, b[2] + 9000, (b[1] + b[3]) / 2 + (b[3] - b[1]) * k * .11 + (b[3] - b[1]) * .035), P(Color=C(214, 40, 40))) for k in (-1, 0, 1)]),
       "it": lambda c, b: bands(c, b, [(0, 146, 70), (250, 250, 250), (206, 43, 55)], vert=True)}
 def fill_flag(c, key, flag, a=1.0, bx=None):
     if a <= 0: return

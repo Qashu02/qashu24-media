@@ -40,12 +40,13 @@ def room(t, vis, mode):
     if mode == "check":
         it.append(Cut(-40, -260, 190, 250, officer((60, 84, 130), -50 if t > t_["asks"] - .2 else None, 1, t if t > t_["asks"] else 0, 0), f=f(.26)))
         def win(c): cut(c, [(rect(-120, -300, 120, 0, 8), (120, 84, 56)), (rect(-100, -280, 100, -70, 4), (150, 200, 230))], 10); c.drawCircle(50, -230, 24, P(Color=C(255, 226, 120))); cloud(c, -30, -150, 50); c.drawLine(0, -280, 0, -70, P(Color=C(120, 84, 56), Style=ST, StrokeWidth=8)); txt(c, "THE SKY: EMPTY", 0, -36, 40, (250, 240, 210), maxw=210)
-        it.append(Cut(330, -210, 300, 330, win, f=pop(t, t_["sky"] - .25, z)))
+        it.append(Cut(330, -210, 300, 330, win, f=pop(t, t_["sky"] - 1.1, z)))
     if mode == "chip":
         def chip(c): c.translate(0, -120); [cut(c, [(rect(sg * 150 - 26, -82 + i * 40, sg * 150 + 26, -66 + i * 40), (200, 200, 206))], 4) for sg in (-1, 1) for i in range(5)]; cut(c, [(rect(-140, -110, 140, 110, 12), (46, 48, 56))], 11); draw_face(c, 0, -10, 150, "sad", t, 0.0); c.drawPath(poly([(-60, -110), (-30, -70), (-52, -40), (-10, 0)], False), P(Color=C(255, 214, 90), Style=ST, StrokeWidth=8)); [c.drawCircle(70 + 8 * i, -120 - 60 * ((t * .8 + i / 3) % 1), 12 + 14 * ((t * .8 + i / 3) % 1), P(Color=C(120, 120, 124, 150 * (1 - (t * .8 + i / 3) % 1)))) for i in range(3)]
-        it.append(Cut(-60, -150, 420, 330, chip, f=pop(t, t_["chip"] - .4)))
+        it.append(Cut(-60, -150, 420, 330, chip, f=pop(t, t_["chip"] - .85))); it.append(Cut(330, -60, 210, 170, siren(t if t < t_["chip"] - .4 else 0), f=f(.2)))
+        if t < t_["chip"] - .85: it += [Cut(x, y, 170, 230, officer(col, -46 + 28 * math.sin(t * 13 + i * 2), fc, t, i), f=pop(t, a + .25 + i * .08, t_["chip"] - .75)) for i, (x, y, col, fc) in enumerate(((-30, -150, (120, 60, 54), 1), (150, -230, (92, 76, 60), -1)))]
         def tag(c): cut(c, [(poly([(-110, -150), (60, -150), (110, -90), (60, -30), (-110, -30)]), (250, 214, 90))], 9); c.drawCircle(72, -90, 11, P(Color=C(120, 84, 40))); txt(c, "46¢", -30, -90, 92, INK)
-        it.append(Cut(270, -260, 300, 200, tag, f=pop(t, t_["price"] - .1))); it.append(Cut(-370, -260, 170, 230, officer((70, 92, 70), None, 1, 0, 0), f=f(.3)))
+        it.append(Cut(270, -260, 300, 200, tag, f=pop(t, t_["price"] - .1))); it.append(Cut(-250, -250, 170, 230, officer((70, 92, 70), -60 if t > t_["chip"] - .7 else -40 + 24 * math.sin(t * 12), 1, t, 0), f=f(.3)))
     return it
 def bz(t, arm=None, extra=None): return lambda c: person(c, 0, 0, 104, (86, 110, 150), 1.0, 1, "hair", arm, t, 0, hatc=(150, 130, 100), legs=(60, 66, 84), extra=extra)
 def handset(c, s): cut(c, [(rect(s * .16, -s * 1.94, s * .3, -s * 1.44, s * .06), (190, 34, 30))], s * .07)
@@ -59,7 +60,7 @@ def home(t):
     it.append(Cut(300, 100, 230, 200, lambda c: (c.translate(0, -90), phone(c, 0, 0, 66, (t - t_["rings"]) if t < t_["again"] - .2 else (t - t_["again"]) if t < t_["third"] - .3 else t - t_["third"], 1.0, ringing=rg("rings") or rg("again") or rg("third"))), f=f(.18), shadow=.4, key=89))
     on = (t_["n250"] - .4 < t < t_["again"] - .25) or (t_["b2200"] - .7 < t < t_["minutes"] - .2) or (t > t_["third"] + .3); it.append(Cut(90, -120, 210, 270, bz(t, -96 if on else (8 if t > t_["waits"] - .2 else None), handset if on else None), f=pop(t, t_["name"] - .3, z)))
     if t_["n250"] - .15 < t < t_["minutes"] - .1: k = t > t_["b2200"] - .1; it.append(Cut(-150, -170, 330, 300, lambda c: card(c, 0, -10, 270, ["2,200" if k else "250", "MISSILES!"], "PHONE CALL", None, 0, -4, hc=(190, 40, 36)), f=pop(t, (t_["b2200"] if k else t_["n250"]) - .12, t_["minutes"] - .1 if k else t_["b2200"] - .1)))
-    if t > t_["fed"] - .4: it.append(Cut(-150, -170, 330, 300, lambda c: card(c, 0, -10, 270, ["TEST ATTACK", "IN THE REAL SYSTEM"], "CALL NO. 3", "NOT REAL" if t > t_["real"] - .2 else None, t - t_["real"] + .2, -4, hc=(40, 120, 60)), f=pop(t, t_["fed"] - .35, z)))
+    if t > t_["fed"] - .4: it.append(Cut(-150, -170, 330, 300, lambda c: card(c, 0, -10, 270, ["TEST ATTACK", "IN THE REAL SYSTEM"], "CALL NO. 3", None, 0, -4, hc=(40, 120, 60)), f=pop(t, t_["fed"] - .35, z)))
     return it
 def items_co(t, side):
     if side != "back": return []
@@ -67,7 +68,9 @@ def items_co(t, side):
 def items_wa(t, side): return home(t) if side == "back" and V2[0] - .4 < t < V2[1] + .1 else []
 STOPS = [dict(at=CO, ground=g_co, items=items_co, haze=(226, 208, 170)), dict(at=WA, ground=g_wa, items=items_wa, haze=(226, 208, 170))]
 FLAGS = [("us", "us", -1, 999, (-2303, -1500, -400, -560)), ("su", "su", -1, 999, (300, -2700, 2300, -900))]
-FACES = {"us": ("USface", .05, t_["l2"] + .1, [(-1, "shocked", (.5, -.4)), (t_["test"] - .3, "neutral", (.5, -.4))]), "us2": ("USface", WI[0], WI[1] + .1, [(-1, "scared", (.5, -.4))]), "su": ("SUface", WI[0], WI[1] + .1, [(-1, "scared", (-.5, -.3))])}
+FACES = {"us": ("USface", .05, t_["l2"] + .1, [(-1, "shocked", (.5, -.4)), (t_["test"] - .3, "neutral", (.5, -.4))]), "us2": ("USw", WI[0], WI[1] + .1, [(-1, "scared", (.5, -.4))]), "su": ("SUw", WI[0], WI[1] + .1, [(-1, "scared", (-.5, -.3))])}
+IGB = [ll(a, b) for a, b in ((53.96, 10.9), (53.4, 10.9), (53.1, 11.4), (52.85, 10.8), (52.4, 10.95), (51.9, 10.65), (51.5, 10.3), (51.3, 9.95), (50.95, 10.05), (50.55, 10.0), (50.4, 10.6), (50.3, 11.1), (50.45, 11.5), (50.35, 11.95))]
+def PRINT(c): c.drawPath(poly(IGB, False), P(Color=C(186, 84, 60), Style=ST, StrokeWidth=2.4, PathEffect=skia.DashPathEffect.Make([6, 3], 0)))
 def ROUTES(c, t, al): pass
 def overmap(c, t, cam, al):
     if t < t_["l2"] + .3:
@@ -83,8 +86,8 @@ def hud(c, t):
     if .1 < t < t_["test"] - .1: board(c, [("MISSILES INCOMING", f"{int(2200 * ease((t - .1) / max(.5, t_['n2200'] + .3)) / 10) * 10:,}", True, 1)], .13, 108, (240, 80, 60))
 QC = lambda dx, dy, d, yaw, pit, z: pose(CO, dx, dy, d, yaw, pit, z); QW = lambda dx, dy, d, yaw, pit, z: pose(WA, dx, dy, d, yaw, pit, z)
 CAMZ = [(-.01, 760, -1330, 2600, 7, 56, 0), (t_["n2200"] - .1, 330, -1330, 2700, 2, 56, 0), (t_["test"] - .3, -760, -1190, 2500, -5, 54, 0), (t_["l2"] + .15, -900, -1130, 2200, -3, 53, 0), (V1[0] + .4, *QC(0, 0, 2050, -5, 40, 80)), (t_["jets"], *QC(0, -40, 1780, 7, 34, 120)), (V1[1], *QC(0, -60, 1750, -8, 33, 140)), hop(CO, WA, V1[1], V2[0] + .3, 1500),
-        (V2[0] + .5, *QW(0, -20, 1950, -5, 37, 90)), (t_["n250"], *QW(-20, 60, 1500, 6, 30, 120)), (t_["b2200"], *QW(-40, 80, 1330, -7, 27, 130)), (t_["waits"], *QW(60, 70, 1300, 7, 27, 130)), (t_["wife"], *QW(-120, -60, 1300, -9, 28, 110)), (t_["fed"], *QW(0, 60, 1450, 7, 29, 120)), (V2[1], *QW(-20, 70, 1330, 9, 28, 130)),
-        (WI[0] + .5, 60, -1330, 3500, 4, 60, 0), (WI[1] - .1, 20, -1330, 3300, -4, 57, 0), (V4[0] + .25, *QC(20, 30, 1900, -5, 37, 100)), (t_["asks"], *QC(60, 70, 1550, 7, 31, 120)), (V4[1], *QC(30, 0, 1500, 10, 30, 150)), ((V4[1] + V6[0]) / 2 + .1, *QC(0, 200, 5200, 0, 52, 0)), (V6[0] + .25, *QC(0, 60, 1850, -6, 36, 90)), (t_["price"], *QC(40, 110, 1300, 6, 28, 110)), (99, *QC(50, 120, 1160, 9, 27, 110))]
+        (V2[0] + .5, *QW(0, -20, 1950, -5, 37, 90)), (t_["n250"], *QW(-20, 60, 1500, 6, 30, 120)), (t_["b2200"], *QW(-40, 80, 1330, -7, 27, 130)), (t_["waits"], *QW(60, 70, 1300, 7, 27, 130)), (t_["wife"], *QW(20, 10, 1500, -8, 30, 110)), (t_["fed"], *QW(0, 60, 1450, 7, 29, 120)), (V2[1], *QW(-20, 70, 1330, 9, 28, 130)),
+        (WI[0] + .5, -400, -1200, 4700, 3, 62, 0), (WI[1] - .1, -400, -1200, 4400, -3, 60, 0), (V4[0] + .25, *QC(20, 30, 1900, -5, 37, 100)), (t_["asks"], *QC(60, 70, 1550, 7, 31, 120)), (V4[1], *QC(30, 0, 1500, 10, 30, 150)), ((V4[1] + V6[0]) / 2 + .1, *QC(0, 200, 5200, 0, 52, 0)), (V6[0] + .25, *QC(0, 60, 1850, -6, 36, 90)), (t_["price"], *QC(40, 110, 1300, 6, 28, 110)), (99, *QC(50, 120, 1160, 9, 27, 110))]
 WASHES = [WI]
 HUD = [("IT WAS ONLY A TEST", t_["test"] - .1, t_["l2"] - .02, .13, 108, WH, (40, 120, 60)), ("NOVEMBER 1979", t_["l2"] + .05, t_["attack"] - .4, .13, 116, INK, GOLD), ("NUCLEAR ATTACK?!", t_["attack"] - .4, t_["jets"] - .1, .13, 116, WH, RED), ("FIGHTER JETS TAKE OFF", t_["jets"] - .1, t_["command"] - .5, .13, 100, INK, GOLD), ("THE PRESIDENT'S COMMAND PLANE", t_["command"] - .5, t_["l3"], .13, 80, INK, GOLD),
        ("ZBIGNIEW BRZEZINSKI", t_["name"] - .3, t_["n250"] - .1, .13, 100, INK, GOLD), ("250 MISSILES!", t_["n250"] - .1, t_["again"] - .2, .13, 124, WH, RED), ("IT RINGS AGAIN", t_["again"] - .2, t_["b2200"] - .1, .13, 116, INK, GOLD), ("2,200 MISSILES!", t_["b2200"] - .1, t_["minutes"] - 1.1, .13, 124, WH, RED), ("HE WAITS FOR PROOF", t_["waits"] - .3, t_["wake"] - .3, .13, 104, INK, GOLD), ("HE LETS HIS WIFE SLEEP", t_["wake"] - .3, t_["third"] - .3, .13, 94, INK, GOLD), ("A THIRD CALL", t_["third"] - .3, t_["fed"] - .5, .13, 120, WH, (40, 120, 60)), ("IT WAS A TEST ATTACK", t_["fed"] - .5, V2[1] + .05, .13, 98, WH, (40, 120, 60)),

@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, "/home/claude/qashu24-media/onemistake/engine")
 from omkit import *
 t_ = T; BE, SK, SE, AN, SKm, MID = [PL[k] for k in ("BE", "SK", "Seoul", "Anchorage", "SKm", "MID")]
-V1 = (t_["invest"] - .15, t_["l3"] - .05); V2 = (t_["fighter"] - .75, t_["l5"] - .05); V5 = (t_["l6"] + .3, t_["l7"] - .05); V6 = (t_["gps"] - .55, 999); WI = (t_["l5"] - .04, t_["l6"] - .02)
+V1 = (t_["invest"] - .15, t_["l3"] - .05); V2 = (t_["fighter"] - .75, t_["l5"] - .05); V5 = (t_["l6"] + .3, t_["l7"] + .12); V6 = (t_["gps"] - .55, 999); WI = (t_["l5"] - .04, t_["l6"] - .02)
 def sea_g(c, col, name, seed, line=(226, 238, 240)):
     c.drawRect(R4(-5200, -5200, 5200, 5200), P(Color=C(*col))); grid(c); g = np.random.default_rng(seed)
     for _ in range(420): x, y, l = float(g.uniform(-4200, 4200)), float(g.uniform(-4200, 4200)), float(g.uniform(40, 120)); c.drawLine(x, y, x + l, y, P(Color=C(*line, 80), Style=ST, StrokeWidth=5, StrokeCap=RC))
@@ -12,13 +12,13 @@ def g_be(c): sea_g(c, (112, 140, 158), "NORTH PACIFIC", 3); floor_(c, 560, -520,
 def g_sk(c):
     sea_g(c, (58, 80, 112), "SEA OF JAPAN", 5, (150, 176, 200)); isl = [(1500, -3600), (2100, -3300), (2200, -1500), (2700, -300), (2100, 500), (2500, 1300), (1900, 1100), (1500, 200), (1650, -1200), (1350, -2500)]
     q = skia.Path(); n = len(isl); m = lambda a, b: ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); q.moveTo(*m(isl[-1], isl[0])); [q.quadTo(*isl[i], *m(isl[i], isl[(i + 1) % n])) for i in range(n)]; q.close(); c.drawPath(q, P(Color=C(120, 140, 160), Style=ST, StrokeWidth=30)); c.drawPath(q, P(Color=C(104, 118, 108))); serif(c, "SAKHALIN", 1950, -900, 90, (214, 220, 210), rot=80)
-def g_se(c): town(c, 21, 900, keep=[(-700, -800, 700, 900)]); road(c, [(-3400, 470), (0, 450), (3400, 480)], 96); road(c, [(-40, 3000), (-20, 900), (0, 450), (0, -300), (60, -2600)], 96); serif(c, "SEOUL", 235, 580, 36)
+def g_se(c): town(c, 21, 900, keep=[(-700, -800, 700, 900)]); sea(c, [(-5200, 130), (-2000, 150), (-600, 140), (600, 150), (2000, 130), (5200, 150), (5200, 330), (2000, 320), (600, 330), (-600, 320), (-2000, 330), (-5200, 310)]); road(c, [(-3400, 470), (0, 450), (3400, 480)], 96); road(c, [(-40, 3000), (-20, 900), (0, 450), (0, -300), (60, -2600)], 96); serif(c, "SEOUL", 235, 580, 36)
 def knob(t, on):
     """autopilot switch: HEADING (wrong) or ROUTE"""
     def fn(c):
-        cut(c, [(rect(-190, -370, 190, 0, 18), (84, 92, 106))], 12); txt(c, "AUTOPILOT", 0, -330, 46, (246, 242, 228)); wr = on > .5
-        for x, lab, hot in ((-108, "HEADING", wr), (108, "ROUTE", not wr)): c.drawRoundRect(R4(x - 76, -290, x + 76, -240), 8, 8, P(Color=C(*(((214, 50, 40) if x < 0 else (70, 160, 96)) if hot else (60, 66, 78))))); txt(c, lab, x, -265, 34, (255, 255, 255) if hot else (150, 156, 166))
-        c.drawCircle(0, -118, 92, P(Color=C(40, 44, 52))); c.drawCircle(0, -118, 78, P(Color=C(226, 220, 200))); c.save(); c.translate(0, -118); c.rotate(lerp(48, -48, on)); c.drawRoundRect(R4(-13, -84, 13, 40), 10, 10, P(Color=C(*((214, 50, 40) if wr else (70, 160, 96))))); c.restore()
+        cut(c, [(rect(-190, -370, 190, 0, 18), (84, 92, 106))], 12); txt(c, "AUTOPILOT", 0, -330, 46, (246, 242, 228)); wr = on > .5; hc = (214, 50, 40) if wr else (232, 170, 60)
+        for x, lab, hot in ((-108, "HEADING", True), (108, "ROUTE", False)): c.drawRoundRect(R4(x - 76, -290, x + 76, -240), 8, 8, P(Color=C(*(hc if hot else (60, 66, 78))))); txt(c, lab, x, -265, 34, (255, 255, 255) if hot else (150, 156, 166))
+        c.drawCircle(0, -118, 92, P(Color=C(40, 44, 52))); c.drawCircle(0, -118, 78, P(Color=C(226, 220, 200))); c.save(); c.translate(0, -118); c.rotate(-48); c.drawRoundRect(R4(-13, -84, 13, 40), 10, 10, P(Color=C(*hc))); c.restore()
     return fn
 PIL = (52, 62, 92)
 def crew(i, fc=1, arm=None, t=0): return lambda c: person(c, 0, 0, 104, PIL, 1.0, fc, "cap", arm, t, i, legs=(40, 48, 72), hatc=(240, 240, 236))
@@ -36,22 +36,21 @@ def cockpit(t):
     if t > t_["wrong"]: it.append(Cut(250, -260, 260, 190, lambda c: label("WRONG!")((c.scale(1.35, 1.35), c)[1]), f=pop(t, t_["wrong"] + .1, z)))
     return it
 JB = (236, 238, 240)
-def jumbo(t, s=190): return lambda c: plane(c, 0, 0, s, 0, 1.0, JB, "airliner", "kr", 0.0, t)
+def jumbo(t, s=190): return jetliner(t, s)
 def lantern(t, i):
     def fn(c): fl = .85 + .15 * math.sin(t * 5 + i * 1.7); c.drawCircle(0, -34, 60, P(Color=C(255, 200, 110, 70 * fl), MaskFilter=blurp(16))); cut(c, [(rect(-26, -8, 26, 0, 2), (130, 96, 64)), (rect(-21, -56, 21, -6, 4), (255, 232, 176))], 6); c.drawOval(R4(-7, -40, 7, -14), P(Color=C(255, 176, 70, 255 * fl)))
     return fn
 def intercept(t):
     a = V2[0] - .3; f = lambda d: pop(t, a + d); it = []; en = t_["all"] - .05
     if t < en + .3:
-        g = 1 - ease((t - en) / .3); x = lerp(120, -60, clamp((t - V2[0]) / 5)); it.append(Fly(x, 40, 300 + 8 * math.sin(t * 1.6), 260, jumbo(t, 230), f=f(0) * g if g > .02 else 0, ang=196))
-        v = ease((t - t_["fighter"] + .35) / 1.4); jx, jy = lerp(760, x + 390, v), lerp(-420, -190, v); it.append(Fly(jx, jy, 300 + 10 * math.sin(t * 3), 130, jet3(105, "jet", (176, 186, 196), "su"), f=clamp((t - t_["fighter"] + .45) / .2) * g, ang=194 + 3 * math.sin(t * 4)))
-        w = t - t_["warning"] + .1
-        if 0 < w < 1.0:
-            for i in range(9): u = w * 2.0 - i * .13; 0 < u < 1 and it.append(Fly(lerp(jx - 90, jx - 900, u), lerp(jy + 10, jy - 130, u), 300, 30, lambda c: c.drawRoundRect(R4(-22, -5, 22, 5), 5, 5, P(Color=C(255, 206, 90))), f=1.0, ang=188))
+        g = 1 - ease((t - en + .1) / .35); x = lerp(120, -60, clamp((t - V2[0]) / 5)); it.append(Fly(x, 40, 300 + 8 * math.sin(t * 1.6), 260, ghost(jumbo(t, 230), g), f=f(0) if g > .02 else 0, ang=196))
+        v = ease((t - t_["fighter"] + .35) / 1.4); jx, jy = lerp(760, x + 390, v), lerp(-420, -190, v); it.append(Fly(jx, jy, 300 + 10 * math.sin(t * 3), 130, ghost(jet3(105, "jet", (176, 186, 196), "su"), g), f=clamp((t - t_["fighter"] + .45) / .2) if g > .02 else 0, ang=194 + 3 * math.sin(t * 4)))
+        w = t - t_["warning"] + .1                                              # armour-piercing rounds: only smoke at the muzzle, nothing to see for the jumbo's crew
+        if 0 < w < 1.3: it += [Fly(jx - 116 - 22 * u, jy + 24, 300, 60, lambda c, u=u: [c.drawCircle(math.cos(q) * 14, math.sin(q) * 12, 10 + 24 * u, P(Color=C(206, 212, 220, 210 * (1 - u)))) for q in (0, 1.6, 3.1, 4.7)], f=1.0) for u in [((w - k * .3) / .45) for k in range(4)] if 0 < u < 1]
         m = t - t_["missiles"] + .1
-        if m > 0:
-            for i in range(2): u = clamp((m - i * .16) / 1.1); u > 0 and it.append(Fly(lerp(jx - 60, x + 190, u), lerp(jy + 30 - i * 60, 20, u) + (i * 2 - 1) * 30 * math.sin(math.pi * u), 300, 60, lambda c: missile(c, 0, 0, 34, 0, 1.0, t=t), f=1.0 if u < .98 else 0, ang=lerp(200, 160, u)))
-    if t > en: it += [Cut(-420 + (i % 7) * 140 + 40 * ((i // 7) % 2) + 8 * math.sin(t * .8 + i), 260 - (i // 7) * 150, 120, 120, lantern(t, i), f=pop(t, en + .12 + i * .035, V2[1] + .08), shadow=.3) for i in range(28)]
+        if m > 0 and t < en:
+            for i in range(2): u = clamp((m - i * .1) / max(.3, en - t_["missiles"])); u > 0 and it.append(Fly(lerp(jx - 60, x + 210, u), lerp(jy + 30 - i * 60, 20, u) + (i * 2 - 1) * 30 * math.sin(math.pi * u), 300, 60, lambda c: missile(c, 0, 0, 34, 0, 1.0, t=t), f=1.0, ang=lerp(200, 160, u)))
+    if t > en: it += [Cut(-420 + (i % 7) * 140 + 40 * ((i // 7) % 2) + 8 * math.sin(t * .8 + i), 260 - (i // 7) * 150, 120, 120, lantern(t, i), f=pop(t, en + .4 + i * .03, V2[1] + .08), shadow=.3) for i in range(28)]
     return it
 def machine(t):
     a, z = V5[0] - .3, V5[1] + .08; f = lambda d: pop(t, a + d, z); it = []; NOWT[0] = t; n = int(lerp(1, 100, ease((t - t_["machine"]) / max(.4, t_["hundred"] + .25 - t_["machine"])))) if t > t_["machine"] else 1; st = ease((t - t_["stop"] + .1) / .35)
@@ -82,8 +81,8 @@ def city(t):
     a = V6[0] - .3; f = lambda d: pop(t, a + d); it = []
     it += [Box(x, y, w, h, 100, glass(col, nx, ny), (222, 206, 176), tuple(v * .8 for v in col), f(.02 + i * .04)) for i, (x, y, w, h, col, nx, ny) in enumerate(((-420, 330, 180, 300, (196, 120, 84), 4, 6), (-200, 360, 160, 230, (110, 140, 160), 4, 5), (240, 360, 170, 330, (130, 150, 120), 4, 7), (440, 310, 170, 240, (214, 160, 90), 4, 5)))]
     it.append(Cut(0, -70, 340, 620, smartphone(t, .92, clamp(upop(t - t_["gps"] - .1), 0, 1.2)), f=pop(t, t_["gps"] - .3)))
-    it += [Fly(lerp(-460, 460, i / 2), 60 - 120 * (i % 2), 520 + 14 * math.sin(t * 1.5 + i), 170, sat(t), f=pop(t, t_["gps"] - .15 + i * .1), ang=-14 + 14 * i) for i in (0, 2)]
-    if t > t_["today"]: u = (t - t_["today"]) / 3.2; it.append(Fly(lerp(-800, 700, u), -40, 400, 130, jet3(120, "airliner", (236, 238, 240), None, t), f=clamp((t - t_["today"]) / .2), ang=-4))
+    it += [Fly(lerp(-330, 330, i / 2), 60 - 120 * (i % 2), 560 + 14 * math.sin(t * 1.5 + i), 170, sat(t), f=pop(t, t_["gps"] - .15 + i * .1), ang=-14 + 14 * i) for i in (0, 2)]
+    if t > t_["today"]: u = (t - t_["today"]) / 3.2; it.append(Fly(lerp(-800, 700, u), -40, 400, 130, jetliner(t, 120), f=clamp((t - t_["today"]) / .2), ang=-4))
     if t > t_["ships"] - .5: it.append(Cut(-330, -220, 260, 170, lambda c: (c.scale(1.4, 1.4), boat(t)(c)), f=pop(t, t_["ships"] - .3)))
     if t > t_["you"] - .5: it.append(Cut(300, -230, 200, 260, civ(1, t, -50, -1, .04, 100), f=pop(t, t_["you"] - .25)))
     return it
@@ -109,7 +108,7 @@ def mapitems(t):
         it.append(Cut(MID[0] - 130, -MID[1] - 330, 460, 800, smartphone(t, 1.05, clamp(upop(t - t_["dot"] + .3), 0, 1.15)), f=pop(t, -.25, t_["l2"] + .05)))
         lo = t > t_["free"]; x = lerp(620, 190, ease((t - t_["free"] - .1) / 2.0)); lo and it.append(Fly(MID[0] + x, -MID[1] + 60 + 60 * math.sin(t * 1.3), 200, 200, jumbo(t, 130), f=pop(t, t_["free"] + .1, t_["l2"] + .05), ang=190 + 22 * math.sin(t * 1.7)))
     elif t < V2[0] + .2:
-        p, u = REAL, prog(t); x, y = pos_on(p, u); it.append(Fly(x, -y, 110, 150, jumbo(t, 92), f=pop(t, t_["korean"] - .3), ang=heading(p, u)))
+        p, u = REAL, prog(t); x, y = pos_on(p, u); it.append(Fly(x, -y, 110, 150, jumbo(t, 92), f=pop(t, t_["l2"] + .3), ang=heading(p, u)))
     elif t < V6[0] and t > V5[1]:
         it += [Fly(BE[0] + dx, -BE[1] + dy, 420, 190, sat(t), f=pop(t, t_["civil"] - .3 + i * .12), ang=-12 + 12 * i) for i, (dx, dy) in enumerate(((-420, -60), (0, 160), (420, -60)))]
     if t_["l7"] < t < t_["civil"]: it.append(Cut(BE[0], -BE[1] - 260, 420, 460, lambda c: calendar(c, 0, 0, 330, "SEPTEMBER", "16" if t > t_["white"] - .35 else "1", 1.0, 0, t - t_["white"] + .35), f=pop(t, t_["l7"] + .1, t_["civil"] - .25)))
@@ -126,13 +125,13 @@ def hud(c, t):
             if t >= t_[k] - .08: v, a0 = n, t_[k]
         board(c, [("KM OFF COURSE", f"{v}", True, t - a0 + .08)], .13, 122, (240, 80, 60) if v > 100 else GOLD)
 Q = lambda st: (lambda dx, dy, d, yaw, pit, z: pose(st, dx, dy, d, yaw, pit, z)); QB, QS, QC = Q(BE), Q(SK), Q(SE)
-CAMZ = [(-.01, MID[0] + 60, MID[1] + 70, 2100, -6, 56, 0), (t_["free"], MID[0] - 20, MID[1] + 30, 1850, 5, 51, 0), (t_["l2"] + .1, MID[0] + 20, MID[1] + 20, 1750, 6, 50, 0), (t_["korean"], AN[0] - 260, AN[1] + 160, 1700, 0, 57, 0), (t_["seoul"], MID[0] - 200, MID[1] + 80, 3300, 0, 60, 0),
+CAMZ = [(-.01, MID[0] + 60, MID[1] + 70, 2100, -6, 56, 0), (t_["free"], MID[0] - 20, MID[1] + 30, 1850, 5, 51, 0), (t_["l2"] + .1, MID[0] + 20, MID[1] + 20, 1750, 6, 50, 0), (t_["korean"], AN[0] - 260, AN[1] + 160, 1700, 0, 57, 0), (t_["seoul"], -350, MID[1] + 120, 3100, 0, 60, 0),
         (V1[0] + .55, *QB(0, 0, 2000, -5, 38, 90)), (t_["wrong"], *QB(0, 60, 1500, 6, 30, 140)), (V1[1], *QB(0, 70, 1300, 8, 28, 150)), (t_["n11"] + .75, BE[0] + 40, BE[1] - 60, 1800, 0, 58, 0), (t_["n110"] + .4, 0, BE[1] + 60, 1900, 4, 57, 0), (t_["soviet"], -330, -1330, 1700, -4, 56, 0),
         (V2[0] + .45, *QS(40, 0, 2050, -6, 44, 160)), (t_["warning"], *QS(150, -40, 1500, 7, 38, 210)), (t_["all"], *QS(60, -20, 1450, -5, 37, 200)), (V2[1], *QS(0, 20, 1650, 0, 33, 60)), (WI[0] + .5, -330, -1270, 3000, 0, 61, 0), (WI[1] - .1, -520, -1170, 2700, -4, 58, 0),
-        (V5[0] + .2, *QB(0, 20, 1950, 5, 36, 110)), (V5[1], *QB(0, 60, 1450, -7, 29, 160)), (t_["white"], BE[0], BE[1] + 60, 2100, 0, 56, 90), (t_["gps"] - .75, BE[0], BE[1] + 40, 1950, 4, 53, 100), (V6[0] + .45, *QC(0, -20, 2050, -5, 36, 160)), (t_["ships"], *QC(0, 40, 1650, 6, 29, 200)), (99, *QC(0, 60, 1550, 8, 28, 200))]
+        (V5[0] + .2, *QB(0, 20, 1950, 5, 36, 110)), (V5[1] - .32, *QB(0, 60, 1450, -7, 29, 160)), (t_["white"], BE[0], BE[1] + 60, 2100, 0, 56, 90), (t_["gps"] - .75, BE[0], BE[1] + 40, 1950, 4, 53, 100), (V6[0] + .45, *QC(0, -20, 2050, -5, 36, 160)), (t_["ships"], *QC(0, 40, 1650, 6, 29, 200)), (99, *QC(0, 60, 1550, 8, 28, 200))]
 WASHES = [WI]
 HUD = [("YOUR BLUE DOT", .05, t_["free"] - .1, .13, 126, INK, GOLD), ("BECAUSE ONE PLANE GOT LOST", t_["free"] - .1, t_["l2"] - .02, .13, 84, WH, RED), ("1 SEPTEMBER 1983", t_["l2"] + .1, t_["korean"] - .1, .13, 108, INK, GOLD), ("KOREAN AIR LINES 007", t_["korean"] - .1, t_["invest"] - .05, .13, 96, INK, GOLD), ("THE AUTOPILOT, MOST LIKELY", t_["invest"] - .05, t_["wrong"] - .1, .13, 84, INK, GOLD), ("ONE WRONG SETTING", t_["wrong"] - .1, t_["nobody"] - .1, .13, 104, WH, RED), ("NOBODY NOTICED", t_["nobody"] - .1, t_["n11"] - .1, .13, 118, WH, RED),
        ("OVER SOVIET TERRITORY", t_["soviet"] - .15, t_["l4"], .13, 98, WH, RED), ("A SOVIET FIGHTER", t_["l4"], t_["warning"] - .15, .13, 112, INK, GOLD), ("WARNING SHOTS", t_["warning"] - .15, t_["jumbo"] - .05, .13, 118, INK, GOLD), ("THE JUMBO FLIES ON", t_["jumbo"] - .05, t_["missiles"] - .45, .13, 104, INK, GOLD), ("2 MISSILES", t_["missiles"] - .45, t_["all"] - .1, .13, 126, WH, RED), ("269 LIVES", t_["n269"] - .1, t_["l5"] - .05, .13, 126, WH, INK),
-       ("WHEN IT ALWAYS WORKS...", t_["l6"] + .1, t_["stop"] - .1, .13, 94, INK, GOLD), ("...WE STOP CHECKING", t_["stop"] - .1, V5[1] + .1, .13, 100, WH, RED), ("2 WEEKS LATER", t_["l7"] + .1, t_["civil"] - .2, .13, 118, INK, GOLD), ("SATELLITE NAVIGATION FOR ALL", t_["civil"] - .2, t_["gps"] - .15, .13, 80, INK, GOLD), ("GPS", t_["gps"] - .15, t_["you"] - .1, .13, 150, WH, (40, 120, 60))]
+       ("WHEN IT ALWAYS WORKS...", t_["l6"] + .1, t_["stop"] - .1, .13, 94, INK, GOLD), ("...WE STOP CHECKING", t_["stop"] - .1, V5[1] + .1, .13, 100, WH, RED), ("2 WEEKS LATER", t_["l7"] + .24, t_["civil"] - .2, .13, 118, INK, GOLD), ("SATELLITE NAVIGATION FOR ALL", t_["civil"] - .2, t_["gps"] - .15, .13, 80, INK, GOLD), ("GPS", t_["gps"] - .15, t_["you"] - .1, .13, 150, WH, (40, 120, 60))]
 STAMPS = [("WHAT IF?", WI[0], WI[1], .13, 160, WH, -6), ("AND YOU.", t_["you"] - .1, 999, .12, 140, GOLD, 4)]
 runzoom(globals())

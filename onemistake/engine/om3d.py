@@ -258,9 +258,21 @@ def zoomcam(keys, t):
             if max(a[3], b[3]) / min(a[3], b[3]) > 1.6: w = (d - a[3]) / (b[3] - a[3])
             sp = abs(math.log(b[3] / a[3])) * (30 * u * u * (1 - u) ** 2) / (b[0] - a[0]); return [lerp(a[1], b[1], w), lerp(a[2], b[2], w), d, lerp(a[4], b[4], e), lerp(a[5], b[5], e), lerp(a[6], b[6], e)], sp * (1 if b[3] < a[3] else -1)
     return list(keys[-1][1:]), 0.0
+def longer(hud, mn=.95):
+    """no title shorter than mn seconds: time is taken from a neighbour that touches it and has some to spare"""
+    h = sorted([list(q) for q in hud], key=lambda q: q[1])
+    for i, q in enumerate(h):
+        need = mn - (q[2] - q[1])
+        for j in (i - 1, i + 1):
+            if need <= 0 or not 0 <= j < len(h): continue
+            n_ = h[j]
+            if j < i and abs(n_[2] - q[1]) < .13: x = min(need, max(0, n_[2] - n_[1] - 1.0)); n_[2] -= x; q[1] -= x; need -= x
+            if j > i and abs(q[2] - n_[1]) < .13: x = min(need, max(0, n_[2] - n_[1] - 1.0)); n_[1] += x; q[2] += x; need -= x
+        if need > .16: print("SHORT TITLE", q[0], round(q[2] - q[1], 2), file=sys.stderr)
+    return [tuple(q) for q in h]
 def runzoom(S):
     """S: STOPS [dict(at, land(first t), leave(last t), ground(c), items(t, side), haze=(r,g,b))], CAMZ keys, ROUTES(c, t, a)"""
-    surf = skia.Surface(W, H); ST_ = S["STOPS"]; json.dump([k[0] for k in S["CAMZ"]], open(f"{PRJ}/audio/camkeys.json", "w")); SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CU = skia.SamplingOptions(skia.CubicResampler.Mitchell())
+    S["HUD"] = longer(S["HUD"]); surf = skia.Surface(W, H); ST_ = S["STOPS"]; json.dump([k[0] for k in S["CAMZ"]], open(f"{PRJ}/audio/camkeys.json", "w")); SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CU = skia.SamplingOptions(skia.CubicResampler.Mitchell())
     rg = np.random.default_rng(3); RT = skia.ColorType.kRGBA_8888_ColorType
     def tile(n, f): a = f(n); return skia.Image.fromarray(np.dstack([np.clip(a, 0, 255).astype(np.uint8), np.full((n, n), 255, np.uint8)]), colorType=RT).withDefaultMipmaps()
     def wood(n): w = np.full((n, n, 3), (92, 62, 42), np.float32); return w + cv2.GaussianBlur(rg.standard_normal((n, n)).astype(np.float32), (0, 0), 1.2)[..., None] * 9 + cv2.resize(cv2.GaussianBlur(rg.standard_normal((n, 6)).astype(np.float32), (0, 0), 1), (n, n))[..., None] * 12
@@ -270,6 +282,7 @@ def runzoom(S):
     wsh = tile(512, wood).makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, SO, skia.Matrix.Scale(3, 3)); gsh = tile(1024, grain).makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, SO, skia.Matrix.Scale(1.4, 1.4))
     bs = skia.Surface(X1 - X0, Y1 - Y0); bc = bs.getCanvas(); bc.translate(-X0, -Y0); bc.drawImage(tex, X0, Y0)
     for key, fl, a0, a1, *bx in S["FLAGS"]: fill_flag(bc, key, fl, 1.0, bx[0] if bx else None)
+    if "PRINT" in S: S["PRINT"](bc)                        # extra flags printed on the map (clipped paths break in strong perspective)
     mimg = bs.makeImageSnapshot().withDefaultMipmaps(); tsh = mimg.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, SO, skia.Matrix.Translate(X0, Y0)); F0, B0 = Frame3(0, True), Frame3(180, False); ey = v3(0, -1, 0); ex = v3(1, 0, 0); RR = S.get("R", 5200)
     LV = []                                                  # street-level print baked to two images per stop (far: coarse + feathered into the map, near: sharp)
     for stp in ST_:

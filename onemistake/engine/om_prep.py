@@ -13,11 +13,14 @@ ALLN = [g["properties"]["name"] for g in json.load(open(f"{AT}/countries-{res}.j
 keep = sorted(set(json.loads(json.dumps(cf.get("keep", [])))) | {n for g in cf["groups"].values() for n in g})
 pr = {"type": "mercator", "lon0": L0}
 fr = [max(b[0] - 12, L0 - 178), max(b[1] - 6, -80), min(b[2] + 12, L0 + 178), min(b[3] + 5, 84)]
+if fr[0] < -180 or fr[2] > 180: fr = [-180, fr[1], 180, fr[3]]      # map across the date line
 json.dump({"maps": [{"name": "c", "source": f"{AT}/countries-{res}.json", "object": "countries", "projection": pr, "frame": fr, "keep": sorted(set(ALLN)), "places": cf["places"]}]}, open(f"{PRJ}/map.json", "w"))
 subprocess.run(["python3", f"{SK}/make_map.py", "--project", PRJ], check=True)
 md = json.load(open(f"{PRJ}/assets/prep/map_c.json"))
-def ll(lat, lon): return math.radians(lon - L0) * K, -math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * K
-X0, Y1 = ll(b[1], b[0]); X1, Y0 = ll(b[3], b[2]); X0, Y0, X1, Y1 = [int(v) for v in (X0, Y0, X1, Y1)]; W, H = X1 - X0, Y1 - Y0
+def wrap180(d): return (d + 180) % 360 - 180
+def ll_raw(lat, lon): return math.radians(lon - L0) * K, -math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * K
+def ll(lat, lon): return math.radians(wrap180(lon - L0)) * K, -math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * K
+X0, Y1 = ll_raw(b[1], b[0]); X1, Y0 = ll_raw(b[3], b[2]); X0, Y0, X1, Y1 = [int(v) for v in (X0, Y0, X1, Y1)]; W, H = X1 - X0, Y1 - Y0
 pts = {n: ll(*v[:2]) for n, v in {**cf["places"], **cf["cities"]}.items()}
 def polys(rings):
     out = []; WW = 2 * math.pi
@@ -29,6 +32,9 @@ def polys(rings):
             elif prev - x > math.pi: off += WW
             prev = x; q.append(((x + off) * K, y * K))
         p = Polygon(q).buffer(0)
+        if not p.is_empty:                             # copy nearest to the map centre
+            from shapely.affinity import translate
+            cx_ = p.centroid.x; p = translate(p, -round(cx_ / (WW * K)) * WW * K)
         if not p.is_empty: out.append(p)
     return out
 def merge(rings_list, grow=0.0):

@@ -1,1 +1,5 @@
 __pycache__/
+projects/*/out/
+projects/*/assets/prep/
+projects/*/audio/raw/
+projects/*/audio/sfx.wav

@@ -1,0 +1,54 @@
+{
+ "title": "The Pretend War",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "In 1983, one of the Cold War's scariest moments was only pretend.",
+   "vo": "In nineteen eighty-three, one of the Cold War's scariest moments was only pretend.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, that November, NATO practised going to nuclear war, in an exercise called Able Archer. Secret codes. Radio silence. A pretend climb to the highest alert.",
+   "vo": "You see, that November, NATO practised going to nuclear war, in an exercise called Able Archer. Secret codes. Radio silence. A pretend climb to the highest alert.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "It looked a little too real. Soviet nuclear-capable planes go on high alert. Moscow isn't sure it's pretend.",
+   "vo": "It looked a little too real. Soviet nuclear-capable planes go on high alert. Moscow isn't sure it's pretend.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "American intelligence chief Leonard Perroots gets the reports. His boss asks: should we load up too? Perroots watches. Carefully. Day 1. Day 2. Day 3. Day 4. Day 5. It ends.",
+   "vo": "American intelligence chief Leonard Perroots gets the reports. His boss asks: should we load up too? Perroots watches. Carefully. Day one. Day two. Day three. Day four. Day five. It ends.",
+   "gap_after": 0.3
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "What if he had answered alert with alert?",
+   "vo": "What if he had answered alert with alert?",
+   "gap_after": 0.22
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "You see, fear is contagious. When one side gets nervous, and the other side shows its muscles, both feel proven right.",
+   "vo": "You see, fear is contagious. When one side gets nervous, and the other side shows its muscles, both feel proven right.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Years later, a secret review warned that relations had been on a hair trigger. And almost nobody knew.",
+   "vo": "Years later, a secret review warned that relations had been on a hair trigger. And almost nobody knew.",
+   "gap_after": 0.22
+  }
+ ]
+}

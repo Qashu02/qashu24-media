@@ -109,6 +109,10 @@ def crickets(a, b, g=0.05):
         for j in range(3): tt = Tt(0.028); put(np.sin(2 * np.pi * 4300 * tt) * np.sin(np.pi * tt / 0.028) * g, k + j * 0.042, 0.4)
         k += 0.42
 def run_up(t, n, step=0.06, g=0.42, k0=0): [plop(t + i * step, k0 + i, g, -0.55 + 1.1 * ((i * 7) % n) / n) for i in range(n)]
+def land(t): slide(t - .22, .24, 1050, 420, .05); splat(t + .04, .30)          # arriving at a place
+def flat(t): plop(t - .08, 0, .22)                                           # figures fold down
+def pops(t, n, k0=0, step=.115): run_up(t, min(n, 7), step, .42, k0)          # clean single pops, never more than 7
+def visit(a, n=7, k0=0): land(a); pops(a + .06, n, k0)
 def duck(depth=0.30):
     """effects step back while the narrator speaks, and come up in the gaps"""
     import subprocess

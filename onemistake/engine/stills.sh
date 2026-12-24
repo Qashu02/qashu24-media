@@ -10,9 +10,9 @@ python3 - $P <<'PY'
 import sys,glob
 from PIL import Image,ImageDraw,ImageFont
 p=sys.argv[1]; fs=sorted(glob.glob(p+"/out/qa/f/*.png")); F=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",22)
-for k in range(0,len(fs),10):
-    g=fs[k:k+10]; W=Image.new("RGB",(400*5,711*((len(g)+4)//5)))
+for k in range(0,len(fs),21):
+    g=fs[k:k+21]; W=Image.new("RGB",(284*7,505*((len(g)+6)//7)))
     for j,f in enumerate(g):
-        im=Image.open(f).resize((398,709)); d=ImageDraw.Draw(im); s=f.split("/s")[-1][:-4]; d.rectangle((0,0,92,28),fill="black"); d.text((4,1),s,font=F,fill="yellow"); W.paste(im,((j%5)*400,(j//5)*711))
-    W.save(f"{p}/out/qa/sheet_{k//10}.jpg",quality=88); print(f"{p}/out/qa/sheet_{k//10}.jpg")
+        im=Image.open(f).resize((282,503)); d=ImageDraw.Draw(im); s=f.split("/s")[-1][:-4]; d.rectangle((0,0,92,28),fill="black"); d.text((4,1),s,font=F,fill="yellow"); W.paste(im,((j%7)*284,(j//7)*505))
+    W.save(f"{p}/out/qa/sheet_{k//21}.jpg",quality=88); print(f"{p}/out/qa/sheet_{k//21}.jpg")
 PY

@@ -1,0 +1,54 @@
+{
+ "title": "One Careless Answer",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "The most guarded border in Europe was opened by a man who hadn't done his homework.",
+   "vo": "The most guarded border in Europe was opened by a man who hadn't done his homework.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, in November 1989, East Germans were fleeing by the thousands. So the government wrote a careful new travel rule, starting the next day.",
+   "vo": "You see, in November nineteen eighty-nine, East Germans were fleeing by the thousands. So the government wrote a careful new travel rule, starting the next day.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "On live TV, spokesman Günter Schabowski reads it from a note nobody explained. A journalist asks: when does it start? \"As far as I know... immediately, without delay.\"",
+   "vo": "On live TV, spokesman Günter Schabowski reads it from a note nobody explained. A journalist asks: when does it start? \"As far as I know... immediately, without delay.\"",
+   "gap_after": 0.22
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Thousands rush to the Wall. \"Open the gate!\" Officer Harald Jäger phones his bosses. No order to open. The crowd keeps growing. So he raises the barrier.",
+   "vo": "Thousands rush to the Wall. \"Open the gate!\" Officer Harald Jäger phones his bosses. No order to open. The crowd keeps growing. So he raises the barrier.",
+   "gap_after": 0.3
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "What if Schabowski had just said: tomorrow?",
+   "vo": "What if Schabowski had just said: tomorrow?",
+   "gap_after": 0.22
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "You see, on live TV, \"I don't know\" feels worse than guessing. So he guessed, and a whole country heard a promise.",
+   "vo": "You see, on live TV, \"I don't know\" feels worse than guessing. So he guessed, and a whole country heard a promise.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "11 months later, Germany was one country again. And Berliners gave the people with hammers a nickname: the wall woodpeckers.",
+   "vo": "Eleven months later, Germany was one country again. And Berliners gave the people with hammers a nickname: the wall woodpeckers.",
+   "gap_after": 0.22
+  }
+ ]
+}

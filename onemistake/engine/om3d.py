@@ -274,10 +274,10 @@ def runzoom(S):
     LV = []                                                  # street-level print baked to two images per stop (far: coarse + feathered into the map, near: sharp)
     for stp in ST_:
         lv = []
-        for R_, px, f0 in ((RR, .4, .60), (1700.0, 1.25, .80)):
-            n = int(2 * R_ * px); sf_ = skia.Surface(n, n); rc = sf_.getCanvas(); rc.scale(px, px); rc.translate(R_, R_); stp["ground"](rc); rc.drawRect(R4(-R_, -R_, R_, R_), P(Shader=gsh, BlendMode=skia.BlendMode.kMultiply))
+        for R_, px, f0, ox_, oy_ in [(RR, .4, .60, 0, 0)] + [(1700.0, 1.25, .80, *q) for q in stp.get("detail", [(0, 0)])]:      # sharp print around every detail centre
+            n = int(2 * R_ * px); sf_ = skia.Surface(n, n); rc = sf_.getCanvas(); rc.scale(px, px); rc.translate(R_ - ox_, R_ - oy_); stp["ground"](rc); rc.translate(ox_, oy_); rc.drawRect(R4(-R_, -R_, R_, R_), P(Shader=gsh, BlendMode=skia.BlendMode.kMultiply))
             rc.drawRect(R4(-R_, -R_, R_, R_), P(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial(skia.Point(0, 0), R_, [C(0, 0, 0, 255), C(0, 0, 0, 255), C(0, 0, 0, 0)], [0, f0, 1])))
-            m = skia.Matrix.Scale(1 / px, 1 / px); m.postTranslate(-R_, -R_); lv.append((R_, sf_.makeImageSnapshot().withDefaultMipmaps().makeShader(skia.TileMode.kDecal, skia.TileMode.kDecal, SO, m)))
+            m = skia.Matrix.Scale(1 / px, 1 / px); m.postTranslate(ox_ - R_, oy_ - R_); lv.append((R_, ox_, oy_, sf_.makeImageSnapshot().withDefaultMipmaps().makeShader(skia.TileMode.kDecal, skia.TileMode.kDecal, SO, m)))
         LV.append(lv)
     def frame(t):
         c = surf.getCanvas(); c.clear(C(60, 40, 28)); (mx, my, d, yaw, pit, tz), sp = zoomcam(S["CAMZ"], t); sh = sum(math.sin((t - a) * 70) * b * (1 - (t - a) / .4) for a, b in S.get("SHAKES", []) if 0 <= t - a < .4)
@@ -296,7 +296,7 @@ def runzoom(S):
         j = min(range(len(ST_)), key=lambda i: math.hypot(ST_[i]["at"][0] - mx, ST_[i]["at"][1] - my)); stp = ST_[j]; ax, ay = stp["at"]; cl = Cam((mx - ax) * QZ, -(my - ay) * QZ + sh, tz, dl, yaw, pit)
         if near_ > 0:
             Ml = cl.plane(v3(0, 0, 0), ex, ey); c.save(); c.concat(Ml)
-            for R_, shd in LV[j]: c.drawPath(front_of(Ml, -R_, -R_, R_, R_, near=220.0), P(Shader=shd, Alphaf=near_))
+            for R_, ox_, oy_, shd in LV[j]: c.drawPath(front_of(Ml, ox_ - R_, oy_ - R_, ox_ + R_, oy_ + R_, near=220.0), P(Shader=shd, Alphaf=near_))
             c.restore()
             hz = near_ * (1 - ease((dl - 2600) / 6000)); hc = stp.get("haze", (226, 212, 180))
             if hz > 0:                                       # soft distance haze over the far paper

@@ -1,0 +1,54 @@
+{
+ "title": "The Ignored Blip",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "America spotted the Pearl Harbor attack 53 minutes early. And was told not to worry.",
+   "vo": "America spotted the Pearl Harbor attack fifty-three minutes early. And was told not to worry.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, on 7 December 1941, two soldiers on a hill in Hawaii are testing a new radar. At 7:02, they see the biggest blip of their lives.",
+   "vo": "You see, on the seventh of December nineteen forty-one, two soldiers on a hill in Hawaii are testing a new radar. At seven oh two, they see the biggest blip of their lives.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "They phone headquarters. But most of the staff has gone to breakfast. The call reaches Lieutenant Kermit Tyler: new, untrained, and expecting American bombers. His answer: \"Don't worry about it.\"",
+   "vo": "They phone headquarters. But most of the staff has gone to breakfast. The call reaches Lieutenant Kermit Tyler: new, untrained, and expecting American bombers. His answer: \"Don't worry about it.\"",
+   "gap_after": 0.22
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "The clock runs. 53 minutes. 40. 20. Then, 183 Japanese planes reach the island.",
+   "vo": "The clock runs. Fifty-three minutes. Forty. Twenty. Then, one hundred eighty-three Japanese planes reach the island.",
+   "gap_after": 0.3
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "What if Tyler had woken everyone up?",
+   "vo": "What if Tyler had woken everyone up?",
+   "gap_after": 0.22
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "You see, when we expect something, our brain grabs the first story that fits. A giant blip looked like good news.",
+   "vo": "You see, when we expect something, our brain grabs the first story that fits. A giant blip looked like good news.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "The next day, America was at war. And the radar's plaque? Today it stands at a beach resort, next to a loading dock.",
+   "vo": "The next day, America was at war. And the radar's plaque? Today it stands at a beach resort, next to a loading dock.",
+   "gap_after": 0.22
+  }
+ ]
+}

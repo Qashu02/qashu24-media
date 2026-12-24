@@ -1,0 +1,54 @@
+{
+ "title": "Torpedoes Nobody Saw",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "America went deeper into the Vietnam War over an attack that probably never happened.",
+   "vo": "America went deeper into the Vietnam War over an attack that probably never happened.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, on 4 August 1964, 2 American destroyers sail through a stormy night, near Vietnam. Suddenly, the screens fill with blips. Torpedoes!",
+   "vo": "You see, on the fourth of August nineteen sixty-four, two American destroyers sail through a stormy night, near Vietnam. Suddenly, the screens fill with blips. Torpedoes!",
+   "gap_after": 0.22
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "They open fire for hours, at targets nobody can see. Torpedo attacks reported: more than 20. Seen from the Maddox: 0.",
+   "vo": "They open fire for hours, at targets nobody can see. Torpedo attacks reported: more than twenty. Seen from the Maddox: zero.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Captain John Herrick starts to doubt. He cables Washington: maybe it was \"freak weather\", and \"overeager sonarmen\". But the next day, American planes are bombing North Vietnam.",
+   "vo": "Captain John Herrick starts to doubt. He cables Washington: maybe it was \"freak weather\", and \"overeager sonarmen\". But the next day, American planes are bombing North Vietnam.",
+   "gap_after": 0.3
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "What if Washington had waited?",
+   "vo": "What if Washington had waited?",
+   "gap_after": 0.22
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "You see, when everyone expects an enemy, every blip looks like one.",
+   "vo": "You see, when everyone expects an enemy, every blip looks like one.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "By 1968, more than 500,000 American troops were in Vietnam. And the spy agency's secret history of that night? It has flying fish in its title.",
+   "vo": "By nineteen sixty-eight, more than five hundred thousand American troops were in Vietnam. And the spy agency's secret history of that night? It has flying fish in its title.",
+   "gap_after": 0.22
+  }
+ ]
+}

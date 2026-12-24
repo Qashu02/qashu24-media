@@ -1,0 +1,71 @@
+{
+  "total_duration": 38.154,
+  "lead_in": 0.12,
+  "tail_out": 0.9,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "America spotted the Pearl Harbor attack 53 minutes early. And was told not to worry.",
+      "vo": "America spotted the Pearl Harbor attack fifty-three minutes early. And was told not to worry.",
+      "start": 0.12,
+      "end": 4.267,
+      "duration": 4.147
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "You see, on 7 December 1941, two soldiers on a hill in Hawaii are testing a new radar. At 7:02, they see the biggest blip of their lives.",
+      "vo": "You see, on the seventh of December nineteen forty-one, two soldiers on a hill in Hawaii are testing a new radar. At seven oh two, they see the biggest blip of their lives.",
+      "start": 4.487,
+      "end": 11.501,
+      "duration": 7.014
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "They phone headquarters. But most of the staff has gone to breakfast. The call reaches Lieutenant Kermit Tyler: new, untrained, and expecting American bombers. His answer: \"Don't worry about it.\"",
+      "vo": "They phone headquarters. But most of the staff has gone to breakfast. The call reaches Lieutenant Kermit Tyler: new, untrained, and expecting American bombers. His answer: \"Don't worry about it.\"",
+      "start": 11.721,
+      "end": 19.963,
+      "duration": 8.242
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "The clock runs. 53 minutes. 40. 20. Then, 183 Japanese planes reach the island.",
+      "vo": "The clock runs. Fifty-three minutes. Forty. Twenty. Then, one hundred eighty-three Japanese planes reach the island.",
+      "start": 20.183,
+      "end": 25.573,
+      "duration": 5.39
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "What if Tyler had woken everyone up?",
+      "vo": "What if Tyler had woken everyone up?",
+      "start": 25.873,
+      "end": 27.061,
+      "duration": 1.188
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "You see, when we expect something, our brain grabs the first story that fits. A giant blip looked like good news.",
+      "vo": "You see, when we expect something, our brain grabs the first story that fits. A giant blip looked like good news.",
+      "start": 27.281,
+      "end": 32.017,
+      "duration": 4.736
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "The next day, America was at war. And the radar's plaque? Today it stands at a beach resort, next to a loading dock.",
+      "vo": "The next day, America was at war. And the radar's plaque? Today it stands at a beach resort, next to a loading dock.",
+      "start": 32.237,
+      "end": 37.254,
+      "duration": 5.017
+    }
+  ]
+}

@@ -20,7 +20,7 @@ RED, GOLD, INK, WH, PAPER = (205, 30, 28), (255, 214, 0), (18, 18, 20), (255, 25
 R4 = skia.Rect.MakeLTRB; RW = skia.Rect.MakeXYWH; FOCUS = 0.47
 def blurp(s): return skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(0.1, s))
 def upop(e): return 0.0 if e <= 0 else (e / 0.25 if e < 0.25 else 1 + 0.15 * math.exp(-(e - 0.25) * 7) * math.cos((e - 0.25) * 20))
-def ll(lat, lon): return math.radians(lon - LON0) * K, -math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * K
+def ll(lat, lon): return math.radians((lon - LON0 + 180) % 360 - 180) * K, -math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * K
 def poly(pts, close=True):
     p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]
     if close: p.close()

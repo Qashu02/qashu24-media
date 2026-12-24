@@ -1,0 +1,54 @@
+{
+ "title": "Blinded By Aurora",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "On the Cold War's most dangerous day, an American pilot got lost. Because the sky was too beautiful.",
+   "vo": "On the Cold War's most dangerous day, an American pilot got lost. Because the sky was too beautiful.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, on 27 October 1962, Charles Maultsby flew a U-2 from Alaska toward the North Pole, to sample the air. Up there, his compass was useless. So he followed the stars.",
+   "vo": "You see, on the twenty-seventh of October nineteen sixty-two, Charles Maultsby flew a U two from Alaska toward the North Pole, to sample the air. Up there, his compass was useless. So he followed the stars.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "But the northern lights washed them out. He drifts more than 1,000 miles off course. Straight into the Soviet Union.",
+   "vo": "But the northern lights washed them out. He drifts more than a thousand miles off course. Straight into the Soviet Union.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Soviet fighters chase him. America sends 2 jets with nuclear missiles to bring him home. His fuel is almost gone. So he switches the engine off. And glides.",
+   "vo": "Soviet fighters chase him. America sends two jets with nuclear missiles to bring him home. His fuel is almost gone. So he switches the engine off. And glides.",
+   "gap_after": 0.3
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "What if Moscow had seen a nuclear strike?",
+   "vo": "What if Moscow had seen a nuclear strike?",
+   "gap_after": 0.22
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "You see, in a crisis, nobody believes in accidents. Every mistake looks like a plan.",
+   "vo": "You see, in a crisis, nobody believes in accidents. Every mistake looks like a plan.",
+   "gap_after": 0.22
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "He made it back to Alaska. So numb, that a bearded giant in a parka had to lift him out of the cockpit.",
+   "vo": "He made it back to Alaska. So numb, that a bearded giant in a parka had to lift him out of the cockpit.",
+   "gap_after": 0.22
+  }
+ ]
+}

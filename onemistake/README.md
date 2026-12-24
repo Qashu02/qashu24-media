@@ -7,6 +7,11 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **THE MAP ITSELF OPENS (owner feedback 2026-12-24, newest, replaces the separate book below):** no book that opens downwards. The
+  paper map splits at the place of the story and its two halves fold open left and right; streets are printed inside, buildings /
+  characters fold up with true shadows; they fold flat, the map closes, the camera flies over the map (dotted red route) to the next
+  place and the map opens there. Loud, real paper sounds on every opening / closing (`omsfx.mapopen / mapclose / rustle`).
+  Engine `om3d.runmap`, sample `projects/moon_attacks_map_10s/` + `style/popup_2026-12-24/the_moon_attacks_map_10s.mp4`.
 - **POP-UP BOOK ON THE MAP (owner request 2026-12-24, newest look, sample sent, waiting for his OK):** a real book lies on the
   paper map; it opens like a copy, the street is printed on the page, buildings / characters / vehicles fold up with true shadows,
   then everything folds flat, the page turns and the next scene pops up; at the end the book closes. 3-5 spreads per Short.

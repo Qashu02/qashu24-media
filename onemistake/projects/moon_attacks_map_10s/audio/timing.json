@@ -1,0 +1,17 @@
+{
+  "total_duration": 10.756,
+  "lead_in": 0.35,
+  "tail_out": 1.15,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "1960. America's brand new radar in Greenland starts screaming: missiles, coming from Russia! The computer is 99.9% sure. But the thing rising over Norway... is the Moon.",
+      "vo": "Nineteen sixty. America's brand new radar in Greenland starts screaming: missiles, coming from Russia! The computer is ninety nine point nine percent sure. But the thing rising over Norway... is the Moon.",
+      "start": 0.35,
+      "end": 9.606,
+      "duration": 9.256
+    }
+  ]
+}

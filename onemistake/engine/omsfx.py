@@ -59,5 +59,17 @@ def fuse(a, b, g=0.05): tt = Tt(b - a); put(hp(rng.standard_normal(len(tt)), 400
 def clonk(t, g=0.35): tt = Tt(0.25); put((np.sin(2 * np.pi * 420 * tt) + 0.6 * np.sin(2 * np.pi * 910 * tt)) * np.exp(-tt * 28) * g, t)
 def shot(t, g=0.5): tt = Tt(0.6); put(rng.standard_normal(len(tt)) * np.exp(-tt * 45) * g + lp(rng.standard_normal(len(tt)), 500) * np.exp(-tt * 9) * g * 0.9, t)
 def debris(t, n_=14): [tick(t + rng.uniform(0.1, 1.4), rng.uniform(0.05, 0.16)) for _ in range(n_)]
+def rustle(a, d, g=0.3, dens=170, lo=1400, hi=7500, pan=0.0, seed=None):
+    """real stiff-paper sound: hundreds of tiny crackles that come in bunches + the body of a big sheet moving"""
+    r = np.random.default_rng(seed if seed is not None else int(a * 1000)); m = int(d * SR); x = np.zeros(m); u = np.linspace(0, 1, m); env = np.sin(np.pi * u) ** 0.7
+    bunch = np.interp(u, np.linspace(0, 1, 14), r.uniform(0.15, 1, 14))
+    for _ in range(int(dens * d)):
+        i = int(r.uniform(0, 1) * (m - 900)); L_ = int(r.uniform(60, 800)); f = r.uniform(1200, 6500); tt_ = np.arange(L_) / SR; x[i:i + L_] += (r.standard_normal(L_) * 0.6 + np.sin(2 * np.pi * f * tt_ + r.uniform(0, 6))) * np.exp(-tt_ * r.uniform(200, 900)) * r.uniform(0.2, 1) ** 2 * bunch[i]
+    x = bp(x, lo, hi) * 1.6 + bp(r.standard_normal(m), 900, 4200) * bunch * 0.16 + lp(r.standard_normal(m), 260) * 0.5; put(x * env * g, a, pan)
+def mapopen(a, d=0.5, g=0.55):
+    """a big paper map folding open: two halves left and right, then both flap down flat"""
+    rustle(a - 0.08, d + 0.12, g, pan=-0.45, seed=int(a * 100)); rustle(a - 0.05, d + 0.12, g, pan=0.45, seed=int(a * 100) + 1)
+    for k, v in ((0.0, 1.0), (0.13, 0.35)): tt = Tt(0.22); put((lp(rng.standard_normal(len(tt)), 1300) * np.exp(-tt * 34) + bp(rng.standard_normal(len(tt)), 1500, 6000) * np.exp(-tt * 60) * 0.7 + np.sin(2 * np.pi * 95 * tt) * np.exp(-tt * 26) * 0.5) * g * v, a + d - 0.03 + k)
+def mapclose(a, d=0.42, g=0.5): rustle(a, d, g, pan=-0.3, seed=int(a * 100) + 2); rustle(a, d, g * 0.8, pan=0.3, seed=int(a * 100) + 3); tt = Tt(0.25); put((lp(rng.standard_normal(len(tt)), 1100) * np.exp(-tt * 28) + np.sin(2 * np.pi * 80 * tt) * np.exp(-tt * 22) * 0.6) * g * 1.1, a + d - 0.03)
 def save():
     mix = np.stack([L, R], 1); peak = np.abs(mix).max(); mix = mix * (0.98 / peak if peak > 0.98 else 1); sf.write(OUT, mix.astype(np.float32), SR); print("wrote", OUT, round(float(peak), 3))

@@ -165,3 +165,85 @@ def run3(S):
     t1 = A.t1 if A.t1 is not None else DUR; ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", A.out], stdin=subprocess.PIPE)
     for i in range(int(round(A.t0 * FPS)), int(math.ceil(t1 * FPS - 1e-6))): ff.stdin.write(frame(i / FPS).tobytes())
     ff.stdin.close(); ff.wait(); print("wrote", A.out)
+# ================ the map itself opens (owner rule 2026-12-24, second round: no separate book)
+WX, WY = 500.0, 760.0                                        # half size of the opening in the map
+def door_phi(t, t0, t1, d=0.5, dc=0.42):
+    """0 = closed (plain map) .. 180 = both halves folded back flat on the map"""
+    if t < t0 or t > t1 + dc: return 0.0
+    if t > t1: u = (t - t1) / dc; return 180 * (1 - u * u * (2.2 - 1.2 * u))
+    u = (t - t0) / d
+    return 180 * ease(u) if u < 1 else 180 - 13 * abs(math.sin((u - 1) * 7)) * math.exp(-(u - 1) * 4.5)
+def runmap(S):
+    """S: STOPS [dict(at=(map x, map y), open, close, art(c), items(t, side))]; CAM keys (t, stop index or None, x, y, z, dist, yaw, pitch) relative to that stop; ROUTES(c, t) on the map"""
+    surf = skia.Surface(W, H); ST_ = S["STOPS"]; json.dump([k[0] for k in S["CAM"]], open(f"{PRJ}/audio/camkeys.json", "w"))
+    keys = [(k[0], (ST_[k[1]]["at"][0] if k[1] is not None else 0) + k[2], (-ST_[k[1]]["at"][1] if k[1] is not None else 0) + k[3], *k[4:]) for k in S["CAM"]]
+    rg = np.random.default_rng(3); wd = np.full((512, 512, 3), (92, 62, 42), np.float32); wd += cv2.GaussianBlur(rg.standard_normal((512, 512)).astype(np.float32), (0, 0), 1.2)[..., None] * 9 + cv2.resize(cv2.GaussianBlur(rg.standard_normal((512, 6)).astype(np.float32), (0, 0), 1), (512, 512))[..., None] * 12
+    SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); wsh = skia.Image.fromarray(np.dstack([np.clip(wd, 0, 255).astype(np.uint8), np.full((512, 512), 255, np.uint8)]), colorType=skia.ColorType.kRGBA_8888_ColorType).makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, SO, skia.Matrix.Scale(3, 3))
+    bs = skia.Surface(X1 - X0, Y1 - Y0); bc = bs.getCanvas(); bc.translate(-X0, -Y0); bc.drawImage(tex, X0, Y0)
+    for key, fl, a0, a1, *bx in S["FLAGS"]: fill_flag(bc, key, fl, 1.0, bx[0] if bx else None)
+    for x in np.arange(X0 + 520, X1, 700): bc.drawRect(R4(x - 3, Y0, x + 3, Y1), P(Color=C(90, 60, 30, 46))); bc.drawRect(R4(x + 3, Y0, x + 14, Y1), P(Color=C(255, 248, 226, 60)))        # folds of a real folded map
+    for y in np.arange(Y0 + 480, Y1, 760): bc.drawRect(R4(X0, y - 3, X1, y + 3), P(Color=C(90, 60, 30, 46))); bc.drawRect(R4(X0, y + 3, X1, y + 14), P(Color=C(255, 248, 226, 60)))
+    mimg = bs.makeImageSnapshot().withDefaultMipmaps(); msh = lambda dx, dy: mimg.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, SO, skia.Matrix.Translate(X0 - dx, Y0 - dy)); tsh = msh(0, 0)
+    F0, B0 = Frame3(0, True), Frame3(180, False); ey = v3(0, -1, 0); ez = v3(0, 0, 1)
+    def door(c, cam, sd, ph, stp):
+        a = math.radians(ph); d = v3(-sd * math.cos(a), 0, math.sin(a)); n = v3(sd * math.sin(a), 0, math.cos(a)); O = v3(sd * WX, 0, 0.6 if ph < 90 else 2.0); ax, ay = stp["at"]; outer = float(n @ (cam.pos_l - O - d * WX / 2)) > 0; sh = .34 * abs(math.sin(a))
+        c.save(); c.concat(cam.plane(O, d, ey) if outer else cam.plane(O, -d, ey))
+        if outer:                                            # printed side: the map
+            c.save(); 
+            if sd > 0: c.scale(-1, 1)
+            r = R4(0, -WY, WX, WY) if sd < 0 else R4(-WX, -WY, 0, WY); c.drawRect(r, P(Shader=msh(ax + sd * WX, ay))); c.drawRect(r, P(Color=C(20, 12, 4, 255 * sh))); c.restore()
+        else:                                                # inside: the scene goes on
+            c.save()
+            if sd > 0: c.scale(1, 1)
+            r = R4(-WX, -WY, 0, WY); c.save()
+            if sd > 0: c.scale(-1, 1)
+            c.translate(-sd * WX if sd > 0 else WX, 0); c.clipRect(R4(-2 * WX, -WY, -WX, WY) if sd < 0 else R4(WX, -WY, 2 * WX, WY)); stp["art"](c); c.restore(); c.drawRect(r, P(Color=C(20, 12, 4, 255 * sh)))
+            g = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(-60, 0)], [C(60, 40, 20, 100), C(60, 40, 20, 0)]); c.drawRect(r, P(Shader=g)); c.restore()
+        r = R4(0, -WY, WX, WY) if outer else R4(-WX, -WY, 0, WY); c.drawRect(r, P(Color=C(*PAPER), Style=ST, StrokeWidth=7)); c.restore()
+    def door_shadow(c, cam, sd, ph):
+        a = math.radians(ph); h = math.sin(a) * WX; tip = sd * WX - sd * math.cos(a) * WX; q = [(sd * WX, -WY), (tip + LX * h, -WY - LY * h), (tip + LX * h, WY - LY * h), (sd * WX, WY)]
+        if ph > 120: q = [(sd * WX, -WY + 4), (tip + LX * h + 12, -WY - LY * h + 6), (tip + LX * h + 12, WY - LY * h + 14), (sd * WX, WY + 14)]
+        c.save(); c.concat(cam.plane(v3(0, 0, .3), v3(1, 0, 0), ey)); c.drawPath(poly(q), P(Color=C(26, 14, 6, 120), MaskFilter=blurp(8))); c.restore()
+    def frame(t):
+        c = surf.getCanvas(); c.clear(C(60, 40, 28)); k = camera(keys, t); sh = sum(math.sin((t - a) * 70) * b * (1 - (t - a) / .4) for a, b in S.get("SHAKES", []) if 0 <= t - a < .4); k[0] += sh; k[2] += sh; cam = Cam(*k)
+        M = cam.plane(v3(0, 0, 0), v3(1, 0, 0), ey); c.save(); c.concat(M); vis = lambda *q: front_of(M, *q); c.drawPath(vis(X0 - 5000, Y0 - 5000, X1 + 5000, Y1 + 5000), P(Shader=wsh)); c.drawPath(vis(X0 + 26, Y0 + 30, X1 + 34, Y1 + 40), P(Color=C(20, 10, 4, 130))); c.drawPath(vis(X0, Y0, X1, Y1), P(Shader=tsh)); c.drawPath(vis(X0, Y0, X1, Y1), P(Color=C(240, 226, 196), Style=ST, StrokeWidth=12)); c.clipPath(vis(X0, Y0, X1, Y1)); S["ROUTES"](c, t); c.restore()
+        T0 = cam.t.copy()
+        for stp in ST_:
+            ph = door_phi(t, stp["open"], stp["close"]); off = v3(stp["at"][0], -stp["at"][1], 0); cam.t = T0 + cam.M @ off; cam.pos_l = cam.pos - off
+            if ph <= 0.5: continue
+            pos = cam.pos; cam.pos = cam.pos_l
+            c.save(); c.concat(cam.plane(v3(0, 0, 0), v3(1, 0, 0), ey)); r = R4(-WX, -WY, WX, WY); c.save(); c.clipRect(r); stp["art"](c)
+            for p0, p1 in (((-WX, 0), (-WX + 46, 0)), ((0, -WY), (0, -WY + 60))): c.drawRect(r, P(Shader=skia.GradientShader.MakeLinear([skia.Point(*p0), skia.Point(*p1)], [C(40, 24, 10, 130), C(40, 24, 10, 0)])))
+            if ph < 90: c.drawRect(r, P(Color=C(24, 14, 6, 120 * math.cos(math.radians(ph)))))
+            c.restore(); c.restore()
+            if ph >= 90:
+                for sd in (-1, 1): door_shadow(c, cam, sd, ph)
+                for sd in (-1, 1): door(c, cam, sd, ph, stp)
+            its = [(fr, q) for fr, side in ((B0, "back"), (F0, "front")) for q in stp["items"](t, side) if q.f > .02]; its.sort(key=lambda z: -z[1].key)
+            for fr, q in its: q.shade(c, cam, fr)
+            for fr, q in its: q.draw(c, cam, fr)
+            if ph < 90:
+                for sd in (-1, 1): door_shadow(c, cam, sd, ph)
+                for sd in (-1, 1): door(c, cam, sd, ph, stp)
+            cam.pos = pos
+        cam.t = T0
+        if "over" in S: S["over"](c, t, cam)
+        rgb = surf.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(np.float32); c.clear(C(0, 0, 0))
+        sm = cv2.resize(cv2.GaussianBlur(cv2.resize(rgb, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.8 * Z), (W, H), interpolation=cv2.INTER_LINEAR); rgb = (rgb * (1 - DOF * .8) + sm * DOF * .8) * VIG
+        c.drawImage(skia.Image.fromarray(np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), np.full((H, W), 255, np.uint8)]), colorType=skia.ColorType.kRGBA_8888_ColorType), 0, 0)
+        if not A.nohud:
+            for text, a, b, fy, size, fg, bar in S["HUD"]:
+                if a <= t < b: title(c, text, fy, size, fg, bar, t - a, min(1, (t - a) * 8, (b - t) * 8))
+            if "hud" in S: S["hud"](c, t)
+            for text, a, b, fy, size, rgb_, rot in S["STAMPS"]:
+                if a <= t < b: stampt(c, text, fy, size, rgb_, t - a, rot)
+            if A.subs: subword(c, t)
+        if t > DUR - 0.12: c.drawRect(RW(0, 0, W, H), P(Color=C(0, 0, 0, 255 * clamp((t - DUR + 0.12) / 0.12))))
+        return surf.makeImageSnapshot().toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)
+    if A.stills:
+        os.makedirs(A.out, exist_ok=True)
+        for v in A.stills.split(","): t = float(v); cv2.imwrite(f"{A.out}/s{t:06.2f}.png", cv2.cvtColor(frame(t), cv2.COLOR_RGBA2BGR))
+        return
+    t1 = A.t1 if A.t1 is not None else DUR; ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", A.out], stdin=subprocess.PIPE)
+    for i in range(int(round(A.t0 * FPS)), int(math.ceil(t1 * FPS - 1e-6))): ff.stdin.write(frame(i / FPS).tobytes())
+    ff.stdin.close(); ff.wait(); print("wrote", A.out)

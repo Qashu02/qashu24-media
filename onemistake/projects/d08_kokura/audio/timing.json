@@ -1,0 +1,76 @@
+{
+ "total_duration": 41.365,
+ "dummy": true,
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "One grey morning changed the fate of 2 cities.",
+   "vo": "One grey morning changed the fate of two cities.",
+   "gap_after": 0.22,
+   "start": 0.15,
+   "end": 2.558,
+   "duration": 2.408
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, on 9 August 1945, an American bomber carries the second atomic bomb to Kokura, a factory city in Japan. The orders: drop it only if you can see the target.",
+   "vo": "You see, on the ninth of August nineteen forty-five, an American bomber carries the second atomic bomb to Kokura, a factory city in Japan. The orders: drop it only if you can see the target.",
+   "gap_after": 0.22,
+   "start": 2.778,
+   "end": 12.352,
+   "duration": 9.574
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "But Kokura is hidden by haze and smoke. Run 1. Nothing. Run 2. Nothing. Run 3. Nothing.",
+   "vo": "But Kokura is hidden by haze and smoke. Run one. Nothing. Run two. Nothing. Run three. Nothing.",
+   "gap_after": 0.22,
+   "start": 12.572,
+   "end": 17.631,
+   "duration": 5.059
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "A fuel pump has failed. The fuel keeps falling. Anti-aircraft fire creeps closer. So the bomber turns away. Toward Nagasaki.",
+   "vo": "A fuel pump has failed. The fuel keeps falling. Anti-aircraft fire creeps closer. So the bomber turns away. Toward Nagasaki.",
+   "gap_after": 0.3,
+   "start": 17.851,
+   "end": 23.479,
+   "duration": 5.628
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "What if the sky had been clear?",
+   "vo": "What if the sky had been clear?",
+   "gap_after": 0.22,
+   "start": 23.779,
+   "end": 25.674,
+   "duration": 1.895
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "You see, we imagine history is decided in big rooms, by powerful people. That morning, it came down to a grey sky that nobody chose.",
+   "vo": "You see, we imagine history is decided in big rooms, by powerful people. That morning, it came down to a grey sky that nobody chose.",
+   "gap_after": 0.22,
+   "start": 25.894,
+   "end": 32.804,
+   "duration": 6.91
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "6 days later, Japan announced its surrender. And in Japan, \"Kokura's luck\" came to mean escaping a terrible fate, by pure chance.",
+   "vo": "Six days later, Japan announced its surrender. And in Japan, \"Kokura's luck\" came to mean escaping a terrible fate, by pure chance.",
+   "gap_after": 0.22,
+   "start": 33.024,
+   "end": 39.165,
+   "duration": 6.141
+  }
+ ]
+}

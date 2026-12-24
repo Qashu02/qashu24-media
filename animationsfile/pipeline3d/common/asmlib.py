@@ -9,12 +9,12 @@ def squeeze(y,mx=.11,th=.01):
         run=run+1 if e[i] else 0
         if run*.01<=mx:o.append(y[i*h:(i+1)*h])
     return np.concatenate(o)
-def est(cap):return .16+sum(len(w.strip('.,!?'))/17.5+.045+(.16 if w.endswith('...') else .05 if w[-1] in '.,!?' else 0) for w in cap.split())
+def est(cap,tp=1):return (.16+sum(len(w.strip('.,!?'))/17.5+.045+(.16 if w.endswith('...') else .05 if w[-1] in '.,!?' else 0) for w in cap.split()))*(1.3/tp if tp>1 else 1)
 def build(L,PD,TAIL,years=()):
     """L: (who,src,a,b,tempo,gap,caption,gain); a None or missing src file -> estimated length, silent"""
     out=[np.zeros(int(.04*SR),'f4')];t=.04;P=[];S=[]
     for k,(w,s,a,b,tp,gap,cap,g) in enumerate(L):
-        if a is None or not os.path.exists(s+'.wav'):y=np.zeros(int(est(cap)*SR),'f4')
+        if a is None or not os.path.exists(s+'.wav'):y=np.zeros(int(est(cap,tp)*SR),'f4')
         else:
             x,_=sf.read(s+'.wav');x=x[int(a*SR):int(b*SR)];sf.write('_i.wav',x,SR);r=PD.get(s,1)
             subprocess.run(['ffmpeg','-y','-loglevel','error','-i','_i.wav','-af',f'asetrate={int(SR*r)},aresample={SR},atempo={tp/r}','_o.wav'],check=True)

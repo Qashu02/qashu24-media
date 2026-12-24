@@ -1,0 +1,67 @@
+import sys;sys.path.insert(0,'/home/claude/work/common');exec(open('/home/claude/work/common/mixlib.py').read())
+def crack(g=1):t=T(.3);w=S.bp(nz(.3),900,3500)*np.sin(np.pi*np.minimum(1,t/.12))*.35*(t<.12);c=S.hp(nz(.3),1800)*np.exp(-np.maximum(0,t-.12)*70)*2.4*(t>=.12);return fade(np.tanh(w+c)*g,.01,.06)
+def splash(L=.7,g=1):t=T(L);return fade(np.tanh((S.bp(nz(L),500,6000)*np.exp(-t*6)*1.3+S.lp(nz(L),500)*np.exp(-t*9)*1.8)*(1-np.exp(-t*60)))*g,.004,.2)
+def bigwave(L=2.0,g=1):t=T(L);e=np.exp(-((t-L*.35)/(L*.2))**2)+.35*np.exp(-t*1.2)*(t>L*.35);return fade(np.tanh((S.lp(nz(L),500)*2.4+S.bp(nz(L),500,5500)*.8)*e)*g,.1,.35)
+def rain(L,g=1):return fade((S.hp(nz(L),2500)*.10+S.bp(nz(L),500,2500)*.10)*g,.1,.2)
+def grr(L=.6,g=1):return growl(L,46,g)
+def chain(n=6,g=1):
+    o=np.zeros(int((.05*n+.35)*SR))
+    for k in range(n):c=clang(rng.uniform(900,1900),.3,.5)*rng.uniform(.25,.5);i=int(k*.05*SR);o[i:i+len(c)]+=c
+    return fade(o*g,.002,.05)
+def gongs(f=98,L=2.2):t=T(L);return fade(sum(a*np.sin(2*np.pi*f*r*t)*np.exp(-t*d)for r,a,d in((1,.8,1.4),(1.47,.5,1.7),(2.1,.45,2),(2.9,.3,2.6),(4.1,.2,3.4)))*np.minimum(1,t*25)*.5,.003,.5)
+def tada(f,g=1):fanfare(f,g)
+def hmmsea(L=.5,f=150):t=T(L);ph=2*np.pi*np.cumsum(f*(1+.3*np.sin(np.pi*t/L)))/SR;return fade((np.sin(ph)+.5*np.sin(2*ph))*np.sin(np.pi*t/L)*.55,.02,.08)
+waves(0,NF,.8)
+gulls(s_(2),s_(4),4);gulls(s_(14),s_(15),3)
+# whipping: one crack per man each 20 frames (offset .33)
+def lash(a,b,off,p=20,g=1):
+    for d in off:
+        k=0
+        while p*(k+.5-d)<b:
+            f=p*(k+.5-d);k+=1
+            if f<max(a,4):continue
+            ev(crack(g),f-3,.9);ev(splash(.35,.6),f+1,.6)
+lash(0,s_(1,-8),(0,.33,.66))
+ev(bubbles(1.0),s_(1,-4),.8);ev(hmmsea(.7,85),s_(1,14),1.2);ev(squeaks and creak(.5),s_(1,24),.4);ev(grr(1.0),e_(1,-6),1.0)
+ev(bigwave(1.8,1.3),e_(1,6),1.9);ev(splash(.9,1.2),e_(1,22),1.3)
+ev(gongs(98),s_(2,-4),1.1);tada(s_(2,4),.5);ev(S.musicbox(88,.8),s_(2,40),.4);ev(S.pop(),s_(2,80),.6)
+ev(S.whoosh(.6),s_(3,10),.5);ev(splash(.4,.7),s_(3,55),1.0);ev(squeak(1300,.18),s_(3,58),.6);ev(bubbles(.6),s_(3,46),.6)
+ev(boom(.8,.4),s_(4,-2),.8)
+f=s_(5,-8);k=0
+while f<s_(5,30):ev(wood(1.1),f,1.0);ev(tap(.7),f+4,.6);f+=7.8;k+=1
+tada(s_(5,34),.7);ev(cheer(.9),s_(5,36),.7)
+put(wind(P(s_(5,58),s_(7)),2.6),s_(5,58),1.6);ev(boom(1.6,.7),s_(5,70),1.0);put(rain(P(e_(5),s_(7))),e_(5),1.0)
+ev(boom(2.0,1.2),e_(5,2),1.2);ev(bigwave(1.7,1.4),e_(5,6),1.8);ev(crash(1.9)*.6,e_(5,14),1.3)
+for o in(24,29,36):ev(wood(1),e_(5,o),.8)
+ev(splash(.3,.5),s_(6,10),.6);ev(flop(),s_(6,22),.5)
+for a in(s_(7),s_(13)):
+    for k in range(6):ev(gulp()*.4,a+4+k*9,.35)
+for k in range(4):ev(flop()*.5,s_(8,3)+k*8,.5)
+ev(hmmsea(.32,170),s_(8,40),.8);ev(hmmsea(.32,140),s_(8,56),.8)
+lash(s_(9),s_(9,26),(0,.5),9,.7);lash(s_(9,27),s_(9,52),(0,.33,.66),16,.7);lash(s_(9,53),s_(9,71),(0,.33,.66),14,.7);ev(ding(1200,.7),s_(9,2),.7) if 'ding' in globals() else ev(bell(900,.7),s_(9,2),.7)
+ev(bell(1010,.7),s_(9,29),.7);ev(bell(1200,.9),s_(9,55),.7);ev(hmmsea(.9,95),s_(9,74),1.3)
+for k in range(3):ev(flop()*.5,s_(9,74)+k*4,.6)
+ev(chain(8),s_(10,2),.9);ev(chain(5),s_(10,14),.7);ev(S.whoosh(.4),s_(10,14),.8);ev(splash(.6,1.0),s_(10,25),1.2);ev(glug(4),s_(10,32),1.0);ev(chain(6),s_(10,42),.6);ev(S.musicbox(84,.8),s_(10,46),.6)
+steps(s_(11),4,8,.6);ev(flapc(.3),s_(11,30),.6);ev(squeak(900,.12),s_(12,2),.3)
+ev(steam(.5),s_(12,36),.8);ev(grr(.7),s_(12,40),1.0);ev(splash(.8,1.3),e_(12,10),1.9);ev(S.thud(),e_(12,12),1.0)
+for k in range(5):ev(flapc(.12),s_(13,2)+k*7,.6)
+ev(hmmsea(.3,200),s_(13,34),.7);laugh(s_(13,38),4,120,.3)
+ev(horn(1.6,98),s_(14,-2),.7)
+for o in(54,64,74):ev(creak(.45),s_(14,o),.9);ev(strain(.35),s_(14,o),.6)
+f=s_(15)
+while f<e_(15):ev(drum(90),f,.8);ev(tap(.8),f+3,.4);ev(tap(.8),f+7,.4);f+=9
+ev(slide(1,.9,300,900),s_(15,44),.35);crick(s_(15,56),e_(15,-8))
+tada(s_(16,-2),.7);ev(cheer(1.0),s_(16),.8);ev(hmmsea(.6,90),s_(16,36),.8)
+put(wind(P(s_(17),e_(17,16)),1.2),s_(17),.9)
+for k in range(5):ev(wood(1.1),s_(17,4)+k*9,.7);ev(splash(.3,.5),s_(17,7)+k*9,.5)
+ev(horn(.9,110),s_(17,6),.6);ev(crash(1.8),s_(17,56),1.6);ev(splash(.9,1.1),s_(17,60),1.2);ev(glug(5,5,200),e_(17,4),1.3);ev(bubbles(.6),e_(17,6),.7)
+steps(s_(18),12,6,.8);ev(creak(.3),e_(18,2),.7);ev(squeak(800,.2),e_(18,3),.6);ev(wood(1),e_(18,8),.6)
+ev(slide(0,.5,520,200),s_(19,2),.7);ev(boom(1.4,.6),s_(19,26),.9);put(rain(P(s_(19,24),s_(19,44))),s_(19,24),.9);ev(bubbles(.5),s_(19,40),.4)
+for k,n in enumerate((79,76,79,84)):ev(whistle(.13,S.hz(n),S.hz(n))*.7,s_(19,42)+k*4.5,.6)
+ev(squeaks and rubber(.3),s_(20,-5),.8);ev(squeak(1100,.15),s_(20,14),.4)
+ev(S.whoosh(.4),s_(21,-14),.8);ev(bigwave(1.7,1.4),s_(21,-8),2.0);ev(splash(.9,1.2),s_(21,6),1.4)
+ev(ding(1760,1.2),s_(21,26),1.0) if 'ding' in globals() else ev(bell(1500,1.0),s_(21,26),1.0)
+laugh(s_(21,34),5,130,.35);ev(flapc(.12),s_(21,30),.5);ev(flapc(.12),s_(21,38),.5)
+ost(0,s_(2,-6),mi,.42,[50,53,55,57]);ost(s_(2),s_(5,58),ma,.46,[50,57,55,57]);ost(s_(5,64),e_(6),mi,.42,None);ost(s_(8,24),s_(11),br,.5,[50,57,55,57]);ost(s_(11),e_(12),mi,.34,None)
+ost(s_(14),s_(17,-4),br,.5,[50,57,55,57]);ost(s_(17),s_(19),mi,.5,[50,53,55,57]);ost(s_(19,40),s_(21,-14),ma,.34,None);ost(s_(21,20),NF,ma,.48,[50,57,55,57])
+finish()

@@ -107,6 +107,10 @@ mkdir -p ~/.fonts && cp football/fonts/cond.ttf ~/.fonts/BebasNeue.ttf && fc-cac
   13:00 PKT reset; line 8 reused a phrase cut from line 1. Generate the voice FIRST (before any building) and keep a
   plan for a line built from audio already received. Never run a second `render.py` for the same project while the full
   render runs: they share `<proj>/out/chunks` and the full render gets corrupted (pass absolute --out paths).
+- NOTE (2026-12-24): `gemini-3.8-flash-tts` hit its 10/day cap after 6 requests at 14:00 PKT (other automations share it);
+  `gemini-2.5-flash-preview-tts` (same Puck voice, same read-aloud prompt to trim) then WORKED, so it is a real fallback.
+  QA also caught: a country label on the paper texture overlapping a city label (Havana under CUBA) and a counter shown
+  for only 0.7 s after the fast-read squeeze; start counters on an earlier key word so they hold >= 2 s.
 - NOTE (2026-12-22): for maps near the Arctic, extend the satellite past the pole (`y0 -= 3500` in make_sat) and clean
   Russia's outline (it wraps over the pole as a thin sliver); see the `_clean()` helper in the lostletter scene.
 

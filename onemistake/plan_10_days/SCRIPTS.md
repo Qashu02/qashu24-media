@@ -13,7 +13,7 @@ If a day was missed, take the next row that is not done (never two videos on one
 | 4 | 2026-12-28 | Maultsby's lost U-2, Cuban crisis 1962 | Blinded By Aurora | |
 | 5 | 2026-12-29 | KAL 007 autopilot, 1983 | One Wrong Setting | |
 | 6 | 2026-12-30 | Gulf of Tonkin phantom attack 1964 | Torpedoes Nobody Saw | |
-| 7 | 2026-12-31 | Thule radar sees the Moon, 1960 | The Moon Attacks | |
+| 7 | 2026-12-31 | Thule radar sees the Moon, 1960 | The Moon Attacks | done early, 2026-12-24 |
 | 8 | 2027-01-01 | Kokura saved by clouds, 1945 (respectful tone, no casualty imagery) | Saved By Clouds | |
 | 9 | 2027-01-02 | NORAD false alarm 1979 | Missiles From Nowhere | |
 | 10 | 2027-01-03 | Able Archer 83 | The Pretend War | |

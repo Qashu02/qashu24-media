@@ -11,4 +11,5 @@ date | topic | title | link
 2026-12-21 | War of the Stray Dog, Greece vs Bulgaria 1925 (Petrich incident) | Dog Starts War | https://youtube.com/shorts/6XndK2fEV7E
 2026-12-22 | Norwegian rocket incident 1995 (Black Brant, Yeltsin's nuclear briefcase) | One Lost Letter | https://youtube.com/shorts/qe-VyclQggo
 2026-12-23 | Zimmermann Telegram 1917 (Germany, Britain, USA, Mexico) | Germany's Worst Text | https://youtube.com/shorts/nuNBSjusSYo (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
-2026-12-24 | USS Maine explosion 1898 (USA, Spain, Cuba) | War Over Coal? | https://youtube.com/shorts/DveZE5TqWdc (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2026-12-24 | USS Maine explosion 1898 (USA, Spain, Cuba) | War Over Coal? | https://youtube.com/shorts/DveZE5TqWdc (PRIVATE and unscheduled on the owner's request 2026-12-24; not posted on Instagram / TikTok)
+2026-12-24 | Thule radar sees the Moon 1960 (USA, Greenland, USSR, Norway) | The Moon Attacks | YouTube upload pending (Zapier throttled, retry scheduled in the live session; the daily run must not upload it) | Instagram + TikTok via Publer 18:17 PKT

@@ -7,4 +7,4 @@ def f(x):
 for a,b in(('shots.tpl','shots3.js'),('helpers.tpl','helpers3.js')):
     try:s=open(a).read()
     except FileNotFoundError:continue
-    open(b,'w').write(re.sub(r'@(NF|\d+)(e?)([+-]\d+)?',f,s))
+    open(b,'w').write(re.sub(r'@(NF|\d+)(e?)([+-]\d+)?',f,re.sub(r'(?<=-)@(NF|\d+)(e?)(?=[+-])',lambda x:str(m['NF'] if x.group(1)=='NF' else (m['e'] if x.group(2) else m['s'])[int(x.group(1))]),s)))

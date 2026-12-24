@@ -1,4 +1,4 @@
-const preS=()=>{};
+const preS=()=>{ch.o1h.mk.visible=false;ST.mee.ch.visible=true;P.bmb.rb.visible=true};
 let HB=[];
 const TN=5,whip=(i,f)=>{const a=SH[i][0],b=cut[i+1],kin=i>0?SH[i][2]||'l':'c',kout=i<SH.length-1?SH[i+1][2]||'l':'c';const o={x:0,y:0,z:0};const ap=(k,v)=>{if(k==='l')o.x+=v;if(k==='r')o.x-=v;if(k==='u')o.y+=v;if(k==='d')o.y-=v;if(k==='z')o.z+=v};
  // outgoing accelerates 0..1, incoming settles -1..0

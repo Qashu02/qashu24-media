@@ -44,7 +44,7 @@ const BMB=(n,x,y,z,r)=>{const g=obj(n,x,y,z,r,1);g.updateMatrixWorld();return g}
 // trio in the cockpits. o.d[i] = target x on the disc, o.k peck 0..1
 const TRIO=(f,o)=>{[0,1,2].forEach(i=>{const x=[-1.15,0,1.15][i],q=(o.p&&o.p[i])||{};PJN('p'+i,x,.31+(q.y||0),-.12,(o.d?o.d[i]*.55:0)+(q.ry||0),{f:f+i*7,open:1,peck:(o.k?o.k[i]:0),...q});const D=obj('dsc'+i,x,1.0,.86,[0,0,0],1);D.dot(o.d?o.d[i]*.2:0,.02,o.d?1:0)})};
 const SKL=(f,n,p)=>put(n,...p.at,{f:9,open:1,brow:.6,...p});
-const HATC=()=>{const q=rel('o1h',[0,2.06,.31]),g=obj('cnf',q.x,q.y,q.z,[0,0,0],1.25);HQ.setFromEuler(HE.set(-.12,0,.12));g.quaternion.copy(ch.o1h.quaternion).multiply(HQ)};
+const HATM=v=>{ch.o1h.mk.visible=!!v};
 const POPS=(t,x,y,z,s=.6)=>{if(t<0||t>.45)return;for(let i=0;i<9;i++){const a=i*.7,q=1-Math.exp(-t*9);spr(x+Math.cos(a)*q*s,y+Math.sin(a)*q*s,z,.12*(1-t),[1.6,1.5,1.2],1-t*2.2,i)}};
 // the flock circles
 const FLK=(f,x,y,z,s)=>{['p3','p4','p5','p6','p7'].forEach((n,i)=>{const a=f*.045+i*1.25,r=2.2+.5*(i%2);FLY(n,x+r*Math.cos(a),y+.5*Math.sin(a*1.7+i),z+r*.6*Math.sin(a),-a,f+i*5,s*.8)})};
@@ -54,4 +54,4 @@ const PSC=(f,o)=>RIG(f,o,'p0',1.0,0);
 const DEMO=(f,o)=>RIG(f,o,'p0',1.07,-1.0);
 const YSC=(f,o)=>RIG(f,o,'p0',.905,1.4);
 // folder on the table and a stamp coming down at frame h, held by person n
-const STAMP=(f,fo,h,n)=>{const F=obj(fo,0,1.085,-.62,[0,.08,0],.62);F.C.visible=f>=h+7||f>=h&&false;const y=f<h?1.18+.95*Math.pow(1-seg(f,h-6,h),2):f<h+5?1.18:1.18+.9*io(seg(f,h+5,h+12));put(n,.0,0,-2.0,0,{f:9,open:.8,brow:-.4,angry:.7,frown:1,l:'hip',r:[lerp(.44,.12,seg(f,h-4,h)*(1-seg(f,h+5,h+10))),Math.min(2.0,y+.42),.62],nod:.22});const g=ch[n],q=g.localToWorld(V(g.hr[0],g.hr[1]-.36,g.hr[2]+.05));obj('stp',lerp(q.x,.05,f<h+5&&f>h-4?1:0),f<h?Math.max(1.17,q.y):Math.max(1.17,Math.min(q.y,y)),lerp(q.z,-.50,f<h+5&&f>h-4?1:.0),[0,.0,.0],.66);dust((f-h)/30,0,1.15,-.5,.7,9)};
+const STAMP=(f,fo,h,n)=>{const F=obj(fo,0,1.085,-1.22,[0,.08,0],.5);F.C.visible=f>=h;const k=f<h?1-Math.pow(1-seg(f,h-5,h),2):1-io(seg(f,h+5,h+12)),up=f<h?1:.8;const g=put(n,0,0,-1.80,0,{f:9,open:.8,brow:-.4,angry:.7,frown:1,l:'hip',r:L3([.52,1.72*up+(1-up)*1.6,.40],[.10,1.585,.60],k),nod:.24});const q=g.localToWorld(V(...g.hr));obj('stp',q.x-.01,q.y-.40,q.z+.02,[0,0,0],.62);dust((f-h)/30,0,1.15,-1.05,.6,9)};

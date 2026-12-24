@@ -7,8 +7,11 @@ computer/device/browser tools, never Google Drive sharing.
 
 ## Format (standing rules from the owner, newest wins)
 
+- **NO CONTINUOUS BACKGROUND SOUND (owner feedback 2026-12-24, newest):** never a sound that keeps running under the video (engine, crowd,
+  wind, boots, sonar, room tone, long slide whistles), above all not while the roads / places open. Only short single effects with real
+  silence between them: one soft landing, then at most 7 clean plops 0.115 s apart. Check: no unbroken effect longer than ~1 s.
 - **SOUND (owner feedback 2026-12-24):** fun cartoon effects, no music. Every pop-up = a round "plop" (groups climb a scale), big things =
-  "boing", diving in / out = slide whistle + soft landing, plus gags (aooga horn, sheep, taxi, sad horn, ta-da). Kit: `engine/omsfx.py`;
+  "boing", diving in = one short soft landing (no long slide whistle), plus gags (aooga horn, sheep, taxi, sad horn, ta-da). Kit: `engine/omsfx.py`;
   end sfx.py with `duck(.24)` so the effects step back under the voice. Reference full Short: `projects/moon_attacks_full/`.
   Build order: om_prep -> voice (one long take + om_split.py) -> build_narration -> om_align -> om_clock -> stills.sh -> om_build.sh -> QA agent.
 - **DIVE INTO THE MAP (owner feedback 2026-12-24, newest, replaces both opening versions below; he then asked for the full video in it):** nothing opens

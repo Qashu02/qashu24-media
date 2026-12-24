@@ -29,3 +29,4 @@ No upload without "APPROVED FOR UPLOAD". If it cannot pass after 3 rounds: do no
   quote for a named real person, nothing from the plan's "Never say" list.
 - Tech: 1080x1920, 30 fps, audio stream, duration = narration + tail, < 25 MB.
 - Thumbnail: 1080x1920 JPEG < 2 MB, 2-line hook fully inside the frame, no subtitle, no garbled/overlapping label.
+- Sound (2026-12-24): no continuous background effect anywhere, especially while a place / the roads open; only short single sounds with silence between.

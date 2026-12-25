@@ -27,5 +27,6 @@ n('AND CANCELS IT... AGAIN!',.1),#21
 n('SO WHAT ABOUT THE PIGEONS? HE KEEPS THEM!',.55),#22
 n('SIX YEARS LATER HE SHOWS THEM THE TARGET ONE MORE TIME...',.12),#23
 n('STILL READY!',1.15),#24
-('O','o',None,None,1,1.15,'...HEY!',1.12)]#25
-build(L,{'n':.98,'k':1,'o':1},1.2,('1943!',))
+('O','o',None,None,1,1.15,'...HEY!',1.12),
+n('WOULD YOU TRUST A PIGEON?',0.9)]
+build(L,{'n':.98,'k':1,'o':1},0.5,('1943!',))

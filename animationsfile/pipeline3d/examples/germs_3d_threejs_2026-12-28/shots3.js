@@ -95,5 +95,5 @@ const SH=[
 // the waiter brings... soup
 [1768,(f,u)=>{NOB([0,1,3],9);TABLE(f,0);const t=io(seg(f,1766,1782));put('wai',lerp(-4.0,-2.35,t),0,3.0,lerp(PI/2,1.2,t),{f:9,walk:t<1?f*.45:null,open:.8,brow:.4,l:'hip',r:[.42,1.42,.42]});HELD('try','wai',[.42,1.54,.50],[0,0,0],.8);HELD('bwl3','wai',[.42,1.57,.50],[0,0,0],.9);const k=io(u);C([lerp(-2.4,-.8,k),lerp(2.2,2.0,k),lerp(10.4,9.8,k)],[lerp(-1.4,-.65,k),1.45,2.6],50,lerp(.03,-.02,k))},'l'],
 // a germ waves out of the soup.   ...NO, THANK YOU!
-[1794,(f,u)=>{NOB([0,1,3],8);const e=f>1801?1:0,m=talk('E',f);TABLE(f,e,m);const k=io(seg(f,1794,1806));if(f<1863)GRM(0,0,1.10+.10*back(seg(f,1795,1800)),3.62,0,{f,open:1,mouth:.6,l:'wave',r:'wave'},.36);C([lerp(.35,-.3,io(u)),lerp(1.55,2.0,k),lerp(5.6,9.3,k)],[0,lerp(1.28,1.45,k),3.0],lerp(40,50,k),lerp(.04,-.02,u))},'z'],
+[1794,(f,u)=>{NOB([0,1,3],8);const e=f>1801?1:0,m=talk('E',f);TABLE(f,e,m);const k=io(seg(f,1794,1806));if(f<1898)GRM(0,0,1.10+.10*back(seg(f,1795,1800)),3.62,0,{f,open:1,mouth:.6,l:'wave',r:'wave'},.36);C([lerp(.35,-.3,io(u)),lerp(1.55,2.0,k),lerp(5.6,9.3,k)],[0,lerp(1.28,1.45,k),3.0],lerp(40,50,k),lerp(.04,-.02,u))},'z'],
 ];

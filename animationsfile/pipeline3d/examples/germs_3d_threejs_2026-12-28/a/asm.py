@@ -34,5 +34,6 @@ n('SO HE TAKES THE PILLS!',.25),#27
 n('AND HE WAS RIGHT!',.9),#29
 n('TODAY PILLS CAN CURE MOST OF THOSE ULCERS!',.08),#30
 n('AND IN 2005... THE MAN THEY LAUGHED AT WINS THE NOBEL PRIZE!',.12),#31
-('E','e',None,None,1,1.5,'...NO, THANK YOU!',1.1)]#32
-build(L,{'n':.98,'e':1,'m':1.35},1.1,('1984','2005...'))
+('E','e',None,None,1,1.5,'...NO, THANK YOU!',1.1),
+n('WOULD YOU DRINK IT?',0.55)]
+build(L,{'n':.98,'e':1,'m':1.35},0.5,('1984','2005...'))

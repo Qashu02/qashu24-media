@@ -16,6 +16,8 @@ if C=='caps':
     for a,b,t,*y in json.loads(m.group(1)):
         k=[r for r in R if r[0]<=a<r[1]]
         if k:o.append([a,min(b,k[0][1]),t,*y])
+    J=json.load(open(W+'/cuts.json'));mk=json.load(open(W+'/mk.json')) if os.path.exists(W+'/mk.json') else None
+    if mk and 'qy' in J:o=[(x[:3]+[J['qy']] if x[0]>=mk['s'][-1]-2 else x) for x in o]
     open(W+'/data.js','w').write(src.replace(m.group(1),json.dumps(o)))
 if C=='mix':
     import numpy as np,soundfile as sf

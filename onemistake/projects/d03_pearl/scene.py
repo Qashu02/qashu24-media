@@ -39,10 +39,10 @@ def center(t, wi=False):
     it.append(Box(-60, Y(210), 560, 190, 130, hut((206, 190, 150), "INFORMATION CENTER", 6), (150, 84, 66), (160, 146, 112), f(0)))
     for i, x in enumerate((-400, -180)): it.append(Box(x, Y(0), 170, 70, 70, desk, (190, 160, 116), (120, 96, 66), f(.1 + i * .05)))
     if not wi:
-        if t > t_["staff"] - .3: it.append(Cut(-290, Y(-140), 330, 200, sign(["GONE TO", "BREAKFAST"], (190, 66, 52), 290), f=pop(t, t_["breakfast"] - .25, z)))
+        if t > t_["staff"] - .3: it.append(Cut(-290, Y(-140), 330, 200, sign(["GONE TO", "BREAKFAST"], (190, 66, 52), 290), f=pop(t, t_["breakfast"] - .25, t_["call"] + .2)))
         it.append(Box(230, Y(-30), 230, 80, 90, desk, (190, 160, 116), (120, 96, 66), f(.2))); it.append(Cut(290, Y(-10), 190, 170, lambda c: (c.translate(0, -80), phone(c, 0, 0, 60, t - t_["call"], 1.0, ringing=t < t_["call"] + .35)), f=f(.26), shadow=.4, key=Y(-31)))
         for k_, (key, tag, dx) in enumerate((("tyler", "NEW", 250), ("untr", "UNTRAINED", 285))):
-            t0 = t_["tyler"] + .05 + k_ * .5; it.append(Cut(dx, Y(-215 - k_ * 105), 260, 130, label(tag, ((60, 110, 160), (190, 66, 52))[k_]), f=pop(t, t0, t_["dont"] - .1)))
+            t0 = t_["tyler"] + .3; it.append(Cut(dx, Y(-215 - k_ * 105), 260, 130, label(tag, ((60, 110, 160), (190, 66, 52))[k_]), f=pop(t, t0, t_["dont"] - .1)))
         if t > t_["bombers"] - 1.3:
             for i in range(3): u = clamp((t - t_["bombers"] + 1.3) / 2.6); it.append(Fly(560 - u * 900 + i * 130, Y(60 - i * 70), 300 + 12 * math.sin(t * 4 + i), 200, topplane(120, "bomber", (150, 160, 140), "us", t), f=clamp((t - t_["bombers"] + 1.3) / .2) * (1 - ease((t - t_["dont"] - .1) / .2)), ang=180))
         it.append(Cut(70, Y(-170), 200, 250, lambda c: person(c, 0, 0, 100, (150, 140, 96), 1.0, 1, "cap", 0 if t > t_["dont"] - .2 else None, t, 0, legs=(112, 104, 70), hatc=(92, 88, 60), extra=cup if t > t_["dont"] - .2 else None), f=pop(t, t_["call"] + .1, z)))

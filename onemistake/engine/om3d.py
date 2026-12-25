@@ -72,18 +72,19 @@ def pop(t, t0, *a, **k):
         if 0 <= t - t0 < .25: _PT.add(r)
         return _pop(t, t0, *a, **k)
     return _pop(t, _PS.get(r, t0), *a, **k)
-def popscan(S, span=.45):
+def popscan(S, span=.75, gap=.3):
     """group all pop-up times; every group gets one common moment (its last one) -> audio/poptimes.json for the single bubble sound"""
     _PL[0] = True; _PT.clear(); t = -.3
     while t < DUR:
         for st in S["STOPS"]: [st["items"](t, sd) for sd in ("back", "front")]
         if "mapitems" in S: S["mapitems"](t)
         t += .05
-    _PL[0] = False; g = []
+    _PL[0] = False; g = []; _PT.update(round(v[1], 3) for v in S.get("FACES", {}).values() if v[1] > .3)
     for v in sorted(_PT):
-        if g and v - g[-1][0] <= span: g[-1].append(v)
+        if g and v - g[-1][0] <= span and (v - g[-1][-1] <= gap or v - g[-1][0] <= .45): g[-1].append(v)
         else: g.append([v])
     _PS.clear(); [_PS.__setitem__(v, q[-1]) for q in g for v in q]; json.dump([q[-1] for q in g], open(f"{PRJ}/audio/poptimes.json", "w"))
+    for k, v in S.get("FACES", {}).items(): S["FACES"][k] = (v[0], _PS.get(round(v[1], 3), v[1]), *v[2:])
 def _pop(t, t0, t1=1e9, d=0.42, dn=0.26):
     """0 flat -> 1 standing (springy) at t0, folds down again just before t1"""
     e = (t - t0) / d

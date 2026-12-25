@@ -13,3 +13,4 @@ date | topic | title | link
 2026-12-23 | Zimmermann Telegram 1917 (Germany, Britain, USA, Mexico) | Germany's Worst Text | https://youtube.com/shorts/nuNBSjusSYo (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
 2026-12-24 | USS Maine explosion 1898 (USA, Spain, Cuba) | War Over Coal? | https://youtube.com/shorts/DveZE5TqWdc (PRIVATE and unscheduled on the owner's request 2026-12-24; not posted on Instagram / TikTok)
 2026-12-24 | Thule radar sees the Moon 1960 (USA, Greenland, USSR, Norway) | The Moon Attacks | https://youtube.com/shorts/XziQH71VHjE (uploaded by the owner himself 2026-12-24, title "MOON ATTACKS USA!!"; never upload it again) | Instagram + TikTok via Publer 18:17 PKT
+2026-12-25 | Sarajevo wrong turn 1914 (Austria-Hungary, Serbia, Bosnia) | One Wrong Turn | https://youtube.com/shorts/Zbabv39z4pY (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)

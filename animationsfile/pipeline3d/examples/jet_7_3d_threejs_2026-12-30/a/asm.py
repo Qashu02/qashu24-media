@@ -27,5 +27,6 @@ n('ONE SCRAPED BELLY! THEY FIX IT! IT FLIES AGAIN!',.9),#21
 n('AND NINE YEARS LATER, GUESS WHO FLIES IT? GARY!',.06),#22
 n("TODAY IT'S IN A MUSEUM!",.25),#23
 n('THE ONLY PLANE THAT DID BETTER... WITHOUT THE PILOT!',.06),#24
-c('MOO!',.35)]#25
-build(L,{'n':.98,'c':1,'h':1,'w':1},.9,('1970!',))
+c('MOO!',.35),
+n('WOULD YOU HAVE JUMPED?',0.55)]
+build(L,{'n':.98,'c':1,'h':1,'w':1},0.5,('1970!',))

@@ -27,5 +27,6 @@ n('AND GENERAL PERSHING HIMSELF GIVES HIM A GOLD MEDAL!',.08),#21
 n('AND HIS NEXT JOB? FOOTBALL MASCOT!',.4),#22
 n('HE PUSHES THE BALL... AND THE CROWD GOES WILD!',.08),#23
 n('AND THEN... HIS EARS GO UP!',.9),#24
-n("IT'S ONLY... THE LUNCH BELL!",2.1)]#25
-build(L,{'n':.98,'o':1,'b':1,'s':1},1.3,('1917!',))
+n("IT'S ONLY... THE LUNCH BELL!",2.1),
+n('WOULD YOU DUCK TOO?',0.9)]
+build(L,{'n':.98,'o':1,'b':1,'s':1},0.5,('1917!',))

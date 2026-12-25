@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/work/celkit')
 from kit import sound as S
 from scipy.signal import resample_poly
 import pyloudnorm as pyln
-NF=1684;DUR=NF/30;S.set_total(DUR+1);SR=S.SR;N=S.N;rng=np.random.default_rng(4)
+NF=1692;DUR=NF/30;S.set_total(DUR+1);SR=S.SR;N=S.N;rng=np.random.default_rng(4)
 X=S.z();F=S.z();M=S.z();nz=lambda L:rng.standard_normal(int(L*SR)).astype('f4')
 def fade(x,a=.05,b=.1):
     x=np.array(x,'f4');n,m=min(len(x)//2,int(a*SR)),min(len(x)//2,int(b*SR));x[:n]*=np.linspace(0,1,n);x[-m:]*=np.linspace(1,0,m);return x
@@ -45,7 +45,7 @@ def cheer(L,g=1):
 def rifle():t=T(.9);return fade(np.tanh((S.hp(nz(.9),900)*np.exp(-t*40)*3+S.lp(nz(.9),400)*np.exp(-t*7)*1.5)*1.2),.001,.3)
 def scratch(L):t=T(L);return fade(S.bp(nz(L),2500,7000)*(np.sin(2*np.pi*7*t)>0)*.25)
 def carve(L):t=T(L);return fade(S.bp(nz(L),1500,5000)*np.maximum(0,np.sin(2*np.pi*2.6*t))**3*.5)
-def chirp(f0=3800,L=.12):t=T(L);ph=2*np.pi*np.cumsum(f0*(1+.4*np.sin(np.pi*t/L)))/SR;return fade(np.sin(ph)*np.sin(np.pi*t/L)*.3,.004,.01)
+def chirp(f0=3800,L=.12):t=T(L);ph=2*np.pi*np.cumsum(f0*(1+.4*np.sin(np.pi*t/L)))/SR;return fade(np.sin(ph)*np.sin(np.pi*t/L)*0.,.004,.01)
 def hum(L):t=T(L);return fade((np.sin(2*np.pi*60*t)*.3+S.lp(nz(L),400)*.3)*.25,.2,.2)
 
 def eng(L,f=48,g=1):
@@ -82,7 +82,7 @@ def tweet(n=2,f0=3300):
     o=[]
     for k in range(n):
         L=.10;t=T(L);ph=2*np.pi*np.cumsum(f0*(1+.35*np.sin(np.pi*t/L)-.1*k))/SR;o+=[np.sin(ph)*np.sin(np.pi*t/L)*.5,np.zeros(int(.05*SR))]
-    return np.concatenate(o)
+    return np.concatenate(o)*0
 def boing(f=170,L=.55):
     t=T(L);ph=2*np.pi*np.cumsum(f*(1+.5*np.exp(-t*4)*np.sin(2*np.pi*13*t)+.6*t))/SR;return fade((np.sin(ph)+.4*np.sin(3*ph))*np.exp(-t*5)*.7,.004,.06)
 def backfire():t=T(.4);return fade(np.tanh((S.lp(nz(.4),700)*np.exp(-t*20)*3+np.sin(2*np.pi*70*t)*np.exp(-t*16))*1.2),.001,.1)
@@ -100,6 +100,7 @@ def wood(g=1):t=T(.25);return fade((np.sin(2*np.pi*190*t)*np.exp(-t*26)+np.sin(2
 def slide(up=1,L=.35,a=260,b=720):t=T(L);q=t/L if up else 1-t/L;ph=2*np.pi*np.cumsum(a*(b/a)**q)/SR;return fade((np.sin(ph)+.25*np.sin(2*ph))*.45,.02,.06)
 def purr(L):t=T(L);return fade(S.bp(nz(L),60,300)*(.5+.5*np.sin(2*np.pi*21*t))*.7,.1,.1)
 def gulls(a,b,n):
+    return
     for k in range(n):
         f=int(rng.uniform(a,b-12))
         for j in range(3):t=T(.22);ph=2*np.pi*np.cumsum(1250*(1+.35*np.sin(np.pi*t/.22)-.12*j))/SR;put((np.sin(ph)+.4*np.sin(2*ph))*np.sin(np.pi*t/.22)*.25,f+j*7,.5)
@@ -112,7 +113,7 @@ for a,b in((0,98),(166,570)):
     put(wind(P(a,b),.35),a,.6)
     for k in range(int(P(a,b)*.8)):put(chirp(rng.uniform(2600,3800),.1),int(rng.uniform(a,b-6)),.12)
 put(water(P(570,856)),570,1.0);gulls(572,850,6);battle(98,166);battle(856,1334)
-put(wind(P(1334,1684),.25),1334,.5)
+put(wind(P(1334,1692),.25),1334,.5)
 for k in range(12):put(chirp(rng.uniform(3000,4400),.1),int(rng.uniform(1334,1670)),.16)
 # hook
 for k in range(5):ev(S.tick(k%2==0),4+k*5,.3)
@@ -162,7 +163,7 @@ steps(1563,3,8,.5);ev(S.rustle(.3),1571,.4)
 ev(growl(.8,55),1601,2.0);ev(boom(.8,.3),1601,.7)
 ev(S.gulp(),1618,1.0);ev(tap(1.0),1629,.7)
 for f in range(1645,1682,9):ev(drum(72),f,.6)
-ev(cub(.3,240),1662,.7);ev(tweet(2),1668,.6)
+ev(cub(.3,240),1662,.7);ev(tweet(2),1668,.6);ev(S.pop(),1664,.9)
 # music
 b=60/120;e8=b/2
 def ost(f0,f1,n,g=.4,bass=None):
@@ -174,7 +175,7 @@ def ost(f0,f1,n,g=.4,bass=None):
         t+=e8;k+=1
 mi=[62,69,65,69,64,69,65,70];ma=[62,66,69,74,69,66,71,69]
 ost(0,96,mi,.42,[50,53,55,57]);ost(168,250,ma,.42,[50,57,55,57]);ost(270,388,[62,66,69,74],.40,[50,57,55,57]);ost(392,568,ma,.48,[50,57,55,57]);ost(604,648,mi,.36,[50,53]);ost(664,752,mi,.40,[50,53,55,57]);ost(796,854,ma,.50,[50,57,55,57])
-ost(944,1068,mi,.42,[50,53,55,57]);ost(1070,1240,[62,65,69,74],.48,[50,53,55,57]);ost(1244,1332,ma,.52,[50,57,55,57]);ost(1340,1444,[62,66,69,66],.32,None);ost(1450,1512,[66,69,74,69],.34,None);ost(1564,1598,mi,.38,[50,53]);ost(1636,1676,ma,.50,[50,57,55,57])
+ost(944,1068,mi,.42,[50,53,55,57]);ost(1070,1240,[62,65,69,74],.48,[50,53,55,57]);ost(1244,1332,ma,.52,[50,57,55,57]);ost(1340,1444,[62,66,69,66],.32,None);ost(1450,1512,[66,69,74,69],.34,None);ost(1564,1598,mi,.38,[50,53]);ost(1636,1692,ma,.50,[50,57,55,57])
 for k,n in enumerate([74,78,81,86]):S.add(M,S.musicbox(n,1.4),1673/30+k*.05,.4)
 M=S.lp(M,8000)
 X=X+F

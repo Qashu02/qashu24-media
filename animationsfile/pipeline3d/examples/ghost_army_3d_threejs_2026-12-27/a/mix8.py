@@ -45,7 +45,7 @@ def cheer(L,g=1):
 def rifle():t=T(.9);return fade(np.tanh((S.hp(nz(.9),900)*np.exp(-t*40)*3+S.lp(nz(.9),400)*np.exp(-t*7)*1.5)*1.2),.001,.3)
 def scratch(L):t=T(L);return fade(S.bp(nz(L),2500,7000)*(np.sin(2*np.pi*7*t)>0)*.25)
 def carve(L):t=T(L);return fade(S.bp(nz(L),1500,5000)*np.maximum(0,np.sin(2*np.pi*2.6*t))**3*.5)
-def chirp(f0=3800,L=.12):t=T(L);ph=2*np.pi*np.cumsum(f0*(1+.4*np.sin(np.pi*t/L)))/SR;return fade(np.sin(ph)*np.sin(np.pi*t/L)*.3,.004,.01)
+def chirp(f0=3800,L=.12):t=T(L);ph=2*np.pi*np.cumsum(f0*(1+.4*np.sin(np.pi*t/L)))/SR;return fade(np.sin(ph)*np.sin(np.pi*t/L)*0.,.004,.01)
 def hum(L):t=T(L);return fade((np.sin(2*np.pi*60*t)*.3+S.lp(nz(L),400)*.3)*.25,.2,.2)
 
 def eng(L,f=48,g=1):
@@ -82,7 +82,7 @@ def tweet(n=2,f0=3300):
     o=[]
     for k in range(n):
         L=.10;t=T(L);ph=2*np.pi*np.cumsum(f0*(1+.35*np.sin(np.pi*t/L)-.1*k))/SR;o+=[np.sin(ph)*np.sin(np.pi*t/L)*.5,np.zeros(int(.05*SR))]
-    return np.concatenate(o)
+    return np.concatenate(o)*0
 def boing(f=170,L=.55):
     t=T(L);ph=2*np.pi*np.cumsum(f*(1+.5*np.exp(-t*4)*np.sin(2*np.pi*13*t)+.6*t))/SR;return fade((np.sin(ph)+.4*np.sin(3*ph))*np.exp(-t*5)*.7,.004,.06)
 def backfire():t=T(.4);return fade(np.tanh((S.lp(nz(.4),700)*np.exp(-t*20)*3+np.sin(2*np.pi*70*t)*np.exp(-t*16))*1.2),.001,.1)
@@ -100,6 +100,7 @@ def wood(g=1):t=T(.25);return fade((np.sin(2*np.pi*190*t)*np.exp(-t*26)+np.sin(2
 def slide(up=1,L=.35,a=260,b=720):t=T(L);q=t/L if up else 1-t/L;ph=2*np.pi*np.cumsum(a*(b/a)**q)/SR;return fade((np.sin(ph)+.25*np.sin(2*ph))*.45,.02,.06)
 def purr(L):t=T(L);return fade(S.bp(nz(L),60,300)*(.5+.5*np.sin(2*np.pi*21*t))*.7,.1,.1)
 def gulls(a,b,n):
+    return
     for k in range(n):
         f=int(rng.uniform(a,b-12))
         for j in range(3):t=T(.22);ph=2*np.pi*np.cumsum(1250*(1+.35*np.sin(np.pi*t/.22)-.12*j))/SR;put((np.sin(ph)+.4*np.sin(2*ph))*np.sin(np.pi*t/.22)*.25,f+j*7,.5)
@@ -150,7 +151,7 @@ for a,b in((986,1378),(1378,1507)):put(water(P(a,b)),a,1.1)
 put(hum2(P(1507,1813)),1507,1.0)
 # hook: the tank goes up, squeaks, the nose, the sneeze, pffft
 ev(strain(.5),4,.8);ev(rubber(.35,520),8,1.0);ev(boing(150,.5),19,.9);ev(rubber(.25,640),33,.6)
-steps(58,6,5.2,.5);ev(rubber(.25,760),66,.7);ev(squeak(2600,.09),84,.7)
+steps(58,6,5.2,.5);ev(rubber(.25,760),66,.7);ev(squeak(1300,.09),84,.7)
 for i,f in enumerate((98,110,122,133,142)):ev(slide(1,.22,220+45*i,330+70*i),f,.38+.06*i)
 ev(sneeze(),152,1.5);ev(pffft(1.35),161,1.7);ev(flop(),197,1.0)
 # France
@@ -162,7 +163,7 @@ ev(S.pop(),321,.9);ev(S.pop(),324,.8);ev(S.rustle(.3),322,1.0);ev(honk(300,.14),
 ev(rubber(.4,480),368,.7);ev(strain(.4),376,.35);ev(S.clink(),440,.5);ev(rubber(.3,420),433,.8)
 ev(slide(1,.28,300,620),461,.6);ev(S.musicbox(60,.3)*.5,472,.5)
 # the secret
-ev(squeak(3000,.06),484,.4);ev(tap(.6),506,.9);ev(S.pop(),508,1.0)
+ev(squeak(1200,.06),484,.4);ev(tap(.6),506,.9);ev(S.pop(),508,1.0)
 ev(S.whoosh(.25),526,.7)
 for h,g in((534,1.3),(546,1.4),(558,1.0)):ev(boing(140,.6),h,g);ev(rubber(.2,520),h,.7)
 # camp
@@ -185,7 +186,7 @@ ev(boom(.9,.3),1128,.6)
 ev(S.thud(),1162,.9);ev(squeak(1800,.1),1188,.7)
 for f in(1213,1222,1231):ev(drum(70),f,.7)
 ev(S.pop(),1240,1.0);ev(tap(.6),1249,.7);ev(tap(.4),1254,.5)
-for i,f in enumerate((1242,1250,1257)):ev(squeak(2300+300*i,.08),f,.7)
+for i,f in enumerate((1242,1250,1257)):ev(squeak(1200+150*i,.08),f,.7)
 ev(S.crack(),1263,.9);ev(pffft(1.15,600),1264,1.8);ev(flop(),1298,1.3)
 ev(fade(S.hp(nz(.7),2500)*.3,.05,.2),1312,.8)
 pumps(1343,1378,5,.85);ev(inflate(1.0),1347,.8);ev(boing(180,.45),1375,1.0)

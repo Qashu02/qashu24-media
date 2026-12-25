@@ -1,6 +1,6 @@
 const preS=()=>{ch.s4.children[2].rotation.z=ch.s4.children[3].rotation.z=0};
 let HB=[];
-const DROP=[14, 16, 20, 21, 22, 23, 39],NXT=i=>{let j=i+1;while(DROP.includes(j))j++;return j};
+const DROP=[6, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 32, 33, 38, 39, 40],NXT=i=>{let j=i+1;while(DROP.includes(j))j++;return j};
 const TN=5,whip=(i,f)=>{const a=SH[i][0],b=cut[i+1],kin=i>0?SH[i][2]||'l':'c',nx=NXT(i),kout=nx<SH.length?SH[nx][2]||'l':'c';const o={x:0,y:0,z:0};const ap=(k,v)=>{if(k==='l')o.x+=v;if(k==='r')o.x-=v;if(k==='u')o.y+=v;if(k==='d')o.y-=v;if(k==='z')o.z+=v};
  // outgoing accelerates 0..1, incoming settles -1..0
  const e=(b-f)/TN,s=(f-a+1)/TN;if(f>=b-TN&&e>0)ap(kout,Math.pow(1-e+.2,2.2));if(f<a+TN-1)ap(kin,-Math.pow(1-s,2.2));return o};

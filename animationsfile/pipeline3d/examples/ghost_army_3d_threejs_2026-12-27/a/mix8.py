@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/work/celkit')
 from kit import sound as S
 from scipy.signal import resample_poly
 import pyloudnorm as pyln
-NF=1773;DUR=NF/30;S.set_total(DUR+1);SR=S.SR;N=S.N;rng=np.random.default_rng(4)
+NF=1813;DUR=NF/30;S.set_total(DUR+1);SR=S.SR;N=S.N;rng=np.random.default_rng(4)
 X=S.z();F=S.z();M=S.z();nz=lambda L:rng.standard_normal(int(L*SR)).astype('f4')
 def fade(x,a=.05,b=.1):
     x=np.array(x,'f4');n,m=min(len(x)//2,int(a*SR)),min(len(x)//2,int(b*SR));x[:n]*=np.linspace(0,1,n);x[-m:]*=np.linspace(1,0,m);return x
@@ -142,12 +142,12 @@ def crick(a,b):
     f=a
     while f<b:ev(np.concatenate([chirp(4500,.035),chirp(4500,.035),chirp(4500,.035)]),f,.34);f+=9
 # beds
-OUT=((0,563),(563,986),(986,1507));IN_=((1507,1773),)
+OUT=((0,563),(563,986),(986,1507));IN_=((1507,1813),)
 for a,b in OUT:
     put(wind(P(a,b),.3),a,.5)
     for k in range(int(P(a,b)*1.3)):put(chirp(rng.uniform(2800,4200),.1),int(rng.uniform(a,b-6)),.13)
 for a,b in((986,1378),(1378,1507)):put(water(P(a,b)),a,1.1)
-put(hum2(P(1507,1773)),1507,1.0)
+put(hum2(P(1507,1813)),1507,1.0)
 # hook: the tank goes up, squeaks, the nose, the sneeze, pffft
 ev(strain(.5),4,.8);ev(rubber(.35,520),8,1.0);ev(boing(150,.5),19,.9);ev(rubber(.25,640),33,.6)
 steps(58,6,5.2,.5);ev(rubber(.25,760),66,.7);ev(squeak(2600,.09),84,.7)
@@ -205,7 +205,7 @@ pumps(1722,1740,5,1.0);ev(inflate(.6),1724,1.0);ev(boing(170,.5),1742,1.2)
 ev(slide(1,.22,260,420),1744,.5);ev(slide(1,.2,330,560),1749,.6)
 a,ar=sf.read('s.wav');a=a if a.ndim==1 else a[:,0];a=resample_poly(a[int(8.3*ar):int(8.95*ar)],SR,ar);from scipy.signal import resample as _rs
 a=_rs(a,int(len(a)*1.12));a=a/abs(a).max()
-ev(a*1.0,1750,1.35);ev(sneeze(),1753,1.1);ev(pffft(.62,560),1756,1.6)
+ev(a*1.0,1750,1.35);ev(sneeze(),1753,1.1);ev(pffft(.62,560),1756,1.6);ev(S.pop(),1777,.8);ev(squeak(700,.25),1806,.5)
 # music
 b=60/120;e8=b/2
 def ost(f0,f1,n,g=.4,bass=None):
@@ -218,7 +218,7 @@ def ost(f0,f1,n,g=.4,bass=None):
 mi=[62,69,65,69,64,69,65,70];ma=[62,66,69,74,69,66,71,69];br=[62,69,74,69,66,69,74,78]
 ost(0,148,mi,.42,[50,53,55,57]);ost(209,290,ma,.46,[50,57,55,57]);ost(330,455,ma,.44,[50,57,55,57]);ost(482,526,mi,.34,None)
 ost(563,680,br,.5,[50,57,55,57]);ost(764,850,br,.5,[50,57,55,57]);ost(1004,1146,mi,.46,[50,53,55,57]);ost(1212,1240,[62,65,62,65],.34,None)
-ost(1312,1376,mi,.52,[50,53,55,57]);ost(1378,1440,ma,.42,[50,57,55,57]);ost(1443,1505,br,.5,[50,57,55,57]);ost(1509,1570,ma,.36,[50,57]);ost(1594,1680,ma,.36,[50,57,55,57]);ost(1700,1742,br,.5,[50,57])
+ost(1312,1376,mi,.52,[50,53,55,57]);ost(1378,1440,ma,.42,[50,57,55,57]);ost(1443,1505,br,.5,[50,57,55,57]);ost(1509,1570,ma,.36,[50,57]);ost(1594,1680,ma,.36,[50,57,55,57]);ost(1700,1742,br,.5,[50,57]);ost(1774,1813,ma,.5,[50,57,55,57])
 M=S.lp(M,8000)
 X=X+F
 v,vs=sf.read('voice.wav');v=resample_poly(v,SR,vs);v=np.pad(v,(0,max(0,N-len(v))))[:N]

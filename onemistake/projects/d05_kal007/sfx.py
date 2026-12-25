@@ -13,4 +13,4 @@ n = 12
 for i in range(n): tick(t["machine"] + (t["hundred"] + .2 - t["machine"]) * (i / n) ** .8, .10)
 thud(t["stop"] + .15, .4); stamp(t["stop"] + .05, .25); flat(V5[1]); paper(t["white"] - .4, t["white"] - .1, .12); [plop(t["civil"] - .2 + i * .12, 5 + i * 2, .4) for i in range(3)]
 visit(V6[0] + .4, 5, 3); boing(t["gps"] - .25, .26, 120, .6); plop(t["gps"] + .12, 10, .4); whoosh(t["today"] + .3, .7, .1); plop(t["ships"] - .2, 6, .4); plop(t["you"] - .15, 9, .45); stamp(t["you"] - .05, .35)
-duck(.24); save()
+bubbles(.30, skip=[(t["fighter"] - .8, t["whatif"] + .3)]); duck(.24); save()

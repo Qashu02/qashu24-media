@@ -10,4 +10,4 @@ plop(t["captain"], 3, .4); [plop(t["doubt"] - .1 + i * .1, 5 + i * 2, .3) for i 
 visit(V4[0] + .2, 4, 1); whoosh(t["bombing"] - .2, .9, .2); thud(t["bombing"] + .3, .3); boom(t["whatif"] - .05, .30, .9, 46); boing(t["waited"] - .5, .28, 120, .6)
 visit(V5[0] + .2, 3, 2); [tick(t["every"] - .4 + i * .12, .12) for i in range(4)]; aooga(t["like"] - .1, .10); visit(V6[0] + .3, 2, 0); boots(V6[0] + .4, t["n500"] + .5, .10, .17); beepbeep(t["n500"] + .8, .06)
 flat(V6[1]); visit(V7[0] + .3, 3, 1); stamp(t["secret"], .4); [slide(t["flying"] - .3 + i * .16, .3, 500, 1300, .05) for i in range(3)]; [splat(t["flying"] + .75 + i * .16, .22) for i in range(3)]; boing(t["title"], .26, 120, .6)
-duck(.24); save()
+bubbles(); duck(.24); save()

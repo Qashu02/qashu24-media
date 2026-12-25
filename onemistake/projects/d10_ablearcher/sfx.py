@@ -9,4 +9,4 @@ visit(V3[0] + .35, 3, 0); plop(t["leonard"] - .2, 5, .4); [paper(t["reports"] - 
 [ (tick(t[f"day{i}"] - .02, .26), plop(t[f"day{i}"], i + 2, .26)) for i in range(1, 6)]; stamp(t["ends"], .35); twinkle(t["ends"] + .1, .05)
 boom(t["whatif"] - .05, .32, .9, 46); visit(V5[0] + .25, 4, 1); [plop(t["muscles"] - .3 + i * .15, i, .35) for i in range(4)]; splat(t["muscles"] + .4, .25); boing(t["proven"] - .15, .26, 100, .6); flat(V5[1])
 visit(V6[0] + .3, 4, 1); stamp(t["review"] + .05, .4); clonk(t["hair"] - .1, .3); [plop(t["nobody"] - .2 + i * .08, 4 + i, .35) for i in range(5)]; stamp(t["nobody"], .35); crickets(t["knew"] + .35, t["knew"] + 1.1, .03)
-duck(.24); save()
+bubbles(); duck(.24); save()

@@ -14,4 +14,4 @@ whoosh(t["turns"] + .5, 1.3, .16); boom(t["whatif"] - .05, .22, .9, 46); whoosh(
 whoosh(V5[0] + .3, .7, .10); soft(V5[0] + .35, 4); whoosh(t["morning"] + .3, 1.2, .16)
 for i in range(6): tick(t["l7"] + .2 + i * (t["days"] + .1 - t["l7"]) / 6, .16)
 paper(t["surrender"] - .7, t["surrender"] - .3, .16); whoosh(V6[0] + .4, .8, .10); soft(V6[0] + .5, 5); whoosh(t["luck"] + .6, 1.2, .12); stamp(t["chance"] - .15, .3)
-duck(.24); save()
+bubbles(.30); duck(.24); save()

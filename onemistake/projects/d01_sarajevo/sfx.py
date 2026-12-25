@@ -11,4 +11,4 @@ plop(t["l5"] - .02, 2, .4); plop(t["feet"] + .55, 5, .35); click(t["pistol"] - .
 boom(t["whatif"] - .05, .30, .9, 46); visit(V5[0] + .45, 4, 1); [paper(t["everyone"] - .1 + i * .35, t["everyone"] + .12 + i * .35, .14) for i in range(3)]; boing(t["else"] + .1, .24, 110, .5); flat(V5[1])
 stamp(t["month"], .25); stamp(t["declared"] - .05, .42); boots(t["declared"], t["weeks"] - .15, .12, .16); [plop(t["weeks"] + i * .1, 2 + i * 2, .4) for i in range(4)]
 visit(V6[0] + .5, 5, 2); beepbeep(t["sits"] - .1, .09); stamp(t["sits"] + .02, .36); boing(t["end"] - .15, .2, 120, .6)
-duck(.24); save()
+bubbles(); duck(.24); save()

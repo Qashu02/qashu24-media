@@ -99,8 +99,8 @@ def troops(t):
     k = 0
     for r in range(6):
         for q in range(7):
-            on = v * 42 > k; k += 1
-            if on: it.append(Cut(-420 + q * 140 + (r % 2) * 40, 210 - r * 100, 130, 180, lambda c, k=k: person(c, 0, 0, 66, (112, 122, 84), 1.0, 1, "cap", None, t, k, legs=(84, 92, 62), hatc=(84, 94, 62), bob=.06), f=f(.06 + .02 * k)))
+            k += 1
+            it.append(Cut(-420 + q * 140 + (r % 2) * 40, 210 - r * 100, 130, 180, lambda c, k=k: person(c, 0, 0, 66, (112, 122, 84), 1.0, 1, "cap", None, t, k, legs=(84, 92, 62), hatc=(84, 94, 62), bob=.06), f=f(.2) if k % 3 == 0 else pop(t, t_["n500"] - .15, z)))
     it.append(Cut(lerp(-760, 700, clamp((t - V6[0]) / 4.6)), -430, 220, 110, truck(t), f=f(.2)))
     return it
 def fish(t):

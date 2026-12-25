@@ -28,7 +28,7 @@ def wall(t, vis, mode):
         it.append(Cut(215, Y(-60), 170, 230, guard(1, t, -40 if t > t_["raises"] - .2 else (8 if t_["phones"] - .1 < t else None), -1), f=pop(t, t_["officer"] - .15, z))); it.append(Cut(315, Y(-125), 170, 150, lambda c: phone(c, 0, 0, 52, t - t_["phones"], 1.0, ringing=t < t_["noorder"]), f=pop(t, t_["phones"] - .1, z), shadow=.5))
         go = max(0, t - t_["raises"] - .1)
         for i in range(24):
-            r, k = divmod(i, 6); x = -380 + k * 88 + (r % 2) * 44; y = -150 - r * 105; t0 = V3[0] + .1 + (i * .09 if i < 12 else (t_["crowd"] - V3[0] - .2) + (i - 12) * .06)
+            r, k = divmod(i, 6); x = -380 + k * 88 + (r % 2) * 44; y = -150 - r * 105; t0 = V3[0] + .1 + (.2 if i < 12 else t_["crowd"] - V3[0] - .1)
             if go > 0: q = clamp((go - r * .1) / 1.15); x, y = lerp(x, -60 + (k - 2.5) * 34, min(1, q * 1.6)), lerp(y, 330 - r * 60, q)
             it.append(Cut(x, Y(y), 150, 215, civ(i, t, -58 + 22 * math.sin(t * 9 + i) if (i % 3 == 0 and t > t_["open"] - .2) or go > 0 else None, 1, .09), f=pop(t, t0, z)))
     if late:

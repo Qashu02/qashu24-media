@@ -5,6 +5,11 @@ Channel: **One Mistake** (YouTube, channel id UCIrr8QdevpMs9CKSCkTnrrQ, Zapier Y
 so ALWAYS pass this connection_id). Owner is in Pakistan (Asia/Karachi). Runs entirely in the cloud: never use
 computer/device/browser tools, never Google Drive sharing.
 
+- **ONE BUBBLE (owner 2026-12-25, newest):** no run of pop-pop-pop. Everything that belongs together comes out AT ONCE and
+  gets exactly ONE bubble sound, always the same note. The engine does it: `om3d.popscan()` groups the pop-ups (within
+  0.45 s = one moment) and writes audio/poptimes.json; `bubbles()` in the project's sfx.py puts the single sounds
+  (at least 1.5 s apart). Render the scene (or a still) BEFORE sfx.py. Hand-placed `plop`/`splat` are silent now.
+
 ## Format (standing rules from the owner, newest wins)
 
 - **NO CONTINUOUS BACKGROUND SOUND (owner feedback 2026-12-24, newest):** never a sound that keeps running under the video (engine, crowd,

@@ -64,7 +64,27 @@ class Box:
         if left: s.quad(c, cam, T_ - e, b, -V, s.dp, s.h, s.side)
         if right: s.quad(c, cam, T_ + e, b, -V, s.dp, s.h, [v * .85 for v in s.side])
         s.quad(c, cam, T_ - e, fr.ex, b, s.w, s.dp, s.roof, s.rf); c.save(); c.concat(cam.plane(O, fr.ex, -V)); s.fn(c, s.w, s.h); c.drawRect(R4(-s.w / 2, -s.h, s.w / 2, 0), P(Color=C(*PAPER), Style=ST, StrokeWidth=5, StrokeJoin=RJ)); c.restore()
-def pop(t, t0, t1=1e9, d=0.42, dn=0.26):
+_PT, _PS, _PL = set(), {}, [False]
+def pop(t, t0, *a, **k):
+    """owner 2026-12-25: things that come out within a moment of each other come out TOGETHER (one bubble sound). popscan() finds the groups"""
+    r = round(t0, 3)
+    if _PL[0]:
+        if 0 <= t - t0 < .25: _PT.add(r)
+        return _pop(t, t0, *a, **k)
+    return _pop(t, _PS.get(r, t0), *a, **k)
+def popscan(S, span=.45):
+    """group all pop-up times; every group gets one common moment (its last one) -> audio/poptimes.json for the single bubble sound"""
+    _PL[0] = True; _PT.clear(); t = -.3
+    while t < DUR:
+        for st in S["STOPS"]: [st["items"](t, sd) for sd in ("back", "front")]
+        if "mapitems" in S: S["mapitems"](t)
+        t += .05
+    _PL[0] = False; g = []
+    for v in sorted(_PT):
+        if g and v - g[-1][0] <= span: g[-1].append(v)
+        else: g.append([v])
+    _PS.clear(); [_PS.__setitem__(v, q[-1]) for q in g for v in q]; json.dump([q[-1] for q in g], open(f"{PRJ}/audio/poptimes.json", "w"))
+def _pop(t, t0, t1=1e9, d=0.42, dn=0.26):
     """0 flat -> 1 standing (springy) at t0, folds down again just before t1"""
     e = (t - t0) / d
     if e <= 0: return 0.0
@@ -272,7 +292,7 @@ def longer(hud, mn=.95):
     return [tuple(q) for q in h]
 def runzoom(S):
     """S: STOPS [dict(at, land(first t), leave(last t), ground(c), items(t, side), haze=(r,g,b))], CAMZ keys, ROUTES(c, t, a)"""
-    S["HUD"] = longer(S["HUD"]); surf = skia.Surface(W, H); ST_ = S["STOPS"]; json.dump([k[0] for k in S["CAMZ"]], open(f"{PRJ}/audio/camkeys.json", "w")); SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CU = skia.SamplingOptions(skia.CubicResampler.Mitchell())
+    S["HUD"] = longer(S["HUD"]); popscan(S); surf = skia.Surface(W, H); ST_ = S["STOPS"]; json.dump([k[0] for k in S["CAMZ"]], open(f"{PRJ}/audio/camkeys.json", "w")); SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear); CU = skia.SamplingOptions(skia.CubicResampler.Mitchell())
     rg = np.random.default_rng(3); RT = skia.ColorType.kRGBA_8888_ColorType
     def tile(n, f): a = f(n); return skia.Image.fromarray(np.dstack([np.clip(a, 0, 255).astype(np.uint8), np.full((n, n), 255, np.uint8)]), colorType=RT).withDefaultMipmaps()
     def wood(n): w = np.full((n, n, 3), (92, 62, 42), np.float32); return w + cv2.GaussianBlur(rg.standard_normal((n, n)).astype(np.float32), (0, 0), 1.2)[..., None] * 9 + cv2.resize(cv2.GaussianBlur(rg.standard_normal((n, 6)).astype(np.float32), (0, 0), 1), (n, n))[..., None] * 12

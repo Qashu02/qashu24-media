@@ -48,6 +48,8 @@ def cams(g=0.03):
     for k in json.load(open(f"{PRJ}/audio/camkeys.json")):
         if 0.5 < k < DUR - 0.5: tt = Tt(0.4); put(bp(rng.standard_normal(len(tt)), 500, 2600) * np.sin(np.pi * tt / 0.4) ** 2 * g, k - 0.35)
 def pop(t, g=0.3, pan=0.0):
+    if not os.path.exists(f"{PRJ}/audio/poptimes.json"): _ppop(t, g, pan)      # replaced by bubbles()
+def _ppop(t, g=0.3, pan=0.0):
     """a paper figure folding up: short flutter, then a cardboard snap"""
     tt = Tt(0.14); put(bp(rng.standard_normal(len(tt)), 1800, 7000) * (tt / 0.14) ** 2 * g * 0.35, t, pan); tt = Tt(0.09); put((bp(rng.standard_normal(len(tt)), 700, 3800) * np.exp(-tt * 70) + np.sin(2 * np.pi * 240 * tt) * np.exp(-tt * 60) * 0.5) * g, t + 0.14, pan)
 def unfold(t, d=0.6, g=0.12): paper(t, t + d, g); thud(t + d - 0.05, 0.3)
@@ -74,7 +76,16 @@ def mapclose(a, d=0.42, g=0.5): rustle(a, d, g, pan=-0.3, seed=int(a * 100) + 2)
 # ------------ funny cartoon sounds (owner 2026-12-24: the pop-up sound must be right and the effects must be fun)
 SC = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33, 36]
 def swp(d, f): return 2 * np.pi * np.cumsum(f) / SR
+PT = json.load(open(f"{PRJ}/audio/poptimes.json")) if os.path.exists(f"{PRJ}/audio/poptimes.json") else None
 def plop(t, k=0, g=0.5, pan=0.0):
+    """with poptimes.json (written by the scene) single plops are not placed by hand any more: bubbles() puts exactly one per group"""
+    if PT is None: _plop(t, k, g, pan)
+def bubbles(g=.42, gap=1.5, skip=()):
+    """ONE bubble when a group comes out, always the same note, never two within gap seconds (owner 2026-12-25)"""
+    last = -9
+    for v in PT or []:
+        if v > -.12 and v - last >= gap and not any(a <= v <= b for a, b in skip): _plop(max(.03, v + .02), 2, g); last = v
+def _plop(t, k=0, g=0.5, pan=0.0):
     """round, wet 'POP!' of a thing jumping out of the paper; k = step on a happy scale, so a group of pop-ups plays a little run"""
     f0 = 300 * 2 ** (SC[k % len(SC)] / 12); d = 0.13; tt = Tt(d); u = tt / d; f = f0 * (1 + 2.4 * u ** 0.6); x = np.sin(swp(d, f)) * np.exp(-tt * 26) * np.clip(tt * 900, 0, 1); x += 0.35 * np.sin(2 * swp(d, f)) * np.exp(-tt * 40)
     c_ = bp(rng.standard_normal(len(tt)), 1200, 5200) * np.exp(-tt * 210) * 0.7; put((x + c_) * g, t, pan)
@@ -84,7 +95,9 @@ def boing(t, g=0.32, f0=125, d=0.75):
 def slide(t, d, f0, f1, g=0.13):
     """slide whistle: diving into the map (down) and out of it (up)"""
     tt = Tt(d); u = tt / d; f = f0 * (f1 / f0) ** (u ** 1.15) * (1 + 0.012 * np.sin(2 * np.pi * 7 * tt)); x = np.sin(swp(d, f)) + 0.18 * np.sin(2 * swp(d, f)); n0 = bp(rng.standard_normal(len(tt)), 900, 3800) * 0.10; put((x + n0) * np.clip(tt * 40, 0, 1) * np.clip((d - tt) * 22, 0, 1) * g, t)
-def splat(t, g=0.5): tt = Tt(0.28); put((np.sin(swp(0.28, 150 * np.exp(-tt * 9) + 46)) * np.exp(-tt * 13) + lp(rng.standard_normal(len(tt)), 900) * np.exp(-tt * 38) * 0.6) * g, t)
+def splat(t, g=0.5):
+    if PT is not None: return                                      # too close to the bubble sound
+    tt = Tt(0.28); put((np.sin(swp(0.28, 150 * np.exp(-tt * 9) + 46)) * np.exp(-tt * 13) + lp(rng.standard_normal(len(tt)), 900) * np.exp(-tt * 38) * 0.6) * g, t)
 def aooga(t, g=0.2):
     d = 0.95; tt = Tt(d); u = tt / d; f = np.interp(u, [0, .22, .5, .56, .8, 1], [150, 235, 420, 420, 250, 170]); ph = swp(d, f); x = np.tanh(2.2 * (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.5 * np.sin(3 * ph) + 0.3 * np.sin(4 * ph))); put(lp(x, 2600) * np.clip(tt * 30, 0, 1) * np.clip((d - tt) * 10, 0, 1) * g, t)
 def buzz(t, k=0, g=0.16, d=0.26): tt = Tt(d); f = 196 * 2 ** (k * 4 / 12); x = np.sign(np.sin(2 * np.pi * f * tt)) + np.sign(np.sin(2 * np.pi * f * 1.5 * tt)) * 0.6; put(lp(x, 2400) * np.clip(tt * 90, 0, 1) * np.clip((d - tt) * 40, 0, 1) * g, t)
@@ -109,7 +122,9 @@ def crickets(a, b, g=0.05):
         for j in range(3): tt = Tt(0.028); put(np.sin(2 * np.pi * 4300 * tt) * np.sin(np.pi * tt / 0.028) * g, k + j * 0.042, 0.4)
         k += 0.42
 def run_up(t, n, step=0.06, g=0.42, k0=0): [plop(t + i * step, k0 + i, g, -0.55 + 1.1 * ((i * 7) % n) / n) for i in range(n)]
-def land(t): slide(t - .22, .24, 1050, 420, .05); splat(t + .04, .30)          # arriving at a place
+def land(t):
+    if PT is not None: slide(t - .22, .24, 1050, 420, .03); return
+    slide(t - .22, .24, 1050, 420, .05); splat(t + .04, .30)          # arriving at a place
 def flat(t): plop(t - .08, 0, .22)                                           # figures fold down
 def pops(t, n, k0=0, step=.115): run_up(t, min(n, 7), step, .42, k0)          # clean single pops, never more than 7
 def visit(a, n=7, k0=0): land(a); pops(a + .06, n, k0)

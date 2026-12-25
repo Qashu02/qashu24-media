@@ -13,4 +13,4 @@ for i in range(6): clonk(V6[0] + .75 + i * .23, .10)
 for i in range(3): plop(t["wood"] - .3 + i * .13, 7 + i, .45)
 for k in range(3):
     for i in range(6): click(t["wood"] + .35 + k * .42 + i * .045, .2)
-duck(.24); save()
+bubbles(); duck(.24); save()

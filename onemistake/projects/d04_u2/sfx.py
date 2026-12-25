@@ -8,4 +8,4 @@ visit(V1[0] + .15, 5, 1); boing(t["compass"], .24, 150, .6); splat(t["useless"] 
 visit(V3[0] + .3, 4, 1); buzz(t["fuel"] + .5, 1, .10, .2); buzz(t["fuel"] + .85, 1, .10, .2); clonk(t["off"] - .1, .3); splat(t["off"], .3); slide(t["glides"] - .05, .5, 900, 500, .05); flat(V3[1])
 boom(t["whatif"] - .05, .32, .9, 46); boom(t["strike"], .2, .8, 40); visit(V5[0] + .2, 4, 2); stamp(t["accidents"] - .1, .4); plop(t["every"] - .1, 7, .4); boing(t["plan"] - .4, .3, 105, .7); flat(V5[1])
 visit(V6[0] + .25, 5, 2); plop(t["numb"] - .45, 8, .45); [thud(t["giant"] - .45 + i * .22, .45) for i in range(3)]; boing(t["giant"] - .5, .3, 80, .8); slide(t["lift"] - .2, .4, 300, 900, .07); tada(t["cockpit"] + .3, .12)
-duck(.24); save()
+bubbles(); duck(.24); save()

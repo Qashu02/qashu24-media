@@ -110,12 +110,12 @@ def mapitems(t):
     elif t < V2[0] + .2:
         p, u = REAL, prog(t); x, y = pos_on(p, u); it.append(Fly(x, -y, 110, 150, jumbo(t, 92), f=pop(t, t_["l2"] + .3), ang=heading(p, u)))
     elif t < V6[0] and t > V5[1]:
-        it += [Fly(BE[0] + dx, -BE[1] + dy, 420, 190, sat(t), f=pop(t, t_["civil"] - .3 + i * .12), ang=-12 + 12 * i) for i, (dx, dy) in enumerate(((-420, -60), (0, 160), (420, -60)))]
-    if t_["l7"] < t < t_["civil"]: it.append(Cut(BE[0], -BE[1] - 260, 420, 460, lambda c: calendar(c, 0, 0, 330, "SEPTEMBER", "16" if t > t_["white"] - .1 else "1", 1.0, 0, t - t_["white"] + .1), f=pop(t, t_["l7"] + .58, t_["civil"] - .25)))
+        it += [Fly(BE[0] + dx, -BE[1] + dy, 420, 190, sat(t), f=pop(t, t_["civil"] + .35), ang=-12 + 12 * i) for i, (dx, dy) in enumerate(((-420, -60), (0, 160), (420, -60)))]
+    if t_["l7"] < t < t_["civil"] + .4: it.append(Cut(BE[0], -BE[1] - 260, 420, 460, lambda c: calendar(c, 0, 0, 330, "SEPTEMBER", "16", 1.0, 0, 9), f=.68 * pop(t, t_["l7"] + .62, t_["civil"] + .3)))
     if WI[0] - .1 < t < WI[1] + .2: u = ease((t - WI[0]) / 1.5); x, y = pos_on(PLAN, u); it.append(Fly(x, -y, 110, 150, jumbo(t, 92), f=pop(t, WI[0] - .05, WI[1] + .1), ang=heading(PLAN, min(.99, max(.01, u)))))
     return it
 def overmap(c, t, cam, al):
-    if t_["civil"] < t < V6[0] + .2:
+    if t_["civil"] + .45 < t < V6[0] + .2:
         for i, (dx, dy) in enumerate(((-420, -60), (0, 160), (420, -60))):
             x, y, _ = cam.pt(v3(BE[0] + dx, -BE[1] + dy, 420)); gx, gy, _ = cam.pt(v3(BE[0] + dx * .5, -BE[1] + dy * .5 - 200, 0)); k = .5 + .5 * math.sin(t * 7 + i); c.drawPath(poly([(x - 10, y), (x + 10, y), (gx + 90 * Z, gy), (gx - 90 * Z, gy)]), P(Color=C(255, 236, 140, 70 + 50 * k)))
 def hud(c, t):
@@ -130,7 +130,7 @@ CAMZ = [(-.01, MID[0] + 60, MID[1] + 70, 2100, -6, 56, 0), (t_["free"], MID[0] -
         (V2[0] + .45, *QS(40, 0, 2050, -6, 44, 160)), (t_["warning"], *QS(150, -40, 1500, 7, 38, 210)), (t_["all"], *QS(60, -20, 1450, -5, 37, 200)), (V2[1], *QS(0, 20, 1650, 0, 33, 60)), (WI[0] + .5, -330, -1270, 3000, 0, 61, 0), (WI[1] - .1, -520, -1170, 2700, -4, 58, 0),
         (V5[0] + .2, *QB(0, 20, 1950, 5, 36, 110)), (V5[1] - .32, *QB(0, 60, 1450, -7, 29, 160)), (t_["white"], BE[0], BE[1] + 60, 2100, 0, 56, 90), (t_["gps"] - .75, BE[0], BE[1] + 40, 1950, 4, 53, 100), (V6[0] + .45, *QC(0, -20, 2050, -5, 36, 160)), (t_["ships"], *QC(0, 40, 1650, 6, 29, 200)), (99, *QC(0, 60, 1550, 8, 28, 200))]
 WASHES = [WI]
-HUD = [("YOUR BLUE DOT", .05, t_["free"] - .1, .13, 126, INK, GOLD), ("BECAUSE ONE PLANE GOT LOST", t_["free"] - .1, t_["l2"] - .02, .13, 84, WH, RED), ("1 SEPTEMBER 1983", t_["l2"] + .1, t_["korean"] - .1, .13, 108, INK, GOLD), ("KOREAN AIR LINES 007", t_["korean"] - .1, t_["invest"] - .05, .13, 96, INK, GOLD), ("THE AUTOPILOT, MOST LIKELY", t_["invest"] - .05, t_["wrong"] - .1, .13, 84, INK, GOLD), ("ONE WRONG SETTING", t_["wrong"] - .1, t_["nobody"] - .1, .13, 104, WH, RED), ("NOBODY NOTICED", t_["nobody"] - .1, t_["n11"] - .1, .13, 118, WH, RED),
+HUD = [("YOUR BLUE DOT", .05, t_["free"] - .1, .13, 126, INK, GOLD), ("PARTLY BECAUSE OF ONE LOST PLANE", t_["free"] - .1, t_["l2"] - .02, .13, 70, WH, RED), ("1 SEPTEMBER 1983", t_["l2"] + .1, t_["korean"] - .1, .13, 108, INK, GOLD), ("KOREAN AIR LINES 007", t_["korean"] - .1, t_["invest"] - .05, .13, 96, INK, GOLD), ("THE AUTOPILOT, MOST LIKELY", t_["invest"] - .05, t_["wrong"] - .1, .13, 84, INK, GOLD), ("ONE WRONG SETTING", t_["wrong"] - .1, t_["nobody"] - .1, .13, 104, WH, RED), ("NOBODY NOTICED", t_["nobody"] - .1, t_["n11"] - .1, .13, 118, WH, RED),
        ("OVER SOVIET TERRITORY", t_["soviet"] - .15, t_["l4"], .13, 98, WH, RED), ("A SOVIET FIGHTER", t_["l4"], t_["warning"] - .15, .13, 112, INK, GOLD), ("WARNING SHOTS", t_["warning"] - .15, t_["jumbo"] - .05, .13, 118, INK, GOLD), ("THE JUMBO FLIES ON", t_["jumbo"] - .05, t_["missiles"] - .45, .13, 104, INK, GOLD), ("2 MISSILES", t_["missiles"] - .45, t_["all"] - .1, .13, 126, WH, RED), ("269 LIVES", t_["n269"] - .1, t_["l5"] - .05, .13, 126, WH, INK),
        ("WHEN IT ALWAYS WORKS...", t_["l6"] + .1, t_["stop"] - .1, .13, 94, INK, GOLD), ("...WE STOP CHECKING", t_["stop"] - .1, V5[1] + .1, .13, 100, WH, RED), ("2 WEEKS LATER", t_["l7"] + .24, t_["civil"] - .2, .13, 118, INK, GOLD), ("SATELLITE NAVIGATION FOR ALL", t_["civil"] - .2, t_["gps"] - .15, .13, 80, INK, GOLD), ("GPS", t_["gps"] - .15, t_["you"] - .1, .13, 150, WH, (40, 120, 60))]
 STAMPS = [("WHAT IF?", WI[0], WI[1], .13, 160, WH, -6), ("AND YOU.", t_["you"] - .1, 999, .12, 140, GOLD, 4)]

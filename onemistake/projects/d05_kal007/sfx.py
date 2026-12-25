@@ -7,7 +7,7 @@ visit(V1[0] + .4, 4, 0); plop(t["auto"] - .2, 6, .4); clonk(t["wrong"] - .1, .4)
 for k in ("n11", "n110", "n300"): tick(t[k] - .05, .22); thud(t[k], .22)
 whoosh(V2[0] + .3, .7, .1); whoosh(t["fighter"] + .2, .8, .14)                                            # sober part: only wind, soft shots, no jokes
 for i in range(5): click(t["warning"] - .05 + i * .1, .5)
-whoosh(t["missiles"] + .2, .7, .16); boom(t["all"] - .05, .16, 1.6, 42)
+whoosh(t["missiles"] + .2, .7, .16)
 boom(t["whatif"] - .05, .30, .9, 46); visit(V5[0] + .25, 3, 2)
 n = 12
 for i in range(n): tick(t["machine"] + (t["hundred"] + .2 - t["machine"]) * (i / n) ** .8, .10)

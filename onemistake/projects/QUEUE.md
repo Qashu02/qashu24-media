@@ -7,7 +7,7 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | slug | title | voice | scene | render | QA agent |
 |---|---|---|---|---|---|
 | d01_sarajevo | One Wrong Turn | done | done, new look (day01_sarajevo_40s = old look, do not use) | done | APPROVED round 3 (waiting for the owner's yes to publish) |
-| d02_berlin | One Careless Answer | done | done | rendering | in review |
+| d02_berlin | One Careless Answer | done | done | done | APPROVED (waiting for the owner yes to publish) |
 | d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
 | d04_u2 | Blinded By Aurora | done | done | rendering | in review |
 | d05_kal007 | One Wrong Setting | done | done | rendering | in review |

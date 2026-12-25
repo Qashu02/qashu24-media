@@ -4,7 +4,7 @@ MAX 40 SECONDS per video (user, 2026-12-25).
 | Day | Date | State |
 |---|---|---|
 | 1 | 2026-12-24 | v2 done; the user uploaded it to YouTube himself (Cqp7KQkcPJQ); TikTok + IG scheduled on Buffer |
-| 2 | 2026-12-25 | READY and scheduled: videos/2026-12-25/wojtek_soldier_bear_40s_v2.mp4 (40 s re-cut); TikTok 6b2d895ba2e99338950a30b4 + IG 6b2d895c7d6a8c0c229512ca on Buffer for 7:11 PM; YouTube: the user uploads it himself (he said: do not upload through Zapier) |
+| 2 | 2026-12-25 | READY and scheduled: videos/2026-12-25/wojtek_soldier_bear_40s_v2.mp4 (40 s re-cut); TikTok 6b2d895ba2e99338950a30b4 + IG 6b2d895c7d6a8c0c229512ca on Buffer for 7:11 PM; YouTube VOFI-G29lDw scheduled for 7:11 PM PKT (uploaded through Zapier because the user asked for this day's upload; days 3-4: he has not asked) |
 | 3 | 2026-12-26 | READY, QA APPROVED (39 s): videos/2026-12-26/pig_went_to_court_40s_v2.mp4; TikTok + IG on Buffer for 7:11 PM; YouTube: the user uploads it himself |
 | 4 | 2026-12-27 | READY, QA APPROVED (40 s): videos/2026-12-27/army_of_balloons_40s_v2.mp4; TikTok + IG on Buffer for 7:11 PM; YouTube: the user uploads it himself |
 | 5 | 2026-12-28 | scenes done, QA APPROVED (stills); needs voices (VOICES.md), then render |

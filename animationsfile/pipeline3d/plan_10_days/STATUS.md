@@ -1,9 +1,10 @@
+STOP AFTER DAY 4 (user, 2026-12-25: "Day 4 k bd ruk jao bs krdo"). Days 5-10 are PAUSED: scenes are ready, voices not recorded; do not continue without a new request.
 MAX 40 SECONDS per video (user, 2026-12-25).
 # Production status (live session of 2026-12-24; the user: "make the rest of the 10 videos, don't stop, go back to work when the 5-hour limit resets")
 | Day | Date | State |
 |---|---|---|
 | 1 | 2026-12-24 | v2 done; the user uploaded it to YouTube himself (Cqp7KQkcPJQ); TikTok + IG scheduled on Buffer |
-| 2 | 2026-12-25 | READY and scheduled: videos/2026-12-25/wojtek_soldier_bear.mp4; TikTok 6b2d895ba2e99338950a30b4 + IG 6b2d895c7d6a8c0c229512ca on Buffer for 7:11 PM; YouTube: the user uploads it himself (he said: do not upload through Zapier) |
+| 2 | 2026-12-25 | READY and scheduled: videos/2026-12-25/wojtek_soldier_bear_40s.mp4 (40 s re-cut); TikTok 6b2d895ba2e99338950a30b4 + IG 6b2d895c7d6a8c0c229512ca on Buffer for 7:11 PM; YouTube: the user uploads it himself (he said: do not upload through Zapier) |
 | 3 | 2026-12-26 | READY, QA APPROVED (39 s): videos/2026-12-26/pig_went_to_court_40s.mp4; TikTok + IG on Buffer for 7:11 PM; YouTube: the user uploads it himself |
 | 4 | 2026-12-27 | shortened to 40 s (w4/cuts.json), rendering; needs the colonel/grandpa + kid voices + the question line |
 | 5 | 2026-12-28 | scenes done, QA APPROVED (stills); needs voices (VOICES.md), then render |

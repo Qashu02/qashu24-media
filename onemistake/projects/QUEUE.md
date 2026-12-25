@@ -11,11 +11,11 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
 | d04_u2 | Blinded By Aurora | done | done | rendering | in review |
 | d05_kal007 | One Wrong Setting | done | done | rendering | in review |
-| d06_tonkin | Torpedoes Nobody Saw | done | done | rendering | in review |
+| d06_tonkin | Torpedoes Nobody Saw | done | done | done | APPROVED (waiting for the owner yes to publish) |
 | moon_attacks_full | The Moon Attacks | done | done | done | APPROVED, published 2026-12-24 |
 | d08_kokura | Saved By Clouds | done | done | done | APPROVED (waiting for the owner yes to publish) |
 | d09_norad | Missiles From Nowhere | done | done | done | APPROVED (waiting for the owner yes to publish) |
-| d10_ablearcher | The Pretend War | done | done | rendering | in review |
+| d10_ablearcher | The Pretend War | done | done | done | APPROVED (waiting for the owner yes to publish) |
 
 ## Popup sound: APPROVED by the owner 2026-12-25 = "pok" (sample 5, engine/pok.wav)
 bubbles() plays it once per moment; it is in d01 and d03 already and comes automatically into the other 7. Final renders may go on.

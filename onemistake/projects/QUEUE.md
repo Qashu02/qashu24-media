@@ -7,23 +7,15 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | slug | title | voice | scene | render | QA agent |
 |---|---|---|---|---|---|
 | d01_sarajevo | One Wrong Turn | done | done, new look (day01_sarajevo_40s = old look, do not use) | done | APPROVED round 3 (waiting for the owner's yes to publish) |
-| d02_berlin | One Careless Answer | missing | done + sfx (built on the dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
+| d02_berlin | One Careless Answer | done | done | rendering | in review |
 | d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
-| d04_u2 | Blinded By Aurora | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
-| d05_kal007 | One Wrong Setting | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
-| d06_tonkin | Torpedoes Nobody Saw | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
+| d04_u2 | Blinded By Aurora | done | done | rendering | in review |
+| d05_kal007 | One Wrong Setting | done | done | rendering | in review |
+| d06_tonkin | Torpedoes Nobody Saw | done | done | rendering | in review |
 | moon_attacks_full | The Moon Attacks | done | done | done | APPROVED, published 2026-12-24 |
-| d08_kokura | Saved By Clouds | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
-| d09_norad | Missiles From Nowhere | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
-| d10_ablearcher | The Pretend War | missing | done + sfx (dummy clock) | | pictures checked twice + fixed, thumbnail in videos/; full QA after the voice |
-
-## Next steps (written 2026-12-24 evening)
-All scenes and sound files are done and seen as stills. 7 videos only need the VOICE: d02, d04, d05, d06, d08, d09, d10.
-The TTS free cap is 10 requests a day and resets about 13:00 PKT; one request per video. Then for each project (symlink /home/claude/dNN):
-1. curl the returned URL to audio/raw/F.wav, copy to audio/take_F.wav (goes into git), find where the spoken style prompt ends (~4.1-4.7 s)
-2. om_prep.py (only if assets/prep is missing), om_split.py <p> <take> <start> 1.13, build_narration.py --lead 0.12 --tail 0.9, om_align.py, om_clock.py (no --dummy)
-3. stills.sh <p> 0.9 and look at them: the real clock moves everything; then SFXDB=-1 om_build.sh <p> <slug> (one at a time, 2 CPU cores)
-4. QA agent (qa/QA_CHECKLIST.md), thumbnail from a --nohud still, copy both to videos/, commit, send to the owner. No upload without his yes.
+| d08_kokura | Saved By Clouds | done | done | done | APPROVED (waiting for the owner yes to publish) |
+| d09_norad | Missiles From Nowhere | done | done | done | APPROVED (waiting for the owner yes to publish) |
+| d10_ablearcher | The Pretend War | done | done | rendering | in review |
 
 ## Popup sound: APPROVED by the owner 2026-12-25 = "pok" (sample 5, engine/pok.wav)
 bubbles() plays it once per moment; it is in d01 and d03 already and comes automatically into the other 7. Final renders may go on.

@@ -50,7 +50,7 @@ def intercept(t):
         m = t - t_["missiles"] + .1
         if m > 0 and t < en:
             for i in range(2): u = clamp((m - i * .1) / max(.3, en - t_["missiles"])); u > 0 and it.append(Fly(lerp(jx - 60, x + 210, u), lerp(jy + 30 - i * 60, 20, u) + (i * 2 - 1) * 30 * math.sin(math.pi * u), 300, 60, lambda c: missile(c, 0, 0, 34, 0, 1.0, t=t), f=1.0, ang=lerp(200, 160, u)))
-    if t > en: it += [Cut(-375 + (i % 7) * 120 + 30 * ((i // 7) % 2) + 8 * math.sin(t * .8 + i), 260 - (i // 7) * 150, 120, 120, lantern(t, i), f=pop(t, en + .4 + i * .03, V2[1] + .08), shadow=.3) for i in range(28)]
+    if t > en: it += [Cut(-375 + (i % 7) * 120 + 30 * ((i // 7) % 2) + 8 * math.sin(t * .8 + i), 260 - (i // 7) * 150, 120, 120, lantern(t, i), f=pop(t, en + .4, V2[1] + .08), shadow=.3) for i in range(28)]
     return it
 def machine(t):
     a, z = V5[0] - .3, V5[1] + .08; f = lambda d: pop(t, a + d, z); it = []; NOWT[0] = t; n = int(lerp(1, 100, ease((t - t_["machine"]) / max(.4, t_["hundred"] + .25 - t_["machine"])))) if t > t_["machine"] else 1; st = ease((t - t_["stop"] + .1) / .35)

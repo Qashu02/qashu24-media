@@ -42,7 +42,7 @@ def night(t):
     a, z = V1[0] - .3, V1[1] + .3; f = lambda d: pop(t, a + d, 1e9); it = []
     it.append(Cut(0, 380, 1100, 420, storm(t), f=f(0), shadow=.3))
     k = V2[0] - .15; ph2 = t > k
-    for i, (x, y) in enumerate(((-250, 60), (250, 160))): it.append(Cut(x + 16 * math.sin(t * .7 + i), y, 400, 240, dship(t, i, 1.0 if t > t_["open"] - .1 else 0, -1 if i == 0 else 1), f=f(.08 + i * .1)))
+    for i, (x, y) in enumerate(((-250, 60), (250, 160))): it.append(Cut(x + 16 * math.sin(t * .7 + i), y, 400, 240, dship(t, i, 1.0 if t_["open"] - .1 < t < t_["nobody"] - .1 else 0, -1 if i == 0 else 1), f=f(.08 + i * .1)))
     it += [Cut(x, y, 230, 80, wave(t, i), f=f(.04 + i * .04), shadow=.2) for i, (x, y) in enumerate(((-480, 20), (0, 90), (480, 90), (-330, -60), (140, 0)))]
     if t > t_["screens"] - .35 and t < V2[0] + .1:
         n = clamp((t - t_["blips"] + .7) / .9) * 9; g = np.random.default_rng(4); bl = [(float(g.uniform(-.7, .7)), float(g.uniform(-.7, .7)), .055 + .03 * math.sin(t * 9 + i), 1) for i in range(int(n))]
@@ -59,11 +59,11 @@ def sailor(i, t, arm=None, look=False, fc=1, s=84):
     def ex(c, s): cut(c, [(rect(s * .12, -s * 1.78, s * .5, -s * 1.62, s * .05), (40, 42, 48))], s * .07)
     return lambda c: person(c, 0, 0, s, (238, 240, 242), 1.0, (1 if i % 2 else -1) if look else fc, "cap", -40 if look else arm, t, i, legs=(214, 218, 224), hatc=(250, 250, 250), extra=ex if look else None, bob=.03)
 def bridge(t):
-    a, z = V3[0] - .1, V3[1] + .08; f = lambda d: pop(t, a + d, z); it = []; d_ = t > t_["doubt"] - .2; cb = t > t_["cables"] - .3
+    a, z = V3[0] - .1, V3[1] + .08; f = lambda d: pop(t, a + d, z); it = []; d_ = t > t_["doubt"] - .6; cb = t > t_["cables"] - .3
     it.append(Cut(0, 380, 1100, 420, storm(t), f=f(0), shadow=.3)); it.append(Cut(250, 160, 400, 240, dship(t, 1), f=f(0))); it += [Cut(x, y, 230, 80, wave(t, i), f=f(0), shadow=.2) for i, (x, y) in enumerate(((-480, 20), (0, 90), (480, 90)))]
     it.append(deck(-110, -190, 560, 240, f(.02)))
     it.append(Cut(-240, -90, 230, 290, lambda c: person(c, 0, 0, 110, (238, 240, 242), 1.0, 1, "cap", -62 if d_ and not cb else None, t, 0, legs=(214, 218, 224), hatc=(250, 250, 250)), f=f(.08), z=44))
-    if d_ and not cb: it += [Cut(-110 + i * 70, -120, 90, 130, lambda c, i=i: (c.rotate(-12 + i * 12), txt(c, "?", 0, -60, 130, (255, 214, 60)))[0], f=pop(t, t_["doubt"] - .15 + i * .1, t_["cables"] - .2), z=250 + 16 * math.sin(t * 4 + i), shadow=0, thick=0) for i in range(3)]
+    if d_ and not cb: it += [Cut(-110 + i * 70, -120, 90, 130, lambda c, i=i: (c.rotate(-12 + i * 12), txt(c, "?", 0, -60, 130, (255, 214, 60)))[0], f=pop(t, t_["doubt"] - .55, t_["cables"] - .1), z=250 + 16 * math.sin(t * 4 + i), shadow=0, thick=0) for i in range(3)]
     if cb:
         ov = t > t_["overeager"] - .1; fr = t > t_["freak"] - .1
         def cable(c):
@@ -86,9 +86,11 @@ def bombs(t):
 def raid(t):
     a, z = V4[0] - .3, V4[1] + .08; f = lambda d: pop(t, a + d, z); it = []
     it.append(Cut(-360, 560, 700, 330, mountains(560, 230, [(96, 140, 96), (116, 158, 108), (84, 126, 92)], 5, cap=(150, 184, 130), n=6), f=f(0))); it += [Cut(x, y, 170, 210, palm, f=f(.05 + i * .04)) for i, (x, y) in enumerate(((-470, 240), (-420, 360), (-60, 380), (-520, 60), (-540, -100)))]
-    def tank_(c): cut(c, [(rect(-62, -92, 62, -6), (214, 216, 210)), (oval(-62, -20, 62, 8), (214, 216, 210)), (oval(-62, -108, 62, -76), (236, 238, 232))], 9); c.drawRect(R4(-62, -56, 62, -44), P(Color=C(196, 70, 56)))
+    def tank_(i):
+        b = t > t_["bombing"] + .25 + (0, 0, 0, .3)[i] and i != 0; k = .34 if b else 1.0; m = lambda *q: tuple(v * k for v in q)
+        return lambda c: (cut(c, [(rect(-62, -92 + 30 * b, 62, -6), m(214, 216, 210)), (oval(-62, -20, 62, 8), m(214, 216, 210)), (oval(-62, -108 + 30 * b, 62, -76 + 30 * b), m(236, 238, 232))], 9), c.drawRect(R4(-62, -56, 62, -44), P(Color=C(*m(196, 70, 56)))), b and [c.drawCircle(14 * math.sin(q * 5 + i), -80 - 130 * q, 16 + 34 * q, P(Color=C(60, 58, 56, 190 * (1 - q)))) for q in [((t * .6 + j / 4 + i * .2) % 1) for j in range(4)]])
     def pboat(i): return lambda c: (c.rotate(3 * math.sin(t * 3 + i)), cut(c, [(poly([(-92, -30), (104, -38), (72, 0), (-80, 0)]), (96, 112, 104)), (rect(-34, -66, 26, -30, 4), (140, 152, 146)), (rect(-6, -104, 0, -64), (70, 76, 74))], 8), c.drawPath(star(-60, -16, 10), P(Color=C(250, 214, 60))))
-    it += [Cut(x, y, 170, 140, tank_, f=f(.08 + i * .05)) for i, (x, y) in enumerate(((-330, 230), (-180, 270), (-250, 110), (-90, 130)))]; it += [Cut(x, y, 230, 130, pboat(i), f=f(.16 + i * .06)) for i, (x, y) in enumerate(((270, 230), (400, 110), (260, -10)))]; it.append(Cut(-20, 60, 200, 260, pole("vn", t), f=f(.12)))
+    it += [Cut(x, y, 170, 220, tank_(i), f=f(.08 + i * .05)) for i, (x, y) in enumerate(((-330, 230), (-180, 270), (-250, 110), (-90, 130)))]; it += [Cut(x, y, 230, 130, pboat(i), f=f(.16 + i * .06)) for i, (x, y) in enumerate(((270, 230), (400, 110), (260, -10)))]; it.append(Cut(-20, 60, 200, 260, pole("vn", t), f=f(.12)))
     u = (t - V4[0]) / 2.6; it += [Fly(-560 + i * 210 + u * 520, -330 + (i % 2) * 130 + u * 260, 330 + 10 * math.sin(t * 3 + i), 150, jet3(110, "jet", (206, 210, 214), "us", t), f=f(.15 + i * .08), ang=-28) for i in range(4)]
     it += bombs(t)
     return it

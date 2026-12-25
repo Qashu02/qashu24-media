@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0, "/home/claude/qashu24-media/onemistake/engine")
 from omkit import *
 t_ = T; PR, WL = 1750, 0; BE = PL["Berlin"]
-V0 = (-1, t_["l2"] + .05); V2 = (t_["live"] - .1, t_["l4"] - .05); V3 = (t_["thousands"] + .35, t_["l5"] - .06); V4 = (t_["l5"] + .3, t_["l7"] - .08); V6 = (t_["hammers"] - .6, 999); WI = (t_["l5"] - .04, t_["l6"] - .02)
+V0 = (-1, t_["l2"] + .05); V2 = (t_["live"] - .1, t_["l4"] - .05); V3 = (t_["thousands"] + .35, t_["l5"] - .06); V4 = (t_["l5"] + .3, t_["l7"] - .08); V6 = (t_["hammers"] - .95, 999); WI = (t_["l5"] - .04, t_["l6"] - .02)
 at = lambda cy, y: -cy + y
 def ground(c):
     town(c, 6, 900, keep=[(-900, -520, 900, 760), (-800, PR - 620, 800, PR + 620)])
@@ -42,7 +42,7 @@ def press(t):
     it.append(Cut(-60, Y(330), 190, 250, lambda c: person(c, 0, 0, 104, (96, 92, 100), 1.0, 1, "hair", (-34 if know and t > t_["guessed"] else 6), t, 0, hatc=(150, 146, 140), bob=0), f=f(.1))); it.append(Box(-60, Y(215), 470, 88, 80, lambda c, w_, h: (c.drawRect(R4(-w_ / 2, -h, w_ / 2, 0), P(Color=C(150, 100, 66))), txt(c, "SCHABOWSKI", 0, -h * .5, 46, (250, 240, 210))), (190, 140, 96), (110, 72, 48), f(.08)))
     it.append(Cut(-150, Y(230), 120, 100, lambda c: (c.translate(0, -88), mics(c)), f=f(.18), shadow=0, key=Y(214)))
     if not know: 
-        s_ = ["PRESS RELEASE:", "10 NOVEMBER"] if not w and t > t_["nobody"] - .5 else ["NEW TRAVEL", "RULE"]; it.append(Cut(330, Y(250), 260, 230, lambda c: card(c, 0, -10, 220, s_, "THE NOTE", None, 0, 5), f=pop(t, t_["reads"] - .1 if not w else a + .2, z)))
+        s_ = ["PRESS RELEASE:", "10 NOVEMBER"] if not w else ["NEW TRAVEL", "RULE"]; it.append(Cut(330, Y(250), 260, 230, lambda c: card(c, 0, -10, 220, s_, "THE NOTE", None, 0, 5), f=pop(t, t_["reads"] - .1 if not w else a + .2, z)))
         if not w and t > t_["nobody"] - .2: it.append(Cut(330, Y(130), 300, 190, lambda c: (c.scale(.95, .95), label("NOT EXPLAINED")(c)), f=pop(t, t_["nobody"] - .1, t_["journ"] - .1)))
     else:
         it.append(Cut(330, Y(240), 300, 240, lambda c: card(c, 0, -10, 230, ["\"I DON'T", "KNOW\""], "THE HONEST ANSWER", "SCARY" if t > t_["dontknow"] + .9 else None, t - t_["dontknow"] - .9, -5), f=pop(t, t_["dontknow"] - .15, t_["guessed"] - .15)))

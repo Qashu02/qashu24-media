@@ -15,7 +15,7 @@ def g_split(c):
     snowfield(c); c.drawRect(R4(-5200, -5200, 0, 5200), P(Color=C(204, 60, 50, 60))); c.drawRect(R4(0, -5200, 5200, 5200), P(Color=C(60, 90, 160, 60))); c.drawLine(0, -5200, 0, 5200, P(Color=C(*PAPER), Style=ST, StrokeWidth=26)); c.drawLine(0, -5200, 0, 5200, P(Color=C(*RED), Style=ST, StrokeWidth=13, PathEffect=skia.DashPathEffect.Make([60, 34], 0)))
     serif(c, "MOSCOW", -230, 300, 30); serif(c, "WASHINGTON", 240, 300, 26)
 def pole_scene(t):
-    a, z = V1[0] - .3, V1[1] + .08; f = lambda d: pop(t, a + d, z); it = []; au = ease((t - t_["lights"] + .5) / .8)
+    a, z = V1[0] - .3, V1[1] + .55; f = lambda d: pop(t, a + d, z); it = []; au = ease((t - t_["lights"] + .5) / .8)
     it.append(Cut(0, 560, 1200, 330, mountains(1100, 200, [(196, 212, 224), (176, 196, 212), (210, 222, 230)], 11, n=7), f=f(0)))
     def stars(c):
         k = 1 - .85 * au; c.drawRoundRect(R4(-430, -470, 430, -60), 40, 40, P(Color=C(26, 34, 66, 235))); c.save(); c.clipRect(R4(-430, -470, 430, -60)); g = np.random.default_rng(2)

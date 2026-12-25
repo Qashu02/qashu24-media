@@ -193,7 +193,16 @@ def duck(depth=0.30):
     v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{PRJ}/audio/narration.m4a", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32); v = np.pad(v, (0, max(0, n - len(v))))[:n]
     h = SR // 100; m = n // h; e = np.sqrt((v[:m * h].reshape(m, h) ** 2).mean(1)); on = (e > 0.012).astype(float); on = np.array([on[max(0, i - 9):i + 6].max() for i in range(m)]); g = np.convolve(1 - (1 - depth) * on, np.ones(7) / 7, "same"); g[:3] = g[3]; g[-3:] = 1; global GAIN
     k = np.interp(np.arange(n), np.arange(m) * h + h / 2, g); GAIN = k; L[:] *= k; R[:] *= k
+def _under_voice(k=.45):
+    """no effect may come closer than ~7 dB to the voice while he speaks (owner / QA 2026-12-25); in the gaps they keep their full force"""
+    global L, R
+    import subprocess
+    f = f"{PRJ}/audio/narration.m4a"
+    if GAIN is None or not os.path.exists(f) or json.load(open(f"{PRJ}/audio/timing.json")).get("dummy"): return
+    v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32); v = np.pad(v, (0, max(0, n - len(v))))[:n]
+    h = SR // 50; m = n // h; rms = lambda x, w: np.sqrt(np.convolve((x[:m * h].reshape(m, h) ** 2).mean(1), np.ones(w) / w, "same")); ev = rms(v, 15); ea = np.maximum(rms(L, 5), rms(R, 5)) * 1.41 + 1e-6
+    g = np.where(ev > .02, np.minimum(1, k * ev / ea), 1.0); g = np.array([g[max(0, q - 2):q + 3].min() for q in range(m)]); g = np.convolve(np.pad(g, 3, "edge"), np.ones(7) / 7, "valid"); q = np.interp(np.arange(n), np.arange(m) * h + h / 2, g); L = L * q; R = R * q
 def save():
     global L, R
-    b_ = .62 + .38 * (GAIN - GAIN.min()) / max(1e-6, GAIN.max() - GAIN.min()) if GAIN is not None else 1.0; L = L + L2 * b_; R = R + R2 * b_; _pok()
+    b_ = .62 + .38 * (GAIN - GAIN.min()) / max(1e-6, GAIN.max() - GAIN.min()) if GAIN is not None else 1.0; L = L + L2 * b_; R = R + R2 * b_; _under_voice(); _pok()
     mix = np.stack([L, R], 1); peak = np.abs(mix).max(); mix = mix * (0.98 / peak if peak > 0.98 else 1); sf.write(OUT, mix.astype(np.float32), SR); print("wrote", OUT, round(float(peak), 3))

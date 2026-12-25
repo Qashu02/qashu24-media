@@ -16,6 +16,6 @@ with act():                                                       # what falls, 
     prop(t["bombers"] - 1.1, 1.2, .16); [paper(t["c40"] - .5, t["c40"] - .2, .16)]
     prop(V3[0] + .2, 1.1, .22); pass_(V3[0] + 1.5, .9, .24, 210, 120, 150, 1500)
     [buzz(V4[0] + .55 + i * .3, 3 + (i % 2) * 3, .1, .28) for i in range(3)]; ping(t["brain"] - .4, .18); ping(t["giant"] - .1, .24, 880)
-    fall(t["dock"] - .62, t["dock"] - .36, 1300, 700, .12); drop(t["dock"] - .36, .4, 140); drop(t["dock"] - .1, .3, 170)
+    fall(t["dock"] - .52, t["dock"] - .26, 1300, 700, .12); drop(t["dock"] - .24, .4, 140)
 folds()
 bubbles(skip=[(32.0, 32.3)]); duck(.24); save()

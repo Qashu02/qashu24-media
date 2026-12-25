@@ -1,76 +1,71 @@
 {
- "total_duration": 44.386,
- "dummy": true,
- "segments": [
-  {
-   "id": 1,
-   "scene": "T01",
-   "caption": "The most guarded border in Europe was opened by a man who hadn't done his homework.",
-   "vo": "The most guarded border in Europe was opened by a man who hadn't done his homework.",
-   "gap_after": 0.22,
-   "start": 0.15,
-   "end": 4.353,
-   "duration": 4.203
-  },
-  {
-   "id": 2,
-   "scene": "T01",
-   "caption": "You see, in November 1989, East Germans were fleeing by the thousands. So the government wrote a careful new travel rule, starting the next day.",
-   "vo": "You see, in November nineteen eighty-nine, East Germans were fleeing by the thousands. So the government wrote a careful new travel rule, starting the next day.",
-   "gap_after": 0.22,
-   "start": 4.573,
-   "end": 11.739,
-   "duration": 7.167
-  },
-  {
-   "id": 3,
-   "scene": "T01",
-   "caption": "On live TV, spokesman G\u00fcnter Schabowski reads it from a note nobody explained. A journalist asks: when does it start? \"As far as I know... immediately, without delay.\"",
-   "vo": "On live TV, spokesman G\u00fcnter Schabowski reads it from a note nobody explained. A journalist asks: when does it start? \"As far as I know... immediately, without delay.\"",
-   "gap_after": 0.22,
-   "start": 11.959,
-   "end": 20.039,
-   "duration": 8.079
-  },
-  {
-   "id": 4,
-   "scene": "T01",
-   "caption": "Thousands rush to the Wall. \"Open the gate!\" Officer Harald J\u00e4ger phones his bosses. No order to open. The crowd keeps growing. So he raises the barrier.",
-   "vo": "Thousands rush to the Wall. \"Open the gate!\" Officer Harald J\u00e4ger phones his bosses. No order to open. The crowd keeps growing. So he raises the barrier.",
-   "gap_after": 0.3,
-   "start": 20.259,
-   "end": 27.782,
-   "duration": 7.523
-  },
-  {
-   "id": 5,
-   "scene": "T01",
-   "caption": "What if Schabowski had just said: tomorrow?",
-   "vo": "What if Schabowski had just said: tomorrow?",
-   "gap_after": 0.22,
-   "start": 28.082,
-   "end": 30.077,
-   "duration": 1.995
-  },
-  {
-   "id": 6,
-   "scene": "T01",
-   "caption": "You see, on live TV, \"I don't know\" feels worse than guessing. So he guessed, and a whole country heard a promise.",
-   "vo": "You see, on live TV, \"I don't know\" feels worse than guessing. So he guessed, and a whole country heard a promise.",
-   "gap_after": 0.22,
-   "start": 30.297,
-   "end": 36.438,
-   "duration": 6.141
-  },
-  {
-   "id": 7,
-   "scene": "T01",
-   "caption": "11 months later, Germany was one country again. And Berliners gave the people with hammers a nickname: the wall woodpeckers.",
-   "vo": "Eleven months later, Germany was one country again. And Berliners gave the people with hammers a nickname: the wall woodpeckers.",
-   "gap_after": 0.22,
-   "start": 36.658,
-   "end": 42.186,
-   "duration": 5.528
-  }
- ]
+  "total_duration": 36.462,
+  "lead_in": 0.12,
+  "tail_out": 0.9,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "The most guarded border in Europe was opened by a man who hadn't done his homework.",
+      "vo": "The most guarded border in Europe was opened by a man who hadn't done his homework.",
+      "start": 0.12,
+      "end": 3.862,
+      "duration": 3.742
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "You see, in November 1989, East Germans were fleeing by the thousands. So the government wrote a careful new travel rule, starting the next day.",
+      "vo": "You see, in November nineteen eighty-nine, East Germans were fleeing by the thousands. So the government wrote a careful new travel rule, starting the next day.",
+      "start": 4.082,
+      "end": 9.571,
+      "duration": 5.489
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "On live TV, spokesman G\u00fcnter Schabowski reads it from a note nobody explained. A journalist asks: when does it start? \"As far as I know... immediately, without delay.\"",
+      "vo": "On live TV, spokesman G\u00fcnter Schabowski reads it from a note nobody explained. A journalist asks: when does it start? \"As far as I know... immediately, without delay.\"",
+      "start": 9.791,
+      "end": 16.479,
+      "duration": 6.688
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "Thousands rush to the Wall. \"Open the gate!\" Officer Harald J\u00e4ger phones his bosses. No order to open. The crowd keeps growing. So he raises the barrier.",
+      "vo": "Thousands rush to the Wall. \"Open the gate!\" Officer Harald J\u00e4ger phones his bosses. No order to open. The crowd keeps growing. So he raises the barrier.",
+      "start": 16.699,
+      "end": 23.595,
+      "duration": 6.896
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "What if Schabowski had just said: tomorrow?",
+      "vo": "What if Schabowski had just said: tomorrow?",
+      "start": 23.895,
+      "end": 25.433,
+      "duration": 1.538
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "You see, on live TV, \"I don't know\" feels worse than guessing. So he guessed, and a whole country heard a promise.",
+      "vo": "You see, on live TV, \"I don't know\" feels worse than guessing. So he guessed, and a whole country heard a promise.",
+      "start": 25.653,
+      "end": 30.197,
+      "duration": 4.544
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "11 months later, Germany was one country again. And Berliners gave the people with hammers a nickname: the wall woodpeckers.",
+      "vo": "Eleven months later, Germany was one country again. And Berliners gave the people with hammers a nickname: the wall woodpeckers.",
+      "start": 30.417,
+      "end": 35.562,
+      "duration": 5.145
+    }
+  ]
 }

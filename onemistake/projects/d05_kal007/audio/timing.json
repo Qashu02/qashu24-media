@@ -1,76 +1,71 @@
 {
- "total_duration": 41.522,
- "dummy": true,
- "segments": [
-  {
-   "id": 1,
-   "scene": "T01",
-   "caption": "The blue dot on your phone's map is free, partly because one plane got lost.",
-   "vo": "The blue dot on your phone's map is free, partly because one plane got lost.",
-   "gap_after": 0.22,
-   "start": 0.15,
-   "end": 4.196,
-   "duration": 4.046
-  },
-  {
-   "id": 2,
-   "scene": "T01",
-   "caption": "You see, on 1 September 1983, Korean Air Lines Flight 007 was flying to Seoul. Investigators later concluded the autopilot was likely left on the wrong setting. Nobody noticed.",
-   "vo": "You see, on the first of September nineteen eighty-three, Korean Air Lines Flight double oh seven was flying to Seoul. Investigators later concluded the autopilot was likely left on the wrong setting. Nobody noticed.",
-   "gap_after": 0.22,
-   "start": 4.416,
-   "end": 13.634,
-   "duration": 9.218
-  },
-  {
-   "id": 3,
-   "scene": "T01",
-   "caption": "11 kilometres off course. 110. 300. Now it is over Soviet territory, at night.",
-   "vo": "Eleven kilometres off course. One hundred ten. Three hundred. Now it is over Soviet territory, at night.",
-   "gap_after": 0.22,
-   "start": 13.854,
-   "end": 18.713,
-   "duration": 4.859
-  },
-  {
-   "id": 4,
-   "scene": "T01",
-   "caption": "A Soviet fighter closes in, and fires a warning. The jumbo flies on. Then, 2 missiles. All 269 people on board die.",
-   "vo": "A Soviet fighter closes in, and fires a warning. The jumbo flies on. Then, two missiles. All two hundred sixty-nine people on board die.",
-   "gap_after": 0.3,
-   "start": 18.933,
-   "end": 25.687,
-   "duration": 6.754
-  },
-  {
-   "id": 5,
-   "scene": "T01",
-   "caption": "What if one pilot had checked one switch?",
-   "vo": "What if one pilot had checked one switch?",
-   "gap_after": 0.22,
-   "start": 25.987,
-   "end": 28.138,
-   "duration": 2.151
-  },
-  {
-   "id": 6,
-   "scene": "T01",
-   "caption": "You see, when a machine has worked a hundred times, we stop checking it.",
-   "vo": "You see, when a machine has worked a hundred times, we stop checking it.",
-   "gap_after": 0.22,
-   "start": 28.358,
-   "end": 32.248,
-   "duration": 3.89
-  },
-  {
-   "id": 7,
-   "scene": "T01",
-   "caption": "2 weeks later, the White House promised civilian planes America's own satellite navigation: GPS. And today, it guides planes, ships, and you.",
-   "vo": "Two weeks later, the White House promised civilian planes America's own satellite navigation: G P S. And today, it guides planes, ships, and you.",
-   "gap_after": 0.22,
-   "start": 32.468,
-   "end": 39.322,
-   "duration": 6.854
-  }
- ]
+  "total_duration": 39.803,
+  "lead_in": 0.12,
+  "tail_out": 0.9,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "The blue dot on your phone's map is free, partly because one plane got lost.",
+      "vo": "The blue dot on your phone's map is free, partly because one plane got lost.",
+      "start": 0.12,
+      "end": 3.878,
+      "duration": 3.758
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "You see, on 1 September 1983, Korean Air Lines Flight 007 was flying to Seoul. Investigators later concluded the autopilot was likely left on the wrong setting. Nobody noticed.",
+      "vo": "You see, on the first of September nineteen eighty-three, Korean Air Lines Flight double oh seven was flying to Seoul. Investigators later concluded the autopilot was likely left on the wrong setting. Nobody noticed.",
+      "start": 4.098,
+      "end": 13.506,
+      "duration": 9.408
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "11 kilometres off course. 110. 300. Now it is over Soviet territory, at night.",
+      "vo": "Eleven kilometres off course. One hundred ten. Three hundred. Now it is over Soviet territory, at night.",
+      "start": 13.726,
+      "end": 18.965,
+      "duration": 5.239
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "A Soviet fighter closes in, and fires a warning. The jumbo flies on. Then, 2 missiles. All 269 people on board die.",
+      "vo": "A Soviet fighter closes in, and fires a warning. The jumbo flies on. Then, two missiles. All two hundred sixty-nine people on board die.",
+      "start": 19.185,
+      "end": 26.574,
+      "duration": 7.389
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "What if one pilot had checked one switch?",
+      "vo": "What if one pilot had checked one switch?",
+      "start": 26.874,
+      "end": 28.742,
+      "duration": 1.869
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "You see, when a machine has worked a hundred times, we stop checking it.",
+      "vo": "You see, when a machine has worked a hundred times, we stop checking it.",
+      "start": 28.962,
+      "end": 32.063,
+      "duration": 3.1
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "2 weeks later, the White House promised civilian planes America's own satellite navigation: GPS. And today, it guides planes, ships, and you.",
+      "vo": "Two weeks later, the White House promised civilian planes America's own satellite navigation: G P S. And today, it guides planes, ships, and you.",
+      "start": 32.283,
+      "end": 38.903,
+      "duration": 6.62
+    }
+  ]
 }

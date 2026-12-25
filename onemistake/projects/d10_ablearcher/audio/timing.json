@@ -1,76 +1,71 @@
 {
- "total_duration": 41.822,
- "dummy": true,
- "segments": [
-  {
-   "id": 1,
-   "scene": "T01",
-   "caption": "In 1983, one of the Cold War's scariest moments was only pretend.",
-   "vo": "In nineteen eighty-three, one of the Cold War's scariest moments was only pretend.",
-   "gap_after": 0.22,
-   "start": 0.15,
-   "end": 3.683,
-   "duration": 3.533
-  },
-  {
-   "id": 2,
-   "scene": "T01",
-   "caption": "You see, that November, NATO practised going to nuclear war, in an exercise called Able Archer. Secret codes. Radio silence. A pretend climb to the highest alert.",
-   "vo": "You see, that November, NATO practised going to nuclear war, in an exercise called Able Archer. Secret codes. Radio silence. A pretend climb to the highest alert.",
-   "gap_after": 0.22,
-   "start": 3.903,
-   "end": 11.526,
-   "duration": 7.623
-  },
-  {
-   "id": 3,
-   "scene": "T01",
-   "caption": "It looked a little too real. Soviet nuclear-capable planes go on high alert. Moscow isn't sure it's pretend.",
-   "vo": "It looked a little too real. Soviet nuclear-capable planes go on high alert. Moscow isn't sure it's pretend.",
-   "gap_after": 0.22,
-   "start": 11.746,
-   "end": 16.662,
-   "duration": 4.915
-  },
-  {
-   "id": 4,
-   "scene": "T01",
-   "caption": "American intelligence chief Leonard Perroots gets the reports. His boss asks: should we load up too? Perroots watches. Carefully. Day 1. Day 2. Day 3. Day 4. Day 5. It ends.",
-   "vo": "American intelligence chief Leonard Perroots gets the reports. His boss asks: should we load up too? Perroots watches. Carefully. Day one. Day two. Day three. Day four. Day five. It ends.",
-   "gap_after": 0.3,
-   "start": 16.882,
-   "end": 25.931,
-   "duration": 9.049
-  },
-  {
-   "id": 5,
-   "scene": "T01",
-   "caption": "What if he had answered alert with alert?",
-   "vo": "What if he had answered alert with alert?",
-   "gap_after": 0.22,
-   "start": 26.231,
-   "end": 28.382,
-   "duration": 2.151
-  },
-  {
-   "id": 6,
-   "scene": "T01",
-   "caption": "You see, fear is contagious. When one side gets nervous, and the other side shows its muscles, both feel proven right.",
-   "vo": "You see, fear is contagious. When one side gets nervous, and the other side shows its muscles, both feel proven right.",
-   "gap_after": 0.22,
-   "start": 28.602,
-   "end": 34.486,
-   "duration": 5.885
-  },
-  {
-   "id": 7,
-   "scene": "T01",
-   "caption": "Years later, a secret review warned that relations had been on a hair trigger. And almost nobody knew.",
-   "vo": "Years later, a secret review warned that relations had been on a hair trigger. And almost nobody knew.",
-   "gap_after": 0.22,
-   "start": 34.706,
-   "end": 39.622,
-   "duration": 4.915
-  }
- ]
+  "total_duration": 38.665,
+  "lead_in": 0.12,
+  "tail_out": 0.9,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "In 1983, one of the Cold War's scariest moments was only pretend.",
+      "vo": "In nineteen eighty-three, one of the Cold War's scariest moments was only pretend.",
+      "start": 0.12,
+      "end": 3.472,
+      "duration": 3.352
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "You see, that November, NATO practised going to nuclear war, in an exercise called Able Archer. Secret codes. Radio silence. A pretend climb to the highest alert.",
+      "vo": "You see, that November, NATO practised going to nuclear war, in an exercise called Able Archer. Secret codes. Radio silence. A pretend climb to the highest alert.",
+      "start": 3.692,
+      "end": 11.404,
+      "duration": 7.712
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "It looked a little too real. Soviet nuclear-capable planes go on high alert. Moscow isn't sure it's pretend.",
+      "vo": "It looked a little too real. Soviet nuclear-capable planes go on high alert. Moscow isn't sure it's pretend.",
+      "start": 11.624,
+      "end": 16.911,
+      "duration": 5.286
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "American intelligence chief Leonard Perroots gets the reports. His boss asks: should we load up too? Perroots watches. Carefully. Day 1. Day 2. Day 3. Day 4. Day 5. It ends.",
+      "vo": "American intelligence chief Leonard Perroots gets the reports. His boss asks: should we load up too? Perroots watches. Carefully. Day one. Day two. Day three. Day four. Day five. It ends.",
+      "start": 17.131,
+      "end": 26.225,
+      "duration": 9.094
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "What if he had answered alert with alert?",
+      "vo": "What if he had answered alert with alert?",
+      "start": 26.525,
+      "end": 28.061,
+      "duration": 1.536
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "You see, fear is contagious. When one side gets nervous, and the other side shows its muscles, both feel proven right.",
+      "vo": "You see, fear is contagious. When one side gets nervous, and the other side shows its muscles, both feel proven right.",
+      "start": 28.281,
+      "end": 32.926,
+      "duration": 4.644
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "Years later, a secret review warned that relations had been on a hair trigger. And almost nobody knew.",
+      "vo": "Years later, a secret review warned that relations had been on a hair trigger. And almost nobody knew.",
+      "start": 33.146,
+      "end": 37.765,
+      "duration": 4.62
+    }
+  ]
 }

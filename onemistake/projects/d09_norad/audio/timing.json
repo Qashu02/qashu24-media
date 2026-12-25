@@ -1,76 +1,71 @@
 {
- "total_duration": 46.181,
- "dummy": true,
- "segments": [
-  {
-   "id": 1,
-   "scene": "T01",
-   "caption": "In 1979, America's screens showed 2,200 Soviet missiles on the way. And it was only a test.",
-   "vo": "In nineteen seventy-nine, America's screens showed twenty-two hundred Soviet missiles on the way. And it was only a test.",
-   "gap_after": 0.22,
-   "start": 0.15,
-   "end": 5.322,
-   "duration": 5.172
-  },
-  {
-   "id": 2,
-   "scene": "T01",
-   "caption": "You see, that November, the warning computers light up. A giant nuclear attack! Fighter jets take off. Even the President's flying command post is in the air.",
-   "vo": "You see, that November, the warning computers light up. A giant nuclear attack! Fighter jets take off. Even the President's flying command post is in the air.",
-   "gap_after": 0.22,
-   "start": 5.542,
-   "end": 13.065,
-   "duration": 7.523
-  },
-  {
-   "id": 3,
-   "scene": "T01",
-   "caption": "The phone rings for Zbigniew Brzezinski, the President's adviser. 250 missiles! It rings again. Not 250. 2,200!",
-   "vo": "The phone rings for Zbigniew Brzezinski, the President's adviser. Two hundred fifty missiles! It rings again. Not Two hundred fifty. Twenty-two hundred!",
-   "gap_after": 0.22,
-   "start": 13.285,
-   "end": 19.526,
-   "duration": 6.241
-  },
-  {
-   "id": 4,
-   "scene": "T01",
-   "caption": "The President would have just 3 to 7 minutes to decide. Brzezinski waits for proof. He doesn't even wake his wife. Then, a third call. A test attack had been fed into the real system.",
-   "vo": "The President would have just three to seven minutes to decide. Brzezinski waits for proof. He doesn't even wake his wife. Then, a third call. A test attack had been fed into the real system.",
-   "gap_after": 0.3,
-   "start": 19.746,
-   "end": 29.32,
-   "duration": 9.574
-  },
-  {
-   "id": 5,
-   "scene": "T01",
-   "caption": "What if he had called the President 1 minute sooner?",
-   "vo": "What if he had called the President one minute sooner?",
-   "gap_after": 0.22,
-   "start": 29.62,
-   "end": 32.284,
-   "duration": 2.664
-  },
-  {
-   "id": 6,
-   "scene": "T01",
-   "caption": "You see, a screen feels more real than the sky. Nobody wants to be the one who asks: can we check again?",
-   "vo": "You see, a screen feels more real than the sky. Nobody wants to be the one who asks: can we check again?",
-   "gap_after": 0.22,
-   "start": 32.504,
-   "end": 38.545,
-   "duration": 6.041
-  },
-  {
-   "id": 7,
-   "scene": "T01",
-   "caption": "7 months later, more false alarms. This time, the culprit was a broken computer chip. Price: 46 cents.",
-   "vo": "Seven months later, more false alarms. This time, the culprit was a broken computer chip. Price: forty-six cents.",
-   "gap_after": 0.22,
-   "start": 38.765,
-   "end": 43.981,
-   "duration": 5.215
-  }
- ]
+  "total_duration": 40.842,
+  "lead_in": 0.12,
+  "tail_out": 0.9,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "In 1979, America's screens showed 2,200 Soviet missiles on the way. And it was only a test.",
+      "vo": "In nineteen seventy-nine, America's screens showed twenty-two hundred Soviet missiles on the way. And it was only a test.",
+      "start": 0.12,
+      "end": 5.203,
+      "duration": 5.083
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "You see, that November, the warning computers light up. A giant nuclear attack! Fighter jets take off. Even the President's flying command post is in the air.",
+      "vo": "You see, that November, the warning computers light up. A giant nuclear attack! Fighter jets take off. Even the President's flying command post is in the air.",
+      "start": 5.423,
+      "end": 12.174,
+      "duration": 6.751
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "The phone rings for Zbigniew Brzezinski, the President's adviser. 250 missiles! It rings again. Not 250. 2,200!",
+      "vo": "The phone rings for Zbigniew Brzezinski, the President's adviser. Two hundred fifty missiles! It rings again. Not Two hundred fifty. Twenty-two hundred!",
+      "start": 12.394,
+      "end": 18.927,
+      "duration": 6.533
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "The President would have just 3 to 7 minutes to decide. Brzezinski waits for proof. He doesn't even wake his wife. Then, a third call. A test attack had been fed into the real system.",
+      "vo": "The President would have just three to seven minutes to decide. Brzezinski waits for proof. He doesn't even wake his wife. Then, a third call. A test attack had been fed into the real system.",
+      "start": 19.147,
+      "end": 27.234,
+      "duration": 8.087
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "What if he had called the President 1 minute sooner?",
+      "vo": "What if he had called the President one minute sooner?",
+      "start": 27.534,
+      "end": 29.638,
+      "duration": 2.104
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "You see, a screen feels more real than the sky. Nobody wants to be the one who asks: can we check again?",
+      "vo": "You see, a screen feels more real than the sky. Nobody wants to be the one who asks: can we check again?",
+      "start": 29.858,
+      "end": 34.448,
+      "duration": 4.59
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "7 months later, more false alarms. This time, the culprit was a broken computer chip. Price: 46 cents.",
+      "vo": "Seven months later, more false alarms. This time, the culprit was a broken computer chip. Price: forty-six cents.",
+      "start": 34.668,
+      "end": 39.942,
+      "duration": 5.274
+    }
+  ]
 }

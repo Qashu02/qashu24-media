@@ -9,7 +9,7 @@ for s in tm["segments"]:
     f = a / f"lines/seg{s['id']:02d}.wav"; pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ar", "16000", "-ac", "1", "-f", "s16le", "-"], capture_output=True).stdout; dur = len(pcm) / 32000; PAD = .25; pcm = b"\0" * 8000 + pcm + b"\0" * 8000
     toks = s["caption"].split(); words = []; first = []
     for k in toks: first.append(len(words)); words += [w for w in re.sub(r"[^a-z' ]", " ", unicodedata.normalize("NFKD", SP.get(k, k)).encode("ascii", "ignore").decode().lower().replace("-", " ")).split() if w.strip("'")]
-    d = Decoder(samprate=16000, lm=None, loglevel="FATAL")
+    d = Decoder(samprate=16000, lm=None, loglevel="FATAL", beam=1e-60, pbeam=1e-60, wbeam=1e-60)
     for w, ph in PR.items():
         if d.lookup_word(w) is None: d.add_word(w, ph, True)
     miss = [w for w in words if d.lookup_word(w) is None]

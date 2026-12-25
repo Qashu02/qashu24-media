@@ -1,10 +1,10 @@
 """om_split.py <project> <take.wav> <start s> [tempo] : one long voice take -> audio/lines/segNN.wav (cut at the sentence pauses found by forced alignment, inner pauses shortened, tempo)."""
 import json, unicodedata, re, subprocess, sys, pathlib, numpy as np, soundfile as sf
 from pocketsphinx import Decoder
-p = pathlib.Path(sys.argv[1]).resolve(); a = p / "audio"; x, sr = sf.read(sys.argv[2]); x = x[int(float(sys.argv[3]) * sr):]; tempo = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
+p = pathlib.Path(sys.argv[1]).resolve(); a = p / "audio"; (a / "lines").mkdir(exist_ok=True); x, sr = sf.read(sys.argv[2]); x = x[int(float(sys.argv[3]) * sr):]; tempo = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 seg = json.load(open(a / "segments.json"))["segments"]; PR = json.load(open(a / "pron.json")); W = [[w for w in re.sub(r"[^a-z' ]", " ", unicodedata.normalize("NFKD", s["vo"]).encode("ascii", "ignore").decode().lower().replace("-", " ")).split() if w.strip("'")] for s in seg]
 sf.write("/tmp/_t.wav", x, sr, subtype="PCM_16"); pcm = subprocess.run("ffmpeg -v error -i /tmp/_t.wav -ar 16000 -ac 1 -f s16le -", shell=True, capture_output=True).stdout
-d = Decoder(samprate=16000, lm=None, loglevel="FATAL")
+d = Decoder(samprate=16000, lm=None, loglevel="FATAL", beam=1e-60, pbeam=1e-60, wbeam=1e-60)
 for w, ph in PR.items():
     if d.lookup_word(w) is None: d.add_word(w, ph, True)
 miss = sorted({w for q in W for w in q if d.lookup_word(w) is None})

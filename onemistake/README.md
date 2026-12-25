@@ -5,6 +5,7 @@ Channel: **One Mistake** (YouTube, channel id UCIrr8QdevpMs9CKSCkTnrrQ, Zapier Y
 so ALWAYS pass this connection_id). Owner is in Pakistan (Asia/Karachi). Runs entirely in the cloud: never use
 computer/device/browser tools, never Google Drive sharing.
 
+- **POPUP SOUND = "POK" (owner chose it from 8 samples, 2026-12-25, newest):** engine/pok.wav (bottle cork), once per moment, no boing / plop / splat with it.
 - **ONE BUBBLE (owner 2026-12-25, newest):** no run of pop-pop-pop. Everything that belongs together comes out AT ONCE and
   gets exactly ONE bubble sound, always the same note. The engine does it: `om3d.popscan()` groups the pop-ups (within
   0.45 s = one moment) and writes audio/poptimes.json; `bubbles()` in the project's sfx.py puts the single sounds

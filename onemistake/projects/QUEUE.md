@@ -25,7 +25,5 @@ The TTS free cap is 10 requests a day and resets about 13:00 PKT; one request pe
 3. stills.sh <p> 0.9 and look at them: the real clock moves everything; then SFXDB=-1 om_build.sh <p> <slug> (one at a time, 2 CPU cores)
 4. QA agent (qa/QA_CHECKLIST.md), thumbnail from a --nohud still, copy both to videos/, commit, send to the owner. No upload without his yes.
 
-## WAIT: popup sound needs the owner's OK (2026-12-25)
-He wants to approve the popup sound from samples first. 8 samples sent (style/popup_samples/pop_1..8.wav). Do NOT render any
-final film until he named a number; then put that sound into bubbles() in engine/omsfx.py, redo the sound of d01 and d03, and go on.
-The voice takes, om_split / om_align / om_clock and stills can be done meanwhile.
+## Popup sound: APPROVED by the owner 2026-12-25 = "pok" (sample 5, engine/pok.wav)
+bubbles() plays it once per moment; it is in d01 and d03 already and comes automatically into the other 7. Final renders may go on.

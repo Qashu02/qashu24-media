@@ -80,16 +80,23 @@ PT = json.load(open(f"{PRJ}/audio/poptimes.json")) if os.path.exists(f"{PRJ}/aud
 def plop(t, k=0, g=0.5, pan=0.0):
     """with poptimes.json (written by the scene) single plops are not placed by hand any more: bubbles() puts exactly one per group"""
     if PT is None: _plop(t, k, g, pan)
-def bubbles(g=.42, gap=1.5, skip=()):
-    """ONE bubble when a group comes out, always the same note, never two within gap seconds (owner 2026-12-25)"""
+POK = []
+def bubbles(g=.52, gap=1.5, skip=()):
+    """ONE "pok" (cork, pok.wav: owner's choice 2026-12-25) when a group comes out, never two within gap seconds. Added after duck(), so it stays audible under the voice"""
     last = -9
     for v in PT or []:
-        if v > -.12 and v - last >= gap and not any(a <= v <= b for a, b in skip): _plop(max(.03, v + .02), 2, g); last = v
+        if v > -.12 and v - last >= gap and not any(a <= v <= b for a, b in skip): POK.append((max(.03, v + .02), g)); last = v
+def _pok():
+    x, _ = sf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pok.wav"))
+    for t, g in POK:
+        i = int(t * SR); busy = GAIN[min(len(GAIN) - 1, i)] if GAIN is not None else 1.0; put(x * g * (.95 + .55 * (busy - .24) / .76), t)
+GAIN = None
 def _plop(t, k=0, g=0.5, pan=0.0):
     """round, wet 'POP!' of a thing jumping out of the paper; k = step on a happy scale, so a group of pop-ups plays a little run"""
     f0 = 300 * 2 ** (SC[k % len(SC)] / 12); d = 0.13; tt = Tt(d); u = tt / d; f = f0 * (1 + 2.4 * u ** 0.6); x = np.sin(swp(d, f)) * np.exp(-tt * 26) * np.clip(tt * 900, 0, 1); x += 0.35 * np.sin(2 * swp(d, f)) * np.exp(-tt * 40)
     c_ = bp(rng.standard_normal(len(tt)), 1200, 5200) * np.exp(-tt * 210) * 0.7; put((x + c_) * g, t, pan)
 def boing(t, g=0.32, f0=125, d=0.75):
+    if PT is not None and any(abs(v - t) < .45 for v in PT): return      # only the pok when something pops up
     """spring: big things that swing up"""
     tt = Tt(d); w = 11 + 16 * tt / d; f = f0 * (1 + 0.9 * np.exp(-tt * 3)) * (1 + 0.34 * np.exp(-tt * 3.2) * np.sin(2 * np.pi * np.cumsum(w) / SR)); ph = swp(d, f); put((np.sin(ph) + 0.55 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph) + 0.22 * np.sin(5 * ph)) * np.exp(-tt * 4.6) * np.clip(tt * 300, 0, 1) * g * 0.7, t)
 def slide(t, d, f0, f1, g=0.13):
@@ -132,7 +139,8 @@ def duck(depth=0.30):
     """effects step back while the narrator speaks, and come up in the gaps"""
     import subprocess
     v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{PRJ}/audio/narration.m4a", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32); v = np.pad(v, (0, max(0, n - len(v))))[:n]
-    h = SR // 100; m = n // h; e = np.sqrt((v[:m * h].reshape(m, h) ** 2).mean(1)); on = (e > 0.012).astype(float); on = np.array([on[max(0, i - 9):i + 6].max() for i in range(m)]); g = np.convolve(1 - (1 - depth) * on, np.ones(7) / 7, "same"); g[:3] = g[3]; g[-3:] = 1
-    k = np.interp(np.arange(n), np.arange(m) * h + h / 2, g); L[:] *= k; R[:] *= k
+    h = SR // 100; m = n // h; e = np.sqrt((v[:m * h].reshape(m, h) ** 2).mean(1)); on = (e > 0.012).astype(float); on = np.array([on[max(0, i - 9):i + 6].max() for i in range(m)]); g = np.convolve(1 - (1 - depth) * on, np.ones(7) / 7, "same"); g[:3] = g[3]; g[-3:] = 1; global GAIN
+    k = np.interp(np.arange(n), np.arange(m) * h + h / 2, g); GAIN = k; L[:] *= k; R[:] *= k
 def save():
+    _pok()
     mix = np.stack([L, R], 1); peak = np.abs(mix).max(); mix = mix * (0.98 / peak if peak > 0.98 else 1); sf.write(OUT, mix.astype(np.float32), SR); print("wrote", OUT, round(float(peak), 3))

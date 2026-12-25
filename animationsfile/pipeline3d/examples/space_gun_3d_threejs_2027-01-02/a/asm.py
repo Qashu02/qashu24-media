@@ -23,5 +23,6 @@ n('BUT ONE MAN STILL WANTS A GIANT CANNON!',.25),#17  ring ring
 n('SADDAM HUSSEIN! UH OH!',.75),#18
 n('AND THE SPACE CANNON TODAY? STILL ON THAT BEACH! RUSTING!',.5),#19
 n('WAITING FOR SOMEBODY... TO PUSH THE BUTTON!',.1),#20
-h('NO! NO NO NO!',1.0)]#21
-build(L,{'n':.98,'h':1,'b':1},4.3,('1960S!',))
+h('NO! NO NO NO!',1.0),
+n('WOULD YOU PUSH THE BUTTON?',3.4)]
+build(L,{'n':.98,'h':1,'b':1},0.6,('1960S!',))

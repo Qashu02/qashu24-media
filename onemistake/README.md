@@ -5,6 +5,11 @@ Channel: **One Mistake** (YouTube, channel id UCIrr8QdevpMs9CKSCkTnrrQ, Zapier Y
 so ALWAYS pass this connection_id). Owner is in Pakistan (Asia/Karachi). Runs entirely in the cloud: never use
 computer/device/browser tools, never Google Drive sharing.
 
+- **ACTION SOUNDS (owner 2026-12-25, newest):** whatever falls, hits the ground, explodes, shoots, drives or flies past in the
+  picture must be HEARD at that exact moment: falling whistle then hit, bomb clank then explosion, planes passing, brakes,
+  steps, things dropped, scenes folding flat. Write them in sfx.py inside `with act():` (fall, hit, drop, metal, explode,
+  splash, pass_, prop, putt, rumble, cannon, thunder, ping, launch, steps, creak, zap, folds): that track is not pushed
+  down by the voice like the rest. Each one short, never a bed. Sober films (KAL 007, Kokura): no explosion, no jokes.
 - **POPUP SOUND = "POK" (owner chose it from 8 samples, 2026-12-25, newest):** engine/pok.wav (bottle cork), once per moment, no boing / plop / splat with it.
 - **ONE BUBBLE (owner 2026-12-25, newest):** no run of pop-pop-pop. Everything that belongs together comes out AT ONCE and
   gets exactly ONE bubble sound, always the same note. The engine does it: `om3d.popscan()` groups the pop-ups (within

@@ -64,17 +64,19 @@ class Box:
         if left: s.quad(c, cam, T_ - e, b, -V, s.dp, s.h, s.side)
         if right: s.quad(c, cam, T_ + e, b, -V, s.dp, s.h, [v * .85 for v in s.side])
         s.quad(c, cam, T_ - e, fr.ex, b, s.w, s.dp, s.roof, s.rf); c.save(); c.concat(cam.plane(O, fr.ex, -V)); s.fn(c, s.w, s.h); c.drawRect(R4(-s.w / 2, -s.h, s.w / 2, 0), P(Color=C(*PAPER), Style=ST, StrokeWidth=5, StrokeJoin=RJ)); c.restore()
-_PT, _PS, _PL = set(), {}, [False]
+_PT, _PS, _PL, _PD = set(), {}, [False], []
 def pop(t, t0, *a, **k):
     """owner 2026-12-25: things that come out within a moment of each other come out TOGETHER (one bubble sound). popscan() finds the groups"""
     r = round(t0, 3)
     if _PL[0]:
         if 0 <= t - t0 < .25: _PT.add(r)
+        t1 = a[0] if a else k.get("t1", 1e9)
+        if t1 < 1e8 and t0 < t1 - .4 and -.12 < t1 - t < .06: _PD.append(round(t1, 2))
         return _pop(t, t0, *a, **k)
     return _pop(t, _PS.get(r, t0), *a, **k)
 def popscan(S, span=.75, gap=.3):
     """group all pop-up times; every group gets one common moment (its last one) -> audio/poptimes.json for the single bubble sound"""
-    _PL[0] = True; _PT.clear(); t = -.3
+    _PL[0] = True; _PT.clear(); _PD.clear(); t = -.3
     while t < DUR:
         for st in S["STOPS"]: [st["items"](t, sd) for sd in ("back", "front")]
         if "mapitems" in S: S["mapitems"](t)
@@ -84,6 +86,10 @@ def popscan(S, span=.75, gap=.3):
         if g and v - g[-1][0] <= span and (v - g[-1][-1] <= gap or v - g[-1][0] <= .45): g[-1].append(v)
         else: g.append([v])
     _PS.clear(); [_PS.__setitem__(v, q[-1]) for q in g for v in q]; json.dump([q[-1] for q in g], open(f"{PRJ}/audio/poptimes.json", "w"))
+    dn = []
+    for v in sorted(set(_PD)):
+        if not dn or v - dn[-1] > .9: dn.append(v)
+    json.dump(dn, open(f"{PRJ}/audio/falltimes.json", "w"))
     for k, v in S.get("FACES", {}).items(): S["FACES"][k] = (v[0], _PS.get(round(v[1], 3), v[1]), *v[2:])
 def _pop(t, t0, t1=1e9, d=0.42, dn=0.26):
     """0 flat -> 1 standing (springy) at t0, folds down again just before t1"""

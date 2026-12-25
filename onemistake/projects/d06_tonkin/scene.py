@@ -74,6 +74,15 @@ def bridge(t):
                 else: [c.drawLine(-180, y - 14 + q * 28, 170 - q * 60, y - 14 + q * 28, P(Color=C(150, 140, 120), Style=ST, StrokeWidth=8)) for q in (0, 1)]
         it.append(Cut(120, -230, 460, 390, cable, f=pop(t, t_["cables"] - .25, z)))
     return it
+def bombs(t):
+    """bombs fall from the jets onto the empty oil tanks and burst"""
+    it = []
+    def bomb(c): cut(c, [(poly([(-7, -58), (-20, -82), (20, -82), (7, -58)]), (70, 76, 74)), (oval(-15, -66, 15, 0), (60, 66, 70))], 7)
+    for i, (x, y, dt) in enumerate(((-250, 100, 0), (-110, 118, .30))):
+        h = t_["bombing"] + .2 + dt; u = (t - h + .55) / .55
+        if 0 < u < 1: it.append(Cut(x - 60 * (1 - u), y, 60, 100, bomb, z=330 * (1 - u * u), key=y - 8))
+        elif 1 <= u and t < min(h + 1.6, V4[1] - .02): it.append(Cut(x, y - 6, 460, 460, lambda c, e=t - h: blast(c, 0, -70, 150, e), shadow=0, thick=0, key=y - 9))
+    return it
 def raid(t):
     a, z = V4[0] - .3, V4[1] + .08; f = lambda d: pop(t, a + d, z); it = []
     it.append(Cut(-360, 560, 700, 330, mountains(560, 230, [(96, 140, 96), (116, 158, 108), (84, 126, 92)], 5, cap=(150, 184, 130), n=6), f=f(0))); it += [Cut(x, y, 170, 210, palm, f=f(.05 + i * .04)) for i, (x, y) in enumerate(((-470, 240), (-420, 360), (-60, 380), (-520, 60), (-540, -100)))]
@@ -81,6 +90,7 @@ def raid(t):
     def pboat(i): return lambda c: (c.rotate(3 * math.sin(t * 3 + i)), cut(c, [(poly([(-92, -30), (104, -38), (72, 0), (-80, 0)]), (96, 112, 104)), (rect(-34, -66, 26, -30, 4), (140, 152, 146)), (rect(-6, -104, 0, -64), (70, 76, 74))], 8), c.drawPath(star(-60, -16, 10), P(Color=C(250, 214, 60))))
     it += [Cut(x, y, 170, 140, tank_, f=f(.08 + i * .05)) for i, (x, y) in enumerate(((-330, 230), (-180, 270), (-250, 110), (-90, 130)))]; it += [Cut(x, y, 230, 130, pboat(i), f=f(.16 + i * .06)) for i, (x, y) in enumerate(((270, 230), (400, 110), (260, -10)))]; it.append(Cut(-20, 60, 200, 260, pole("vn", t), f=f(.12)))
     u = (t - V4[0]) / 2.6; it += [Fly(-560 + i * 210 + u * 520, -330 + (i % 2) * 130 + u * 260, 330 + 10 * math.sin(t * 3 + i), 150, jet3(110, "jet", (206, 210, 214), "us", t), f=f(.15 + i * .08), ang=-28) for i in range(4)]
+    it += bombs(t)
     return it
 def expect(t):
     a, z = V5[0] - .3, V5[1] + .08; f = lambda d: pop(t, a + d, z); it = []; en = t > t_["like"] - .15

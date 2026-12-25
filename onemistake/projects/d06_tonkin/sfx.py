@@ -10,4 +10,11 @@ plop(t["captain"], 3, .4); [plop(t["doubt"] - .1 + i * .1, 5 + i * 2, .3) for i 
 visit(V4[0] + .2, 4, 1); whoosh(t["bombing"] - .2, .9, .2); thud(t["bombing"] + .3, .3); boom(t["whatif"] - .05, .30, .9, 46); boing(t["waited"] - .5, .28, 120, .6)
 visit(V5[0] + .2, 3, 2); [tick(t["every"] - .4 + i * .12, .12) for i in range(4)]; aooga(t["like"] - .1, .10); visit(V6[0] + .3, 2, 0); boots(V6[0] + .4, t["n500"] + .5, .10, .17); beepbeep(t["n500"] + .8, .06)
 flat(V6[1]); visit(V7[0] + .3, 3, 1); stamp(t["secret"], .4); [slide(t["flying"] - .3 + i * .16, .3, 500, 1300, .05) for i in range(3)]; [splat(t["flying"] + .75 + i * .16, .22) for i in range(3)]; boing(t["title"], .26, 120, .6)
+with act():                                                       # what falls, hits, explodes, drives (owner 2026-12-25)
+    [splash(t["attack"] - .1 + i * .3, .22) for i in range(2)]; thunder(t["stormy"] + .1, .5); thunder(t["l4"] + .4, .3, 1.0)
+    [ping(t["blips"] - .45 + i * .4, .2) for i in range(3)]; [cannon(t["open"] + .05 + i * .42, .5) for i in range(3)]; [splash(t["open"] + .5 + i * .42, .18) for i in range(2)]
+    morse(t["cables"] - .1, t["cables"] + .55); pass_(V4[0] + .75, .9, .3); fall(t["bombing"] - .35, t["bombing"] + .2, 1900, 480, .2); explode(t["bombing"] + .2, .6, 1.1); hit(t["bombing"] + .42, .4, 60); explode(t["bombing"] + .5, .4, .7)
+    ping(t["every"], .2); ping(t["blip"] + .1, .2); steps(V6[0] + .5, t["n500"] + .4, .24, .19); rumble(t["n500"] + .5, .8, .18)
+    [splash(t["flying"] - .25 + i * .16, .26) for i in range(3)]; [hit(t["flying"] + .85 + i * .16, .34, 210, 1.5) for i in range(3)]
+folds()
 bubbles(); duck(.24); save()

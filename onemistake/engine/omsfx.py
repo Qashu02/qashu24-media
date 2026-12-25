@@ -135,6 +135,58 @@ def land(t):
 def flat(t): plop(t - .08, 0, .22)                                           # figures fold down
 def pops(t, n, k0=0, step=.115): run_up(t, min(n, 7), step, .42, k0)          # clean single pops, never more than 7
 def visit(a, n=7, k0=0): land(a); pops(a + .06, n, k0)
+# ------------ ACTION sounds (owner 2026-12-25: whatever falls, hits, explodes or drives in the picture is heard).
+# "with act():" writes to a second track that is hardly ducked, so the action stays audible under the voice. Every sound is short (no bed).
+L2 = np.zeros(n); R2 = np.zeros(n)
+class act:
+    def __enter__(s): global L, R; s.k = (L, R); L, R = L2, R2
+    def __exit__(s, *a): global L, R; L, R = s.k
+nz = lambda m: rng.standard_normal(m)
+def fall(a, b, f0=1900, f1=480, g=.17):
+    """cartoon falling whistle that ends exactly at the hit b"""
+    d = b - a; tt = Tt(d); u = tt / d; f = f0 * (f1 / f0) ** u * (1 + .012 * np.sin(2 * np.pi * 9 * tt)); put((np.sin(swp(d, f)) + .15 * np.sin(2 * swp(d, f))) * np.clip(tt * 30, 0, 1) * (.45 + .55 * u) * np.clip((d - tt) * 60, 0, 1) * g, a)
+def hit(t, g=.5, f=110, wood=.5):
+    """a thing lands on the ground: body + knock"""
+    tt = Tt(.3); put((np.sin(swp(.3, f * (.7 + .6 * np.exp(-tt * 30)))) * np.exp(-tt * 20) + bp(nz(len(tt)), 500, 2600) * np.exp(-tt * 75) * wood) * g, t)
+def drop(t, g=.45, f=120): hit(t, g, f, .8); hit(t + .15, g * .45, f * 1.2, .9); hit(t + .24, g * .22, f * 1.35, .9)      # falls over and rattles twice
+def metal(t, g=.32, f=520):
+    tt = Tt(.55); put(sum(np.sin(2 * np.pi * f * r_ * tt) * np.exp(-tt * d_) * w for r_, d_, w in ((1, 9, 1), (1.52, 12, .7), (2.76, 17, .6), (4.1, 25, .4), (5.4, 34, .3))) * g * .55 + bp(nz(len(tt)), 1500, 7000) * np.exp(-tt * 130) * g, t)
+def explode(t, g=.75, d=1.5):
+    tt = Tt(d); x = lp(nz(len(tt)), 700) * np.exp(-tt * 3.6) * 1.5 + bp(nz(len(tt)), 700, 5200) * np.exp(-tt * 15) * .8 + np.sin(swp(d, 38 + 75 * np.exp(-tt * 9))) * np.exp(-tt * 4.2) * 1.1; put(np.tanh(x * 1.5) * np.clip(tt * 700, 0, 1) * np.clip((d - tt) * 6, 0, 1) * g, t)
+    for i in range(7): hit(t + .45 + i * .11 + rng.uniform(0, .05), g * rng.uniform(.06, .16), rng.uniform(180, 420), 1.2)      # bits come down again
+def splash(t, g=.3):
+    tt = Tt(.55); put(bp(nz(len(tt)), 500, 5200) * np.clip(tt * 60, 0, 1) * np.exp(-tt * 9) * g, t)
+    for i in range(4): _plop(t + .1 + i * .07, (i * 3) % 7, g * .35)
+def pass_(t, d=.9, g=.24, f0=420, f1=230, lo=250, hi=3400):
+    """something flies past (jet, shell): loudest at t, pitch drops as it goes by"""
+    tt = Tt(d); u = tt / d; env = np.exp(-((u - .45) / .2) ** 2); f = f1 + (f0 - f1) / (1 + np.exp((u - .45) * 18)); x = lp(2 * ((np.cumsum(f) / SR) % 1) - 1, 1800) * .35 + bp(nz(len(tt)), lo, hi) * .7; m = x * env * g; p0 = np.linspace(-.7, .7, len(tt)); i = int((t - d * .45) * SR)
+    if i >= 0: j = min(n, i + len(m)); L[i:j] += (m * np.sqrt(.5 * (1 - p0)))[:max(0, j - i)]; R[i:j] += (m * np.sqrt(.5 * (1 + p0)))[:max(0, j - i)]
+def prop(a, d=1.0, g=.12, f=92):
+    """propeller plane goes by"""
+    tt = Tt(d); u = tt / d; ff = f * (1.12 - .22 * u); ph = np.cumsum(ff) / SR; x = lp((2 * (ph % 1) - 1) + .6 * (2 * ((ph * 1.013) % 1) - 1), 900) * (1 + .3 * np.sin(2 * np.pi * 23 * tt)); put(x * np.sin(np.pi * u) ** 1.2 * g, a)
+def putt(a, d=.7, g=.16, f=17):
+    """old car drives off"""
+    k = a
+    while k < a + d: hit(k, g * (.7 + .3 * np.sin(np.pi * (k - a) / d)), 150, .7); k += 1 / (f * (.7 + .5 * (k - a) / d))
+def rumble(a, d=.9, g=.22):
+    """tank / truck rolls: low rumble and track clatter"""
+    tt = Tt(d); put(lp(nz(len(tt)), 160) * np.sin(np.pi * tt / d) * g * 3.2, a)
+    for i in range(int(d * 11)): hit(a + i / 11, g * .28 * np.sin(np.pi * (i / 11 + .05) / d), 330, 1.6)
+def cannon(t, g=.45): tt = Tt(.8); put(np.tanh((lp(nz(len(tt)), 900) * np.exp(-tt * 10) * 1.6 + np.sin(swp(.8, 45 + 90 * np.exp(-tt * 18))) * np.exp(-tt * 7) + bp(nz(len(tt)), 1000, 6000) * np.exp(-tt * 60) * .8) * 1.4) * g, t)
+def thunder(t, g=.35, d=1.5): tt = Tt(d); m = np.interp(tt, np.linspace(0, d, 16), rng.uniform(.25, 1, 16)); put(lp(nz(len(tt)), 260) * m * np.exp(-tt * 2) * np.clip(tt * 60, 0, 1) * g * 4 + bp(nz(len(tt)), 800, 5000) * np.exp(-tt * 28) * g * .5, t)
+def ping(t, g=.16, f=1180): tt = Tt(.6); put(np.sin(2 * np.pi * f * tt) * np.exp(-tt * 7) * np.clip(tt * 200, 0, 1) * g, t)
+def launch(t, g=.22, d=.8): tt = Tt(d); u = tt / d; put(bp(nz(len(tt)), 350, 2600) * np.clip(tt * 40, 0, 1) * (1 - u) ** .8 * g * 1.2 + np.sin(swp(d, 260 + 700 * u)) * (1 - u) * g * .25, t)      # rocket leaves
+def steps(a, b, g=.2, step=.17):
+    k = a; i = 0
+    while k < b: hit(k, g * (1 if i % 2 else .8), 190 if i % 2 else 160, 1.3); k += step; i += 1
+def creak(t, d=.55, g=.12): tt = Tt(d); u = tt / d; f = 260 + 240 * u + 30 * np.sin(2 * np.pi * 14 * tt); put(bp(np.sign(np.sin(swp(d, f * .25))) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 31 * tt))), 300, 2600) * np.sin(np.pi * u) * g, t)
+def zap(t, g=.2, d=.32): tt = Tt(d); put(bp(np.sign(np.sin(2 * np.pi * 118 * tt)) * (rng.random(len(tt)) > .35) + nz(len(tt)) * .5, 900, 7000) * (np.interp(tt, np.linspace(0, d, 20), rng.random(20)) > .3) * np.clip((d - tt) * 20, 0, 1) * g, t)
+def flutter(t, d=.3, g=.2): paper(t, t + d, g)
+def folds(g=.16, skip=()):
+    """things fall flat onto the map again: one soft paper flop (never next to a pok)"""
+    p_ = f"{PRJ}/audio/falltimes.json"; ft = json.load(open(p_)) if os.path.exists(p_) else []
+    for v in ft:
+        if 1 < v < DUR - .6 and not any(abs(v - q) < .35 for q in PT or []) and not any(a <= v <= b for a, b in skip): tt = Tt(.26); put((bp(nz(len(tt)), 500, 3800) * np.exp(-((tt - .13) / .06) ** 2) * .7 + np.sin(swp(.26, 150 * np.exp(-tt * 3))) * np.exp(-np.abs(tt - .17) * 30) * .8) * g, v - .2)
 def duck(depth=0.30):
     """effects step back while the narrator speaks, and come up in the gaps"""
     import subprocess
@@ -142,5 +194,6 @@ def duck(depth=0.30):
     h = SR // 100; m = n // h; e = np.sqrt((v[:m * h].reshape(m, h) ** 2).mean(1)); on = (e > 0.012).astype(float); on = np.array([on[max(0, i - 9):i + 6].max() for i in range(m)]); g = np.convolve(1 - (1 - depth) * on, np.ones(7) / 7, "same"); g[:3] = g[3]; g[-3:] = 1; global GAIN
     k = np.interp(np.arange(n), np.arange(m) * h + h / 2, g); GAIN = k; L[:] *= k; R[:] *= k
 def save():
-    _pok()
+    global L, R
+    b_ = .62 + .38 * (GAIN - GAIN.min()) / max(1e-6, GAIN.max() - GAIN.min()) if GAIN is not None else 1.0; L = L + L2 * b_; R = R + R2 * b_; _pok()
     mix = np.stack([L, R], 1); peak = np.abs(mix).max(); mix = mix * (0.98 / peak if peak > 0.98 else 1); sf.write(OUT, mix.astype(np.float32), SR); print("wrote", OUT, round(float(peak), 3))

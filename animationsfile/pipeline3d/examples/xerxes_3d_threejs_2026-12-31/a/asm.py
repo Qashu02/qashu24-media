@@ -23,5 +23,6 @@ n('THEN HE LOSES THE BIG BATTLE... AT SEA!',.3),#17
 n('AND HIS ARMY RUNS HOME TO THE BRIDGE...',.75),#18
 n("AND IT'S GONE! ANOTHER STORM!",.7),#19
 x('...SWIM!',.5),#20
-n('THE OCEAN GOT HIM BACK!',1.0)]#21
-build(L,{'n':.98,'x':1,'g':1},1.3)
+n('THE OCEAN GOT HIM BACK!',1.0),
+n('SO WHO WON THIS FIGHT?',1.35)]
+build(L,{'n':.98,'x':1,'g':1},0.5)

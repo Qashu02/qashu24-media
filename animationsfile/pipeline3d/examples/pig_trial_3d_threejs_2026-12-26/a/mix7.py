@@ -3,7 +3,7 @@ sys.path.insert(0,'/home/claude/work/celkit')
 from kit import sound as S
 from scipy.signal import resample_poly
 import pyloudnorm as pyln
-NF=1658;DUR=NF/30;S.set_total(DUR+1);SR=S.SR;N=S.N;rng=np.random.default_rng(4)
+NF=1682;DUR=NF/30;S.set_total(DUR+1);SR=S.SR;N=S.N;rng=np.random.default_rng(4)
 X=S.z();F=S.z();M=S.z();nz=lambda L:rng.standard_normal(int(L*SR)).astype('f4')
 def fade(x,a=.05,b=.1):
     x=np.array(x,'f4');n,m=min(len(x)//2,int(a*SR)),min(len(x)//2,int(b*SR));x[:n]*=np.linspace(0,1,n);x[-m:]*=np.linspace(1,0,m);return x
@@ -123,7 +123,7 @@ def snore2(L=.7):t=T(L);return fade(S.bp(nz(L)+np.sign(np.sin(2*np.pi*52*t))*.8,
 def murmur(L,g=1):return cheer(L,.45*g)
 def gav_(f,g=1.6):ev(slam(),f,g);ev(wood(),f,g*.9);ev(S.thud(),f,g*.5)
 # beds
-VI=((128,344),(940,1018),(1356,1500),(1626,1658));CO=((0,128),(344,940),(1018,1356),(1500,1626))
+VI=((128,344),(940,1018),(1356,1500),(1626,1682));CO=((0,128),(344,940),(1018,1356),(1500,1626))
 for a,b in VI:
     put(wind(P(a,b),.3),a,.5)
     for k in range(int(P(a,b)*1.6)):put(chirp(rng.uniform(2800,4200),.1),int(rng.uniform(a,b-6)),.14)
@@ -170,7 +170,7 @@ for i in range(9):ev(tap(.5),1530+i*4.3,.8)
 ev(slam(),1521,.6)
 for k in range(4):ev(scratchq(),1588+k*9,1.3)
 for i in range(4):ev(tap(.5),1633+i*3.5,.8)
-ev(oink(.35,330),1648,1.7)
+ev(oink(.35,330),1648,1.7);ev(S.pop(),1650,1.0);ev(oink(.28,300),1662,1.3);ev(oink(.22,380),1669,1.1)
 # music
 b=60/120;e8=b/2
 def ost(f0,f1,n,g=.4,bass=None):
@@ -184,6 +184,7 @@ mi=[62,69,65,69,64,69,65,70];ma=[62,66,69,74,69,66,71,69]
 ost(0,94,mi,.42,[50,53,55,57]);ost(130,286,ma,.44,[50,57,55,57]);ost(305,326,mi,.40,[50,53]);ost(346,430,ma,.46,[50,57,55,57]);ost(534,740,mi,.44,[50,53,55,57]);ost(838,938,[62,66,69,74],.46,[50,57,55,57]);ost(944,1090,mi,.42,[50,53,55,57]);ost(1096,1130,[62,65,62,65],.36,None)
 ost(1286,1352,ma,.55,[50,57,55,57]);ost(1360,1480,[62,66,69,74],.46,[50,57,55,57]);ost(1514,1586,[62,65,69,74],.52,[50,53,55,57]);ost(1590,1626,mi,.36,[50,53])
 for k,n in enumerate([74,78,81,86]):S.add(M,S.musicbox(n,1.4),1648/30+k*.05,.4)
+ost(1650,1682,ma,.5,[50,57,55,57])
 M=S.lp(M,8000)
 X=X+F
 v,vs=sf.read('voice.wav');v=resample_poly(v,SR,vs);v=np.pad(v,(0,max(0,N-len(v))))[:N]

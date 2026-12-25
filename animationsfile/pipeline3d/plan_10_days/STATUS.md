@@ -3,8 +3,8 @@
 |---|---|---|
 | 1 | 2026-12-24 | v2 done; the user uploaded it to YouTube himself (Cqp7KQkcPJQ); TikTok + IG scheduled on Buffer |
 | 2 | 2026-12-25 | READY and scheduled: videos/2026-12-25/wojtek_soldier_bear.mp4; TikTok 6b2d895ba2e99338950a30b4 + IG 6b2d895c7d6a8c0c229512ca on Buffer for 7:11 PM; YouTube: the user uploads it himself (he said: do not upload through Zapier) |
-| 3 | 2026-12-26 | IN PRODUCTION: QA done, waiting for its render (/home/claude/work/w3) |
-| 4 | 2026-12-27 | scenes QA-checked, partly rendering; needs the colonel/grandpa + kid voices (examples/ghost_army_3d_threejs_2026-12-27) |
+| 3 | 2026-12-26 | READY, QA APPROVED (50 s): videos/2026-12-26/pig_went_to_court.mp4; TikTok + IG on Buffer for 7:11 PM; YouTube: the user uploads it himself |
+| 4 | 2026-12-27 | shortened to about 52 s (w4/cuts.json), rendering; needs the colonel/grandpa + kid voices + the question line |
 | 5 | 2026-12-28 | scenes done, QA APPROVED (stills); needs voices (VOICES.md), then render |
 | 6 | 2026-12-29 | scenes done, QA APPROVED (stills); needs voices, then render |
 | 7 | 2026-12-30 | scenes done, QA APPROVED (stills, examples/jet_7_3d_threejs_2026-12-30); needs voices, then render |

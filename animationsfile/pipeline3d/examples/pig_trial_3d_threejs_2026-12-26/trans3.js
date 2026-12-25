@@ -1,6 +1,7 @@
 const preS=()=>{ch.jud=ch.jud1;ch.pig.kit(0)};
 let HB=[];
-const TN=5,whip=(i,f)=>{const a=SH[i][0],b=cut[i+1],kin=i>0?SH[i][2]||'l':'c',kout=i<SH.length-1?SH[i+1][2]||'l':'c';const o={x:0,y:0,z:0};const ap=(k,v)=>{if(k==='l')o.x+=v;if(k==='r')o.x-=v;if(k==='u')o.y+=v;if(k==='d')o.y-=v;if(k==='z')o.z+=v};
+const DROP=[8, 12, 16, 17],NXT=i=>{let j=i+1;while(DROP.includes(j))j++;return j};
+const TN=5,whip=(i,f)=>{const a=SH[i][0],b=cut[i+1],kin=i>0?SH[i][2]||'l':'c',nx=NXT(i),kout=nx<SH.length?SH[nx][2]||'l':'c';const o={x:0,y:0,z:0};const ap=(k,v)=>{if(k==='l')o.x+=v;if(k==='r')o.x-=v;if(k==='u')o.y+=v;if(k==='d')o.y-=v;if(k==='z')o.z+=v};
  // outgoing accelerates 0..1, incoming settles -1..0
  const e=(b-f)/TN,s=(f-a+1)/TN;if(f>=b-TN&&e>0)ap(kout,Math.pow(1-e+.2,2.2));if(f<a+TN-1)ap(kin,-Math.pow(1-s,2.2));return o};
 // ---- true motion blur: velocity of every pixel from the positions 0.4 frame before and after
@@ -13,8 +14,11 @@ const mbInit=()=>{VR=new THREE.WebGLRenderTarget(SW>>1,SH2>>1,{type:THREE.FloatT
  a=pA*p;b=pB*p;gl_Position=projectionMatrix*modelViewMatrix*p;}`,fragmentShader:`varying vec4 a,b;void main(){vec2 v=a.w>.01&&b.w>.01?(b.xy/b.w-a.xy/a.w)*.5:vec2(0.);gl_FragColor=vec4(v,0.,1.);}`});
  sc.traverse(o=>{if(o.isMesh){VL.push(o);o.mA=new THREE.Matrix4();o.mB=new THREE.Matrix4();o.onBeforeRender=(r,s,c,g,m)=>{if(m===VM){m.uniforms.pA.value.multiplyMatrices(VPA,o.mA);m.uniforms.pB.value.multiplyMatrices(VPB,o.mB);m.uniformsNeedUpdate=true}}}});
  MBP.uniforms.tV.value=VR.texture};
-const snap=(i,f,k)=>{const a=SH[i][0],b=cut[i+1];reset();preS();SH[i][1](f,clamp((f-a)/(b-a),0,1.4));sky.position.copy(cam.position);sc.updateMatrixWorld();cam.updateMatrixWorld();(k==='mA'?VPA:VPB).multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);for(const o of VL)if(o.visible)o[k].copy(o.matrixWorld)};
-const one=(i,f)=>{const a=SH[i][0],b=cut[i+1];if(!VR)mbInit();snap(i,f-.33,'mA');snap(i,f+.33,'mB');reset();preS();SH[i][1](f,clamp((f-a)/(b-a),0,1.4));const o=whip(i,f),p=whip(i,Math.max(a,f-1)),n=whip(i,Math.min(b-1,f+1));
+const snap=(i,f,k)=>{const a=SH[i][0],b=cut[i+1];reset();preS();SH[i][1](f,clamp((f-a)/(b-a),0,1.4));sky.position.copy(cam.position);sc.updateMatrixWorld();cam.updateMatrixWorld();(k==='mA'?VPA:VPB).multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);sc.traverseVisible(o=>{if(o.isMesh&&o[k]){o[k].copy(o.matrixWorld);o['t'+k]=SNTK}})};
+let SNTK=0;
+// an object that is not visible in one of the two half steps gets no speed of its own (else a sign that switches text smears for one frame)
+const fixV=()=>{sc.updateMatrixWorld();sc.traverseVisible(o=>{if(!o.isMesh||!o.mA)return;const a=o.tmA===SNTK,b=o.tmB===SNTK;if(!a&&!b){o.mA.copy(o.matrixWorld);o.mB.copy(o.matrixWorld)}else if(!a)o.mA.copy(o.mB);else if(!b)o.mB.copy(o.mA)})};
+const one=(i,f)=>{const a=SH[i][0],b=cut[i+1];if(!VR)mbInit();SNTK++;snap(i,f-.33,'mA');snap(i,f+.33,'mB');reset();preS();SH[i][1](f,clamp((f-a)/(b-a),0,1.4));fixV();const o=whip(i,f),p=whip(i,Math.max(a,f-1)),n=whip(i,Math.min(b-1,f+1));
  {const hi=clamp((cam.position.y-6)/14);HB.forEach(([m,b])=>m.bumpScale=b*(1-.93*hi))}sky.position.copy(cam.position);
  // velocity pass (no sprites, no shadows)
  {const hs=[];sc.traverse(o=>{if(o.isSprite&&o.visible){hs.push(o);o.visible=false}});sc.overrideMaterial=VM;const sa=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;ren.setRenderTarget(VR);ren.setClearColor(0,1);ren.clear();ren.render(sc,cam);ren.setRenderTarget(null);sc.overrideMaterial=null;ren.shadowMap.autoUpdate=sa;hs.forEach(o=>o.visible=true)}

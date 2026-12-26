@@ -45,7 +45,7 @@ const SH=[
 // (tap tap tap)   boots
 [@13e+3,(f,u)=>{NST(f,[0,.5,.8],5);const q=f*.030;obj('mic',.9,0,-1.7,[0,-.1,0],1.3);RING(f,.9,1.05,-1.4,.6,1.6,3,.05);MARCH(f-@13e,[[0,-2.6,.9],[1,-.6,.9],[2,1.4,.9]],.045,{open:.9});C([lerp(-.7,.7,u),lerp(.50,.58,u),lerp(6.3,5.8,u)],[lerp(-.5,.5,u),.66,.8],50,lerp(.05,-.05,u))},'z'],
 // FOOTSTEPS?!
-[@14-3,(f,u)=>{STU(f,[0,1.3,.6],5);const m=talk('L',f);put('lub',-.55,0,.9,.22,{f:9,open:1,brow:1,mouth:m,gx:.5,l:[-.42,1.45,.35],r:'ear',nod:-.05-.08*m,bob:.05*m});EAR(f,'lub');put('bel',2.0,0,.3,-.6,{f:9,open:1,brow:1,gx:-.7,l:'chin',r:'hip'});C([lerp(-.1,-.4,u),lerp(1.6,1.7,u),lerp(3.6,2.7,io(u))],[-.40,1.72,.8],46,lerp(-.05,.05,u))},'z'],
+[@14-3,(f,u)=>{STU(f,[0,1.3,.6],5);const m=(talk('L',f-2)+2*talk('L',f-1)+3*talk('L',f)+2*talk('L',f+1)+talk('L',f+2))/9;put('lub',-.55,0,.9,.22,{f:9,open:1,brow:1,mouth:m,gx:.5,l:[-.42,1.45,.35],r:'ear',nod:-.05-.08*m,bob:.05*m});EAR(f,'lub');put('bel',2.0,0,.3,-.6,{f:9,open:1,brow:1,gx:-.7,l:'chin',r:'hip'});C([lerp(-.1,-.4,u),lerp(1.6,1.7,u),lerp(3.6,2.7,io(u))],[-.40,1.72,.8],46,lerp(-.05,.05,u))},'z'],
 // IT'S TINY ANT FEET... WALKING!   the parade past the microphone
 [@15-2,(f,u)=>{NST(f,[0,1,.3],8);obj('mic',1.2,0,-1.9,[0,-.08,0],1.6);RING(f,1.2,1.28,-1.6,.8,2.0,3,.045);MARCH(f-@15,[[0,-.6,.9],[1,-2.5,.9],[2,-4.4,.9],[3,1.3,.9],[4,-1.4,-.4],[5,.6,-.4]],.050,{open:.9,ant:.7});C([lerp(-1.6,1.3,io(u)),lerp(1.9,1.3,u),lerp(6.4,5.6,u)],[lerp(-.7,.9,io(u)),.95,0],52,lerp(-.04,.04,u))},'l'],
 // AND NOT ONE WORD!   mouths shut

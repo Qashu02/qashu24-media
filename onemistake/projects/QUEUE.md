@@ -6,8 +6,8 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 
 | slug | title | voice | scene | render | QA agent |
 |---|---|---|---|---|---|
-| d01_sarajevo | One Wrong Turn | done | done, new look (day01_sarajevo_40s = old look, do not use) | done | APPROVED, scheduled 2026-12-25 18:17 PKT |
-| d02_berlin | One Careless Answer | done | done | done | APPROVED (waiting for the owner yes to publish) |
+| d01_sarajevo | One Wrong Turn | done | done, new look (day01_sarajevo_40s = old look, do not use) | done | APPROVED, published 2026-12-25 |
+| d02_berlin | One Careless Answer | done | done | done | APPROVED, scheduled 2026-12-26 18:17 PKT |
 | d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
 | d04_u2 | Blinded By Aurora | done | done | done | APPROVED (waiting for the owner yes to publish) |
 | d05_kal007 | One Wrong Setting | done | done | done | APPROVED (waiting for the owner yes to publish) |

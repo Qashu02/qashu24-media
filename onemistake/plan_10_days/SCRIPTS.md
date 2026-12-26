@@ -8,7 +8,7 @@ If a day was missed, take the next row that is not done (never two videos on one
 | Day | Date | Story | Title | Status |
 |---|---|---|---|---|
 | 1 | 2026-12-25 | Sarajevo wrong turn 1914 | One Wrong Turn | done, https://youtube.com/shorts/Zbabv39z4pY |
-| 2 | 2026-12-26 | Schabowski press conference, Berlin 1989 | One Careless Answer | |
+| 2 | 2026-12-26 | Schabowski press conference, Berlin 1989 | One Careless Answer | done, https://youtube.com/shorts/v5OPLvPugzY |
 | 3 | 2026-12-27 | Opana radar ignored, Pearl Harbor 1941 | The Ignored Blip | |
 | 4 | 2026-12-28 | Maultsby's lost U-2, Cuban crisis 1962 | Blinded By Aurora | |
 | 5 | 2026-12-29 | KAL 007 autopilot, 1983 | One Wrong Setting | |

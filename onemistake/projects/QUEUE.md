@@ -7,15 +7,15 @@ Never upload or schedule without the owner's yes. The daily 11:23 run may use a 
 | slug | title | voice | scene | render | QA agent |
 |---|---|---|---|---|---|
 | d01_sarajevo | One Wrong Turn | done | done, new look (day01_sarajevo_40s = old look, do not use) | done | APPROVED, published 2026-12-25 |
-| d02_berlin | One Careless Answer | done | done | done | APPROVED, scheduled 2026-12-26 18:17 PKT |
-| d03_pearl | The Ignored Blip | done | done | done | APPROVED round 2 (waiting for the owner's yes to publish) |
-| d04_u2 | Blinded By Aurora | done | done | done | APPROVED (waiting for the owner yes to publish) |
-| d05_kal007 | One Wrong Setting | done | done | done | APPROVED (waiting for the owner yes to publish) |
-| d06_tonkin | Torpedoes Nobody Saw | done | done | done | APPROVED (waiting for the owner yes to publish) |
+| d02_berlin | One Careless Answer | done | done | done | APPROVED, published 2026-12-26 |
+| d03_pearl | The Ignored Blip | done | done | done | APPROVED, scheduled 2026-12-27 18:17 PKT (YT + IG + TikTok) |
+| d04_u2 | Blinded By Aurora | done | done | done | APPROVED, scheduled 2026-12-28 18:17 PKT (YT + IG + TikTok) |
+| d05_kal007 | One Wrong Setting | done | done | done | APPROVED, scheduled 2026-12-29 18:17 PKT (YT + IG + TikTok) |
+| d06_tonkin | Torpedoes Nobody Saw | done | done | done | APPROVED, scheduled 2026-12-30 18:17 PKT (YT + IG + TikTok) |
 | moon_attacks_full | The Moon Attacks | done | done | done | APPROVED, published 2026-12-24 |
-| d08_kokura | Saved By Clouds | done | done | done | APPROVED (waiting for the owner yes to publish) |
-| d09_norad | Missiles From Nowhere | done | done | done | APPROVED (waiting for the owner yes to publish) |
-| d10_ablearcher | The Pretend War | done | done | done | APPROVED (waiting for the owner yes to publish) |
+| d08_kokura | Saved By Clouds | done | done | done | APPROVED, scheduled 2026-12-31 18:17 PKT (YT + IG + TikTok) |
+| d09_norad | Missiles From Nowhere | done | done | done | APPROVED, IG + TikTok scheduled 2027-01-01 18:17 PKT; YouTube upload still open (throttled) |
+| d10_ablearcher | The Pretend War | done | done | done | APPROVED, IG + TikTok scheduled 2027-01-02 18:17 PKT; YouTube upload still open (throttled) |
 
 ## Popup sound: APPROVED by the owner 2026-12-25 = "pok" (sample 5, engine/pok.wav)
 bubbles() plays it once per moment; it is in d01 and d03 already and comes automatically into the other 7. Final renders may go on.

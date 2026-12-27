@@ -9,14 +9,14 @@ If a day was missed, take the next row that is not done (never two videos on one
 |---|---|---|---|---|
 | 1 | 2026-12-25 | Sarajevo wrong turn 1914 | One Wrong Turn | done, https://youtube.com/shorts/Zbabv39z4pY |
 | 2 | 2026-12-26 | Schabowski press conference, Berlin 1989 | One Careless Answer | done, https://youtube.com/shorts/v5OPLvPugzY |
-| 3 | 2026-12-27 | Opana radar ignored, Pearl Harbor 1941 | The Ignored Blip | |
-| 4 | 2026-12-28 | Maultsby's lost U-2, Cuban crisis 1962 | Blinded By Aurora | |
-| 5 | 2026-12-29 | KAL 007 autopilot, 1983 | One Wrong Setting | |
-| 6 | 2026-12-30 | Gulf of Tonkin phantom attack 1964 | Torpedoes Nobody Saw | |
+| 3 | 2026-12-27 | Opana radar ignored, Pearl Harbor 1941 | The Ignored Blip | scheduled 18:17 PKT, https://youtube.com/shorts/-p7TR6xnOo8 |
+| 4 | 2026-12-28 | Maultsby's lost U-2, Cuban crisis 1962 | Blinded By Aurora | scheduled 18:17 PKT, https://youtube.com/shorts/RsjJv53hXrU |
+| 5 | 2026-12-29 | KAL 007 autopilot, 1983 | One Wrong Setting | scheduled 18:17 PKT, https://youtube.com/shorts/yfTZLQCD77Y |
+| 6 | 2026-12-30 | Gulf of Tonkin phantom attack 1964 | Torpedoes Nobody Saw | scheduled 18:17 PKT, https://youtube.com/shorts/ch3WD_M1jtc |
 | 7 | 2026-12-31 | Thule radar sees the Moon, 1960 | The Moon Attacks | done early, 2026-12-24 |
-| 8 | 2027-01-01 | Kokura saved by clouds, 1945 (respectful tone, no casualty imagery) | Saved By Clouds | |
-| 9 | 2027-01-02 | NORAD false alarm 1979 | Missiles From Nowhere | |
-| 10 | 2027-01-03 | Able Archer 83 | The Pretend War | |
+| 8 | 2026-12-31 | Kokura saved by clouds, 1945 (respectful tone, no casualty imagery) | Saved By Clouds | scheduled 18:17 PKT, https://youtube.com/shorts/GEvicPSJSvs |
+| 9 | 2027-01-01 | NORAD false alarm 1979 | Missiles From Nowhere | Instagram + TikTok scheduled 18:17 PKT; YouTube upload still open (Zapier throttled 2026-12-27) |
+| 10 | 2027-01-02 | Able Archer 83 | The Pretend War | Instagram + TikTok scheduled 18:17 PKT; YouTube upload still open (Zapier throttled 2026-12-27) |
 
 Note: the Gemini TTS free cap (10 requests/day, shared with other automations) allows about one video a day, so the
 videos are made one per day, not all at once.

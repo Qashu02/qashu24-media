@@ -15,3 +15,8 @@ date | topic | title | link
 2026-12-24 | Thule radar sees the Moon 1960 (USA, Greenland, USSR, Norway) | The Moon Attacks | https://youtube.com/shorts/XziQH71VHjE (uploaded by the owner himself 2026-12-24, title "MOON ATTACKS USA!!"; never upload it again) | Instagram + TikTok via Publer 18:17 PKT
 2026-12-25 | Sarajevo wrong turn 1914 (Austria-Hungary, Serbia, Bosnia) | One Wrong Turn | https://youtube.com/shorts/Zbabv39z4pY (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
 2026-12-26 | Schabowski's answer opens the Berlin Wall 1989 (East Germany, West Germany) | One Careless Answer | https://youtube.com/shorts/v5OPLvPugzY (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2026-12-27 | Opana radar ignored, Pearl Harbor 1941 (USA, Japan) | The Ignored Blip | https://youtube.com/shorts/-p7TR6xnOo8 (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2026-12-28 | Maultsby's lost U-2, Cuban crisis 1962 (USA, Soviet Union) | Blinded By Aurora | https://youtube.com/shorts/RsjJv53hXrU (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2026-12-29 | KAL 007 autopilot 1983 (South Korea, Soviet Union, USA) | One Wrong Setting | https://youtube.com/shorts/yfTZLQCD77Y (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2026-12-30 | Gulf of Tonkin phantom attack 1964 (USA, North Vietnam) | Torpedoes Nobody Saw | https://youtube.com/shorts/ch3WD_M1jtc (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2026-12-31 | Kokura saved by clouds 1945 (Japan, USA) | Saved By Clouds | https://youtube.com/shorts/GEvicPSJSvs (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)

@@ -1,0 +1,21 @@
+import sys;sys.path.insert(0,'/home/claude/work/common')
+from asmlib import build
+q=lambda a,b,c,gap,tp=1.13:('N','q',a,b,tp,gap,c,1.03);b=lambda x,y,c,gap:('B','b',x,y,1.08,gap,c,1.08)
+L=[q(0,2.95,'IN THIS TOWN... NOBODY GOES PAST THE EDGE.',.55),
+q(3.5,6.2,'OUR BOOKS SAY... MONSTERS LIVE DOWN THERE.',.35),
+q(6.9,9.4,'SEVEN YEARS AGO, MY BROTHER CLIMBED OVER.',.35),
+q(10.0,10.95,'HE NEVER CAME BACK.',.45),
+q(11.55,14.1,'AND EVERY NIGHT... THE GROUND SHAKES.',.55),
+q(14.85,17.95,'BUT LAST NIGHT... THE OLD ROPE MOVED.',1.15),
+q(18.65,19.65,'THERE WAS A NOTE ON IT.',.55),
+b(0,3.3,'THE BOOKS ARE LYING... COME DOWN.',.3),
+q(20.15,22.55,'SO I CLIMBED DOWN... INTO THE DARK.',.4),
+q(23.25,26.9,'AND THEN... OUR HILL... OPENED ITS EYE.',.55),
+q(27.6,29.2,"WE DON'T LIVE ON A HILL.",.75),
+q(29.6,30.8,'WE LIVE ON A COW!',.2),
+q(31.1,32.7,'AND THE MONSTER WAS COMING!',1.05),
+q(33.2,34.1,'HE LIFTED HIS HAT...',.95),
+q(34.7,37.0,'AND THERE... WAS MY BROTHER!',.55),
+b(6.8,10.2,'THEIR BOOKS SAY... THAT WE ARE THE MONSTERS.',.35),
+q(37.6,38.7,'WOULD YOU HAVE CLIMBED DOWN?',.6)]
+build(L,{'q':.97,'b':.97},1.4)

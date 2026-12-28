@@ -20,3 +20,5 @@ date | topic | title | link
 2026-12-29 | KAL 007 autopilot 1983 (South Korea, Soviet Union, USA) | One Wrong Setting | https://youtube.com/shorts/yfTZLQCD77Y (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
 2026-12-30 | Gulf of Tonkin phantom attack 1964 (USA, North Vietnam) | Torpedoes Nobody Saw | https://youtube.com/shorts/ch3WD_M1jtc (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
 2026-12-31 | Kokura saved by clouds 1945 (Japan, USA) | Saved By Clouds | https://youtube.com/shorts/GEvicPSJSvs (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2027-01-01 | NORAD false alarm 1979 (USA, Soviet Union) | Missiles From Nowhere | https://youtube.com/shorts/QBH6NuL0DSo (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2027-01-02 | Able Archer 83 war scare 1983 (NATO, USA, Soviet Union) | The Pretend War | https://youtube.com/shorts/lBQ0sxi9sTw (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)

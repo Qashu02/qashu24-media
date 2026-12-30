@@ -1,0 +1,1 @@
+window.CAP=[];window.ENV={};window.NF=150;

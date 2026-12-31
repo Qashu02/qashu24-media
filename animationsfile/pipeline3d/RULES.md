@@ -605,3 +605,20 @@ feedback questionnaire, add the new rules here (newest at the bottom of the log)
 - Ladies have no legs: do not use sit:1 for them (it turns an arm).
 - Unused texture inits cost memory: only init the modules a video needs.
 - Checked and taken by many videos: beavers with parachutes, goldfish car, camel corps, goat gland doctor, gyro monorail, hippo bill, pneumatic subway, ferret in the atom smasher, pigeons and the Big Bang, giant cheese, tortoises round the Moon.
+
+## 31 Dec 2026, CHANNEL AUDIT RULES (the user: the channel's work must follow everything in the audit; full doc https://claude.ai/artifact/NBfKtJFDKtoKVKbn9KE2Lb)
+Newest rules: they win over older ones for topic, hook, title, captions and length.
+- TOPIC: a machine or animal doing a job it shouldn't, a crazy real invention, animal soldiers (about 1,190 median views; people/politics about 810). No horror, no fiction, no abstract politics.
+- One human to root for, who is humiliated or wins (likes and comments come from that).
+- FIRST SECOND: frame one = the weirdest picture of the story; line one names that picture in UNDER 8 plain words. Year, name and place come later.
+- Mini-payoff by second 8-12 (first test works or fails). A reaction shot of the person about every 10 s. Main reveal at about 65%, not in the last 5-10 s. The last line flows back into the first line (loop).
+- LENGTH 35-40 s (audit says 35-45, the user's own maximum is 40).
+- TITLE 3-5 words: who + did the absurd thing + to which object + one emoji + #shorts. A 10-year-old sees it in one second. No "...", no unknown names, never hide the object.
+- THUMBNAIL: the object + one surprised face, at most 3 words, same scene as frame one.
+- DESCRIPTION starts with the search words, 1-2 sentences, then always #shorts #history #funnyhistory #truestory + one topic tag. 5-8 tags.
+- PINNED COMMENT: one easy either-or question.
+- CAPTIONS: top third or above the chest line, never over faces or mouths (drawCap in main_jet.js used 77% of the height until now: MOVE IT for the next video and frame the shots for it).
+- VOICE: lively in the first 3 seconds, no flat start.
+- ONE LOOK: stay with the 3D look, do not change the style again.
+- PLAYLIST per series: They Put X on Y (machines), Animal Soldiers, Kings and Rulers Did What.
+- Checked topics: Project Habakkuk ice ship (hot now), Avrocar flying saucer 1959, Bob Semple tank 1941, Tsar Tank 1915. Skip Panjandrum and Lizzie the elephant; Project Pigeon only with a new twist.

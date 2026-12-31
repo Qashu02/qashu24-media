@@ -622,3 +622,4 @@ Newest rules: they win over older ones for topic, hook, title, captions and leng
 - ONE LOOK: stay with the 3D look, do not change the style again.
 - PLAYLIST per series: They Put X on Y (machines), Animal Soldiers, Kings and Rulers Did What.
 - Checked topics: Project Habakkuk ice ship (hot now), Avrocar flying saucer 1959, Bob Semple tank 1941, Tsar Tank 1915. Skip Panjandrum and Lizzie the elephant; Project Pigeon only with a new twist.
+- (31 Dec, ice warship) Before a full render: check that both render logs show frames (a range is written `0-527`, never `0-527/2`). Hand props: put them where both palms touch, never on the head. A thing that stands (bill, sign) needs legs. Thumbnail: hero + the object of frame one together (own still with a big hero on the ship works).

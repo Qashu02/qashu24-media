@@ -1,0 +1,116 @@
+{
+ "total_duration": 44.603,
+ "lead_in": 0.35,
+ "tail_out": 2.06,
+ "tempo": 1.0,
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "One missile could make your petrol, your flight, and even your bread cost more.",
+   "vo": "One missile could make your petrol, your flight, and even your bread cost more.",
+   "start": 0.35,
+   "end": 4.756,
+   "duration": 4.406
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "You see, on 2 January, America and Israel attacked Iran again.",
+   "vo": "You see, on the second of January, America and Israel attacked Iran again.",
+   "start": 5.206,
+   "end": 8.634,
+   "duration": 3.429
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Jets from aircraft carriers. B-1 bombers. A 10-ton bomb on one small island.",
+   "vo": "Jets from aircraft carriers. B one bombers. A ten ton bomb on one small island.",
+   "start": 8.834,
+   "end": 13.416,
+   "duration": 4.581
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Then Iran fired back.",
+   "vo": "Then Iran fired back.",
+   "start": 13.666,
+   "end": 14.553,
+   "duration": 0.887
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "Now Iran warns: Gulf ports that load oil tankers are targets.",
+   "vo": "Now Iran warns: Gulf ports that load oil tankers are targets.",
+   "start": 15.103,
+   "end": 18.008,
+   "duration": 2.906
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "America warns: touch the oil, and Iran's energy will be destroyed.",
+   "vo": "America warns: touch the oil, and Iran's energy will be destroyed.",
+   "start": 18.208,
+   "end": 21.137,
+   "duration": 2.928
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "So, what if one missile hits one oil terminal?",
+   "vo": "So, what if one missile hits one oil terminal?",
+   "start": 21.587,
+   "end": 23.97,
+   "duration": 2.383
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Minute one. The terminal burns.",
+   "vo": "Minute one. The terminal burns.",
+   "start": 25.47,
+   "end": 26.804,
+   "duration": 1.334
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "Hour one. America hits Iran's power plants. Whole cities go dark.",
+   "vo": "Hour one. America hits Iran's power plants. Whole cities go dark.",
+   "start": 27.704,
+   "end": 30.806,
+   "duration": 3.102
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "Day one. The tankers stop. In normal times, a fifth of the world's oil passes this narrow sea.",
+   "vo": "Day one. The tankers stop. In normal times, a fifth of the world's oil passes this narrow sea.",
+   "start": 31.556,
+   "end": 35.818,
+   "duration": 4.262
+  },
+  {
+   "id": 11,
+   "scene": "T01",
+   "caption": "Week one. Petrol lines in Karachi. Cancelled flights in London. Expensive bread in Cairo.",
+   "vo": "Week one. Petrol lines in Karachi. Cancelled flights in London. Expensive bread in Cairo.",
+   "start": 36.268,
+   "end": 40.882,
+   "duration": 4.614
+  },
+  {
+   "id": 12,
+   "scene": "T01",
+   "caption": "One missile. one mistake.",
+   "vo": "One missile. One mistake.",
+   "start": 41.382,
+   "end": 42.543,
+   "duration": 1.16
+  }
+ ]
+}

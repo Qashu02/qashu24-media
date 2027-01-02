@@ -1,0 +1,4 @@
+#!/bin/bash
+# join parts (c1 0-22.6, c2 22.6-end), slight lift, subtitles + tags, sound
+set -e; cd $(dirname $0); python3 ../../engine/om_ass.py . out/subs.ass; sed -i 's/^Style: Word,Bebas Neue,[0-9]*/Style: Word,Bebas Neue,132/' out/subs.ass; python3 tags.py
+ffmpeg -y -v error -i out/c1.mp4 -i out/c2.mp4 -i audio/mix.m4a -i out/a0.mp4 -filter_complex "[0:v]trim=start_frame=45,setpts=PTS-STARTPTS[x];[3:v][x][1:v]concat=n=3:v=1,eq=gamma=1.13:saturation=1.04,ass=out/subs.ass[v]" -map "[v]" -map 2:a -c:v libx264 -preset medium -crf 20 -maxrate ${RATE:-4500k} -bufsize 9000k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t 44.6 out/one_missile_away.mp4; ls -l out/one_missile_away.mp4; ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,r_frame_rate,duration,nb_read_frames -of csv=p=0 out/one_missile_away.mp4

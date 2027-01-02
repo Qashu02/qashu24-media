@@ -1,0 +1,107 @@
+{
+  "total_duration": 45.153,
+  "lead_in": 0.5,
+  "tail_out": 1.6,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "1:45 in the morning. The sky over Iran lights up.",
+      "vo": "One forty-five in the morning. The sky over Iran lights up.",
+      "start": 0.5,
+      "end": 3.209,
+      "duration": 2.709
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "America and Israel have just launched a new attack, together.",
+      "vo": "America and Israel have just launched a new attack, together.",
+      "start": 3.759,
+      "end": 6.639,
+      "duration": 2.88
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "Super Hornets roar off aircraft carriers. Tomahawk missiles follow.",
+      "vo": "Super Hornets roar off aircraft carriers. Tomahawk missiles follow.",
+      "start": 6.889,
+      "end": 10.026,
+      "duration": 3.137
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "From Israel, dozens of warplanes fly east. Their operation is called True Alliance.",
+      "vo": "From Israel, dozens of warplanes fly east. Their operation is called True Alliance.",
+      "start": 10.726,
+      "end": 14.694,
+      "duration": 3.968
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "President Trump says B-1 bombers are in it too.",
+      "vo": "President Trump says B one bombers are in it too.",
+      "start": 15.044,
+      "end": 17.211,
+      "duration": 2.167
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "Explosions are reported in Tehran, in Mashhad, and in at least 10 other cities.",
+      "vo": "Explosions are reported in Tehran, in Mashhad, and in at least ten other cities.",
+      "start": 17.811,
+      "end": 21.981,
+      "duration": 4.17
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "And on one small island, America drops the Mother of All Bombs. 10 tons.",
+      "vo": "And on one small island, America drops the Mother of All Bombs. Ten tons.",
+      "start": 22.481,
+      "end": 25.984,
+      "duration": 3.503
+    },
+    {
+      "id": 8,
+      "scene": "T01",
+      "caption": "Then, Iran fires back. Ballistic missiles climb toward Israel. Interceptors race up to stop them.",
+      "vo": "Then, Iran fires back. Ballistic missiles climb toward Israel. Interceptors race up to stop them.",
+      "start": 27.084,
+      "end": 31.58,
+      "duration": 4.496
+    },
+    {
+      "id": 9,
+      "scene": "T01",
+      "caption": "On the ground, Iranian media report people killed, children among them.",
+      "vo": "On the ground, Iranian media report people killed, children among them.",
+      "start": 32.38,
+      "end": 35.648,
+      "duration": 3.268
+    },
+    {
+      "id": 10,
+      "scene": "T01",
+      "caption": "And Iran's Supreme Leader? Reported as a target. His fate is not confirmed.",
+      "vo": "And Iran's Supreme Leader? Reported as a target. His fate is not confirmed.",
+      "start": 36.148,
+      "end": 39.649,
+      "duration": 3.501
+    },
+    {
+      "id": 11,
+      "scene": "T01",
+      "caption": "What if the next missile hits an oil tanker in Hormuz? The whole world would feel it.",
+      "vo": "What if the next missile hits an oil tanker in Hormuz? The whole world would feel it.",
+      "start": 39.999,
+      "end": 43.553,
+      "duration": 3.554
+    }
+  ]
+}

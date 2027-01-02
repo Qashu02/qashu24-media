@@ -1,0 +1,82 @@
+{
+ "title": "Night Over Iran",
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "1:45 in the morning. The sky over Iran lights up.",
+   "vo": "One forty-five in the morning. The sky over Iran lights up.",
+   "gap_after": 0.55
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "America and Israel have just launched a new attack, together.",
+   "vo": "America and Israel have just launched a new attack, together.",
+   "gap_after": 0.25
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Super Hornets roar off aircraft carriers. Tomahawk missiles follow.",
+   "vo": "Super Hornets roar off aircraft carriers. Tomahawk missiles follow.",
+   "gap_after": 0.7
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "From Israel, dozens of warplanes fly east. Their operation is called True Alliance.",
+   "vo": "From Israel, dozens of warplanes fly east. Their operation is called True Alliance.",
+   "gap_after": 0.35
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "President Trump says B-1 bombers are in it too.",
+   "vo": "President Trump says B one bombers are in it too.",
+   "gap_after": 0.6
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "Explosions are reported in Tehran, in Mashhad, and in at least 10 other cities.",
+   "vo": "Explosions are reported in Tehran, in Mashhad, and in at least ten other cities.",
+   "gap_after": 0.5
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "And on one small island, America drops the Mother of All Bombs. 10 tons.",
+   "vo": "And on one small island, America drops the Mother of All Bombs. Ten tons.",
+   "gap_after": 1.1
+  },
+  {
+   "id": 8,
+   "scene": "T01",
+   "caption": "Then, Iran fires back. Ballistic missiles climb toward Israel. Interceptors race up to stop them.",
+   "vo": "Then, Iran fires back. Ballistic missiles climb toward Israel. Interceptors race up to stop them.",
+   "gap_after": 0.8
+  },
+  {
+   "id": 9,
+   "scene": "T01",
+   "caption": "On the ground, Iranian media report people killed, children among them.",
+   "vo": "On the ground, Iranian media report people killed, children among them.",
+   "gap_after": 0.5
+  },
+  {
+   "id": 10,
+   "scene": "T01",
+   "caption": "And Iran's Supreme Leader? Reported as a target. His fate is not confirmed.",
+   "vo": "And Iran's Supreme Leader? Reported as a target. His fate is not confirmed.",
+   "gap_after": 0.35
+  },
+  {
+   "id": 11,
+   "scene": "T01",
+   "caption": "What if the next missile hits an oil tanker in Hormuz? The whole world would feel it.",
+   "vo": "What if the next missile hits an oil tanker in Hormuz? The whole world would feel it.",
+   "gap_after": 0.3
+  }
+ ]
+}

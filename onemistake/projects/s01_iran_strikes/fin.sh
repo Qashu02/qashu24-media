@@ -1,0 +1,4 @@
+#!/bin/bash
+# join parts (a1 0-7, a2 7-15.0333, c1 15.0333-21, c2 21-end), slight lift, subtitles + tags, sound
+set -e; cd $(dirname $0); python3 ../../engine/om_ass.py . out/subs.ass; sed -i 's/^Style: Word,Bebas Neue,[0-9]*/Style: Word,Bebas Neue,132/' out/subs.ass; python3 tags.py
+ffmpeg -y -v error -i out/a1.mp4 -i out/a2.mp4 -i out/c1.mp4 -i out/c2.mp4 -i audio/mix.m4a -filter_complex "[2:v]trim=start_frame=451,setpts=PTS-STARTPTS[x];[0:v][1:v][x][3:v]concat=n=4:v=1,eq=gamma=1.13:saturation=1.04,ass=out/subs.ass[v]" -map "[v]" -map 4:a -c:v libx264 -preset medium -crf 20 -maxrate ${RATE:-7000k} -bufsize 14000k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t 45.16 out/night_over_iran.mp4; ls -l out/night_over_iran.mp4; ffprobe -v error -count_frames -show_entries stream=codec_type,width,height,r_frame_rate,duration,nb_read_frames -of csv=p=0 out/night_over_iran.mp4

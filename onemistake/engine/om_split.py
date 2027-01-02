@@ -10,6 +10,7 @@ for w, ph in PR.items():
 miss = sorted({w for q in W for w in q if d.lookup_word(w) is None})
 if miss: sys.exit(f'NOT IN DICTIONARY, add to pron.json: {miss}')
 d.set_align_text(" ".join(w for q in W for w in q)); d.start_utt(); d.process_raw(pcm, full_utt=True); d.end_utt(); g = [(q.start_frame / 100, (q.end_frame + 1) / 100, q.word) for q in d.seg() if not q.word.startswith("<") and not q.word.startswith("[")]
+FL = [w for q in W for w in q]; g += [(g[-1][1] - .02, g[-1][1], w) for w in FL[len(g):]] if 0 < len(FL) - len(g) <= 2 else []      # last word(s) merged into the one before
 assert len(g) == sum(map(len, W)), (len(g), sum(map(len, W))); k = 0; n = int(sr * .01); env = np.array([np.abs(x[i:i + n]).max() for i in range(0, len(x) - n, n)])
 def quiet(t0, t1):
     """middle of the longest silence between two sentences"""

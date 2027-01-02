@@ -3,4 +3,4 @@ First 15 s = real news (scenes of ../s01_iran_strikes), then imagined: minute 1,
 Look = the owner's 6 techniques. New sets in web/models2.js (oil terminal, power plant, petrol station, cars, rickshaw, airliner, bakery, Screen panels), shots in web/shots2.js, sounds engine/omwar.py.
 Setup and render as in ../s01_iran_strikes/README.md: c1 0-22.6, c2 22.6-45.53, a0 0-1.5, then sfx.py, mix, fin.sh.
 Facts (2 Jan 2027): IRGC "any oil terminal that violates this order is a legitimate target" (The Week / Rudaw); Trump warns Iran's energy will be "obliterated" (Al Jazeera, CBS); Hormuz = about 20% of world petroleum liquids in 2024 (EIA).
-NOT uploaded: waits for the owner's yes. Re-check the news first: if a terminal is really hit, the "what if" is out of date.
+PUBLISHED 2027-01-02 14:24 PKT: https://youtube.com/shorts/b8-A4sbDixI

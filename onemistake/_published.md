@@ -22,3 +22,4 @@ date | topic | title | link
 2026-12-31 | Kokura saved by clouds 1945 (Japan, USA) | Saved By Clouds | https://youtube.com/shorts/GEvicPSJSvs (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
 2027-01-01 | NORAD false alarm 1979 (USA, Soviet Union) | Missiles From Nowhere | https://youtube.com/shorts/QBH6NuL0DSo (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
 2027-01-02 | Able Archer 83 war scare 1983 (NATO, USA, Soviet Union) | The Pretend War | https://youtube.com/shorts/lBQ0sxi9sTw (scheduled 18:17 PKT; Instagram + TikTok via Publer 18:17 PKT)
+2027-01-02 | US-Israeli strikes on Iran, WHAT IF one missile hits one Gulf oil terminal (Iran, USA, Israel, Gulf) | One Missile Away | https://youtube.com/shorts/b8-A4sbDixI (owner: upload right now, public 14:24 PKT; Instagram + TikTok via Publer right after)
